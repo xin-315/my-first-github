@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-09",
+  "browser": "157.0.4341.42",
+  "automation": "Playwright with installed Microsoft Edge (headless)",
+  "url": "http://127.0.0.1:8000/retrieval.html",
+  "checks": [
+    "Corpus metadata loaded: 3 topics, 12 facts, 9 connections.",
+    "TLB comparison renders distinct responses, four source cards and graph nodes.",
+    "No-match query shows zero evidence and identical evidence-free responses.",
+    "Known sales-pipeline collision remains visible as a relevance limitation.",
+    "Query markup is rendered as text, without executing an injected event handler.",
+    "Network failure shows a retry message, hides stale results and restores the button.",
+    "At 390px width the comparison stacks vertically without page-level horizontal overflow.",
+    "No uncaught page errors were observed."
+  ],
+  "uncaught_page_errors": [],
+  "live_paid_calls_made": false,
+  "screenshots": [
+    "retrieval_desktop.png",
+    "retrieval_mobile.png"
+  ]
+}

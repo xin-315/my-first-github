@@ -1,0 +1,69 @@
+{
+  "title_zh": "正态分布：从符号到概率计算",
+  "title_en": "Normal distribution: from notation to probability",
+  "summary_zh": "理解密度函数的符号、标准化的条件，再用标准正态分布求区间概率。此内容为开发验证样本。",
+  "summary_en": "Understand the density notation and standardization conditions, then calculate an interval probability. This is a development sample.",
+  "points": [{
+    "title_zh": "标准化与区间概率", "title_en": "Standardization and interval probability",
+    "explanation_zh": "若随机变量满足 \\(X\\sim N(\\mu,\\sigma^2)\\)，且 \\(\\sigma>0\\)，则 \\(Z=(X-\\mu)/\\sigma\\) 服从标准正态分布。标准化把原变量转为以标准差为单位的偏离量，计算区间概率时必须同时变换两个边界。密度函数的高度不是单点概率，连续型变量在单点处的概率为零。",
+    "explanation_en": "If \\(X\\sim N(\\mu,\\sigma^2)\\) with \\(\\sigma>0\\), then \\(Z=(X-\\mu)/\\sigma\\) has a standard normal distribution. Standardization expresses deviation in standard deviation units. Transform both interval boundaries. A density value is not a point probability; a continuous variable has zero probability at a single point.",
+    "takeaway_zh": "先核对正态假设与标准差，再标准化边界并查分布函数。",
+    "takeaway_en": "Check normality and the standard deviation, then standardize the bounds and use the CDF.",
+    "pitfalls_zh": "不要把方差当标准差，也不要把密度高度当概率。",
+    "pitfalls_en": "Do not confuse variance with standard deviation or density with probability.",
+    "source_ids": ["sample:p1"]
+  }],
+  "coverage": [{"source_id": "sample:p1", "disposition": "knowledge", "note_zh": "定义、公式与例题均已整理。", "note_en": "Definitions, formulas and the example are covered."}],
+  "formulas": [{
+    "name_zh": "正态分布的概率密度函数", "name_en": "Normal probability density function",
+    "latex": "f_X(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)",
+    "meaning_zh": "曲线下某区间的面积表示随机变量落在该区间的概率。",
+    "meaning_en": "Area under the curve over an interval is the probability of the variable lying in that interval.",
+    "conditions_zh": "随机变量服从正态分布，均值为 μ，标准差 σ 必须大于零。",
+    "conditions_en": "The variable must be normally distributed with mean μ and standard deviation σ > 0.",
+    "symbols": [{"latex": "\\mu", "meaning_zh": "均值，决定分布中心。", "meaning_en": "Mean; determines the center."}, {"latex": "\\sigma", "meaning_zh": "标准差，决定分布的宽度。", "meaning_en": "Standard deviation; determines the spread."}, {"latex": "\\sigma^2", "meaning_zh": "方差。", "meaning_en": "Variance."}],
+    "evidence": "text", "source_ids": ["sample:p1"]
+  }],
+  "worked_examples": [{
+    "problem_zh": "原题：Z 服从标准正态分布，给定 Φ(1)=0.8413，求 P(−1 ≤ Z ≤ 1)。",
+    "problem_en": "Source problem: Z is standard normal. Given Φ(1)=0.8413, find P(−1 ≤ Z ≤ 1).",
+    "steps": [{
+      "title_zh": "确认分布与条件", "title_en": "Identify the distribution and conditions",
+      "explanation_zh": "Z 已经是标准正态变量，均值为 0、标准差为 1，无需再次标准化。区间关于 0 对称。",
+      "explanation_en": "Z is already standard normal, with mean 0 and standard deviation 1. No further standardization is needed. The interval is symmetric about 0.",
+      "equation_latex": "Z\\sim N(0,1)"
+    }, {
+      "title_zh": "用分布函数表达概率", "title_en": "Express the probability using the CDF",
+      "explanation_zh": "区间概率等于右端点处的累积概率减去左端点处的累积概率。连续分布端点是否取等号不影响结果。",
+      "explanation_en": "Subtract the CDF at the lower bound from the CDF at the upper bound. Including the endpoints does not change a continuous probability.",
+      "equation_latex": "P(-1\\le Z\\le1)=\\Phi(1)-\\Phi(-1)"
+    }, {
+      "title_zh": "应用对称性并代入已知值", "title_en": "Apply symmetry and substitute the given value",
+      "explanation_zh": "标准正态分布关于 0 对称，所以 Φ(−1)=1−Φ(1)。代入原题给定值计算。",
+      "explanation_en": "The standard normal is symmetric about 0, so Φ(−1)=1−Φ(1). Substitute the value supplied in the problem.",
+      "equation_latex": "2\\Phi(1)-1=2\\times0.8413-1=0.6826"
+    }],
+    "answer_zh": "所求概率约为 0.6826，即 68.26%；近似来自原题提供的四位小数。",
+    "answer_en": "The probability is approximately 0.6826, or 68.26%, using the four-decimal CDF value provided.",
+    "check_zh": "结果在 0 与 1 之间。左右尾部各为 0.1587，两尾与中间区间之和为 1，与对称性一致。",
+    "check_en": "The result lies between 0 and 1. Each tail is 0.1587; both tails plus the central interval sum to 1, consistent with symmetry.",
+    "status": "explained", "source_ids": ["sample:p1"]
+  }],
+  "learning_layers": [{
+    "stage": "foundation", "goal_zh": "认清每个符号的含义", "goal_en": "Understand each symbol",
+    "activity_zh": "对照公式指出均值、标准差与方差，并标出它们在公式中的位置。", "activity_en": "Identify the mean, standard deviation and variance in the formula.",
+    "question_zh": "σ 与 σ² 有什么区别？", "question_en": "How do σ and σ² differ?", "source_ids": ["sample:p1"]
+  }, {
+    "stage": "connections", "goal_zh": "连接密度、面积和概率", "goal_en": "Connect density, area and probability",
+    "activity_zh": "画出钟形曲线并涂出 −1 到 1 的区间，将面积与分布函数差联系起来。", "activity_en": "Shade the interval from −1 to 1 on a bell curve and connect its area to a CDF difference.",
+    "question_zh": "为什么密度函数在一点的值不等于该点的概率？", "question_en": "Why is a density value not a point probability?", "source_ids": ["sample:p1"]
+  }, {
+    "stage": "application", "goal_zh": "独立完成来源例题", "goal_en": "Solve the source example independently",
+    "activity_zh": "先遮住完整解答，用 Φ(1)=0.8413 自己写出区间概率，再逐步核对。", "activity_en": "Hide the solution, calculate the interval probability using Φ(1)=0.8413, then compare each step.",
+    "question_zh": "对称性如何减少一次查表？", "question_en": "How does symmetry remove one table lookup?", "source_ids": ["sample:p1"]
+  }, {
+    "stage": "reflection", "goal_zh": "检查结果并解释方法", "goal_en": "Check the result and explain the method",
+    "activity_zh": "检查概率范围、对称性和尾部概率之和，再用自己的话解释每一步。", "activity_en": "Check the probability range, symmetry and the tail sum, then explain each step in your own words.",
+    "question_zh": "若把方差当成标准差，标准化会在哪一步出错？", "question_en": "Where would standardization fail if variance were used as standard deviation?", "source_ids": ["sample:p1"]
+  }]
+}

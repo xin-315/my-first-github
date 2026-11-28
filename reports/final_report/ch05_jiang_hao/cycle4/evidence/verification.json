@@ -1,0 +1,44 @@
+{
+  "base_commit": "5687727e903311a081896208e800e1d0f6c322cf",
+  "baseline_before_changes": {
+    "failed": 1,
+    "passed": 231,
+    "reason": "Existing Python 3.9 mock target resolution; preserved failure-injection test corrected to patch.object."
+  },
+  "branch": "codex/hao-cycle4-retrieval",
+  "browser_evidence": "browser_checks.json",
+  "date": "2026-11-09",
+  "evaluation_command": "python3 scripts/evaluate_retrieval.py --evaluate",
+  "evaluation_runs_byte_identical": true,
+  "evaluation_sha256": "7202f4019c7a996653f4a9b06002a7906bd5d355773a675998e1eeaea51fd562",
+  "http_corpus_node_count": 12,
+  "individual_understanding": "NEEDS REVIEW: owner walkthrough pending",
+  "live_model_quality": "Not measured; live success and failure control flow uses fake provider responses.",
+  "packages": {
+    "fastapi": "0.128.8",
+    "httpx": "0.28.1",
+    "pydantic": "2.13.5",
+    "pytest": "8.4.2",
+    "uvicorn": "0.39.0"
+  },
+  "platform": "Darwin arm64",
+  "project_tests_passed": 275,
+  "python_version": "3.9.6",
+  "real_paid_llm_calls_made": false,
+  "recorded_evaluation_matches_rerun": true,
+  "retrieval_tests_passed": 43,
+  "runs": [
+    {
+      "command": "python3 -m pytest tests/test_retrieval.py -q --disable-warnings",
+      "exit_code": 0,
+      "output_file": "retrieval_pytest.txt"
+    },
+    {
+      "command": "python3 -m pytest tests/ -q --disable-warnings",
+      "exit_code": 0,
+      "output_file": "project_pytest.txt"
+    }
+  ],
+  "source_state": "Uncommitted working-tree delivery on the stated base commit; no teammate review is claimed.",
+  "timezone": "Asia/Shanghai"
+}

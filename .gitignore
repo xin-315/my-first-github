@@ -34,6 +34,7 @@ Thumbs.db
 # OS / Scratch / Temporary Files
 *.tmp
 *.log
+.pytest_cache/
 .system_generated/
 scratch/
 
@@ -44,11 +45,14 @@ npm-debug.log*
 # Scratch & scraped files
 scraped_*
 .agents/
+.local/
 
 # Course slides in root directory (keep repo clean and lightweight)
 /*.pdf
 /*.txt
 !/requirements.txt
+!/requirements-documents.txt
+!/requirements-mineru.txt
 !/docs/course/*.txt
 /docs/course/*.pdf
 !/reports/*.pdf

@@ -4,7 +4,9 @@
 **Owner:** Hao Jiang (50106065)
 **Personal folder:** `reports/final_report/ch05_jiang_hao/`
 **Source of truth:** [`reports/cycle4_task_assignment_2026-11-03.md`](../cycle4_task_assignment_2026-11-03.md)
-**Status:** `NOT STARTED` (update to `IN PROGRESS`, `UNDERSTOOD` or `NEEDS REVIEW` as work proceeds)
+**Status:** `NEEDS REVIEW` — engineering slice implemented and verified locally on 9 November 2026; independent owner walkthrough pending.
+
+**Delivery:** [Runnable prototype, comparison evidence and review guide](../final_report/ch05_jiang_hao/cycle4/README.md).
 
 This pack is a per-member extract of the single Cycle 4 assignment table. It does not replace the master document; if the two disagree, the master document wins.
 
@@ -53,11 +55,20 @@ Record one of:
 
 | Date | Change / evidence | Artefact or PR | Status |
 |---|---|---|---|
-| - | - | - | `NOT STARTED` |
+| 9 November 2026 | Bounded three-topic graph retrieval, source/path evidence, paired response comparison, browser lab and CLI | [Cycle 4 package](../final_report/ch05_jiang_hao/cycle4/README.md) | `NEEDS REVIEW` |
+| 9 November 2026 | 43 retrieval tests and 275 project tests passed; 12 fixed cases include a known miss and false match; desktop/mobile verified | [Verification evidence](../final_report/ch05_jiang_hao/cycle4/evidence/verification.json) | Verified locally; owner review pending |
+| 9 November 2026 | Learning revision: three bilingual authored cards, examples, two practice questions per card, feedback and review; 42 added tests and 317 project tests passed | [Learning revision and current evidence](../final_report/ch05_jiang_hao/cycle4/learning_revision.md) | Verified locally; NEEDS REVIEW |
 
 ## 7. Notes
 
 The bounded MMLU-style CSV datasets live in `graphrag（终）/` on `master`. Do not add credentials or live API keys.
+
+The delivered slice deliberately uses an authored graph adapted from the existing
+`cs_1`, `cs_2` and `cs_3` seed topics, rather than presenting the historical CSVs as
+a new independent benchmark. It has 12 facts and 9 edges. Default comparisons are
+offline templates; explicit live Qwen generation is implemented but was verified
+with fake provider responses only. See the delivery's limitations and contribution
+record. Do not mark UNDERSTOOD before Hao Jiang's actual explanation and demonstration.
 
 ## 8. Definition of Done (team-wide)
 

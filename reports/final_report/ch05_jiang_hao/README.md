@@ -1,5 +1,13 @@
 # Chapter 5.1–5.2 Package — Technologies, Software Structure & API Contracts
 
+## Cycle 4 delivery
+
+The current retrieval prototype, reproducibility commands, comparison evidence,
+limitations and owner walkthrough are in [cycle4/README.md](cycle4/README.md).
+Implemented and locally verified on 9 November 2026; individual understanding is
+`NEEDS REVIEW` until Hao Jiang completes an independent walkthrough. The chapter
+materials below describe the earlier Cycle 3 package.
+
 - **Author**: Jiang Hao (江昊, `50106065`)
 - **Role**: PoC Lead Developer
 - **Sections Covered**: `5.1` (*Technologies, Tools, Frameworks and Software Structure*) & `5.2` (*API Contracts and Domain Model*)

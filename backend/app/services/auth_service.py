@@ -6,109 +6,14 @@ Handles student identification, demo account switching, and profile state.
 from datetime import datetime
 from typing import Dict, List, Optional
 from backend.app.models.auth import StudentProfile, AuthResponse, DemoUsersResponse
+from backend.app.services.workspace_store import workspace_store
+from fastapi import HTTPException
 
 
-# Pre-configured team member roster (10 members of JC2001 Group 5 + Guest Demo)
+# One password-free sample; personal learners authenticate against SQLite.
 DEMO_STUDENTS: List[StudentProfile] = [
-    StudentProfile(
-        id="50106070",
-        name="吴宇轩",
-        role="BSc BMIS · 组长 / 项目经理",
-        avatar="吴",
-        preferred_subject="law",
-        subject_label="⚖️ 民商法学",
-        streak_days=5
-    ),
-    StudentProfile(
-        id="50106038",
-        name="林泳桐",
-        role="BSc BMIS · 需求与业务主管",
-        avatar="林",
-        preferred_subject="econ",
-        subject_label="📈 计量经济学",
-        streak_days=4
-    ),
-    StudentProfile(
-        id="50106045",
-        name="王思鉴",
-        role="BSc BMIS · 系统架构师",
-        avatar="王",
-        preferred_subject="cs",
-        subject_label="💻 计算机体系结构",
-        streak_days=4
-    ),
-    StudentProfile(
-        id="50106065",
-        name="江昊",
-        role="BSc BMIS · PoC 开发主管",
-        avatar="江",
-        preferred_subject="se",
-        subject_label="⚙️ 软件工程",
-        streak_days=6
-    ),
-    StudentProfile(
-        id="50106034",
-        name="谢炜昕",
-        role="BSc BMIS · 技术报告与概念主管",
-        avatar="谢",
-        preferred_subject="law",
-        subject_label="⚖️ 民商法学",
-        streak_days=5
-    ),
-    StudentProfile(
-        id="50106035",
-        name="张梓健",
-        role="BSc BMIS · 业务分析与用例主管",
-        avatar="张",
-        preferred_subject="econ",
-        subject_label="📈 计量经济学",
-        streak_days=3
-    ),
-    StudentProfile(
-        id="50105989",
-        name="习羽赛",
-        role="BSc BMIS · UI/UX 交互设计主管",
-        avatar="习",
-        preferred_subject="se",
-        subject_label="⚙️ 软件工程",
-        streak_days=4
-    ),
-    StudentProfile(
-        id="50106060",
-        name="董思钦",
-        role="BSc BMIS · 算法与逻辑开发主管",
-        avatar="董",
-        preferred_subject="cs",
-        subject_label="💻 计算机体系结构",
-        streak_days=5
-    ),
-    StudentProfile(
-        id="50106061",
-        name="杨明杰",
-        role="BSc BMIS · 测试与质量主管",
-        avatar="杨",
-        preferred_subject="se",
-        subject_label="⚙️ 软件工程",
-        streak_days=3
-    ),
-    StudentProfile(
-        id="50106037",
-        name="梁子铉",
-        role="BSc BMIS · 部署与媒体主管",
-        avatar="梁",
-        preferred_subject="cs",
-        subject_label="💻 计算机体系结构",
-        streak_days=4
-    ),
-    StudentProfile(
-        id="guest",
-        name="访客体验生",
-        role="Guest Student · 快速体验通道",
-        avatar="客",
-        preferred_subject="se",
-        subject_label="⚙️ 软件工程",
-        streak_days=1
-    )
+    StudentProfile(id="50106070", name="吴宇轩", role="BSc BMIS · 组长 / 项目经理",
+                   avatar="吴", preferred_subject="se", subject_label="⚙️ 软件工程", streak_days=0)
 ]
 
 SUBJECT_LABELS: Dict[str, str] = {
@@ -124,18 +29,19 @@ class AuthService:
 
     @classmethod
     def get_demo_users(cls) -> DemoUsersResponse:
-        """Returns the full roster of demo student accounts."""
+        """Return the single sample account."""
+        users = DEMO_STUDENTS
         return DemoUsersResponse(
             status="ok",
-            total=len(DEMO_STUDENTS),
-            data=DEMO_STUDENTS
+            total=len(users),
+            data=users
         )
 
     @classmethod
     def login(cls, student_id: str, password: Optional[str] = None) -> AuthResponse:
         """
         Authenticate by student ID or name.
-        Matches pre-configured members, or provisions a dynamic student profile for any valid name.
+        Only the sample is password-free. Personal profiles must already exist and authenticate.
         """
         clean_id = student_id.strip() if student_id else ""
         if not clean_id:
@@ -150,17 +56,13 @@ class AuthService:
         if matched:
             user = matched
         else:
-            # 2. Dynamic student profile fallback for new students
-            avatar_char = clean_id[0] if clean_id else "学"
-            user = StudentProfile(
-                id=clean_id if clean_id.isdigit() else f"STU-{abs(hash(clean_id)) % 10000:04d}",
-                name=clean_id,
-                role="BSc BMIS · 独立研习档案",
-                avatar=avatar_char,
-                preferred_subject="se",
-                subject_label="⚙️ 软件工程",
-                streak_days=1
-            )
+            row = workspace_store.find_profile(clean_id)
+            if not row:
+                raise HTTPException(401, "没有找到个人档案，请先新建档案；仅吴宇轩样板支持免密体验。")
+            profile = workspace_store.login(row, password or "")
+            user = StudentProfile(**profile)
+            return AuthResponse(status="ok", message=f"Welcome, {user.name}!", user=user,
+                                session_token=workspace_store.issue_session(user.id))
 
         timestamp = datetime.now().strftime("%Y%m%d%H%M")
         token = f"sess_{user.id}_{timestamp}"
@@ -178,26 +80,21 @@ class AuthService:
         student_id: str,
         name: str,
         preferred_subject: str = "se",
-        password: Optional[str] = None
+        password: Optional[str] = None,
+        major: str = "自主学习",
+        major_en: str = "",
+        major_zh: str = "",
     ) -> AuthResponse:
         """Register a newly provisioned student profile."""
-        clean_id = student_id.strip() if student_id else f"STU-{int(datetime.now().timestamp()) % 100000}"
+        clean_id = student_id.strip() if student_id else ""
         clean_name = name.strip() if name else "新同学"
-        sub = preferred_subject.lower() if preferred_subject in SUBJECT_LABELS else "se"
-        sub_label = SUBJECT_LABELS.get(sub, "⚙️ 软件工程")
-
-        user = StudentProfile(
-            id=clean_id,
-            name=clean_name,
-            role="BSc BMIS · 新生研习档案",
-            avatar=clean_name[0] if clean_name else "学",
-            preferred_subject=sub,
-            subject_label=sub_label,
-            streak_days=1
-        )
-
-        timestamp = datetime.now().strftime("%Y%m%d%H%M")
-        token = f"sess_{user.id}_{timestamp}"
+        reserved = {value.casefold() for student in DEMO_STUDENTS for value in (student.id, student.name)}
+        if clean_id.casefold() in reserved or clean_name.casefold() in reserved:
+            raise HTTPException(409, "该身份为演示档案，请直接登录或使用其他姓名。")
+        profile = workspace_store.register(clean_id, clean_name, major, password or "", preferred_subject,
+                                           major_en=major_en, major_zh=major_zh)
+        user = StudentProfile(**profile)
+        token = workspace_store.issue_session(user.id)
 
         return AuthResponse(
             status="ok",

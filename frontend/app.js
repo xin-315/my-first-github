@@ -1587,193 +1587,11 @@ const DB_EN = {
 };
 
 // 当前题库指针 (动态绑定语言)
-let DB = (localStorage.getItem("smartstudy_lang") === "zh" || !localStorage.getItem("smartstudy_lang")) ? DB_ZH : DB_EN;
+let DB = window.SiteI18n.language === "zh" ? DB_ZH : DB_EN;
 
 // =============================================================================
 // 多语言国际化字典 (Internationalization Dictionary - EN / ZH)
 // =============================================================================
-const I18N = {
-  en: {
-    brandName: "SmartStudy AI",
-    brandSubtitle: "STUDY CONSOLE v1.0",
-    courseBadge: "University of Aberdeen · JC2001 Group 5 Honours Project",
-    fastEnter: "Enter Study Workspace →",
-    backToPortal: "Back to Portal",
-    tabQuiz: "01 Misconception Quiz",
-    tabTutor: "02 Socratic AI Tutor",
-    tabGraph: "03 Knowledge Graph",
-    tabReport: "04 Learning Telemetry",
-    suitesHeading: "CURRICULUM MODULES",
-    telemetryHeading: "SYSTEM METRICS",
-    groundingGate: "GROUNDING GATE",
-    hallucinationDrop: "HALLUCINATION DROP",
-    diagnosticEngine: "DIAGNOSTIC ENGINE",
-    streak: "STREAK",
-    apiStatus: "API: Local Sandbox",
-    switchBadge: "⇄ Switch",
-    radarTitle: "COGNITIVE 5D TELEMETRY",
-    radarCaption: "⚡ Adaptive Trap Tracking / Prerequisite Topology Diagnosis",
-    tutorName: "Socratic AI Companion",
-    tutorStatus: "GraphRAG Grounded · Zero Hallucination",
-    tutorInvite: "\"Notice subtle assumptions in the question? Pick an option to test your intuition, and I will guide you to unpack underlying prerequisite theorems!\"",
-    tutorBtn: "Enter Socratic Seminar Room",
-    prevItem: "◀ PREV ITEM",
-    resetItem: "🔄 RESET",
-    nextItem: "NEXT ITEM >",
-    counterPrefix: "Item",
-    counterMid: "/",
-    counterSuffix: "· 18 Items Practiced Today",
-    benchmarkTag: "🎯 BENCHMARK TEST",
-    loadingStem: "Loading question stem...",
-    subjects: {
-      or: "[OR] 📐 Operations Research",
-      mis: "[MIS] 🌐 Management Info Sys",
-      prob_stat: "[MATH] 🎲 Probability & Stats",
-      mkt: "[MKT] 🎯 Marketing",
-      eng: "[ENG] ✍️ Academic English",
-      law: "[LAW] ⚖️ Commercial Law",
-      cs: "[CS] 💻 Architecture",
-      econ: "[ECON] 📈 Econometrics",
-      se: "[SE] ⚙️ Software Eng."
-    },
-    portalHeroBadge: "🎓 University of Aberdeen · JC2001 Software Engineering",
-    portalHeroTitle: "Adaptive Cognitive Knowledge Graph &<br><span class=\"hero-gradient-text\">Exam Distractor Trap Diagnosis System</span>",
-    portalHeroDesc: "An intelligent diagnostic study assistant tailored for university STEM & Software Engineering curricula. Moving beyond rote memorisation to pinpoint underlying misconceptions, distractor traps, and prerequisite gaps via Socratic dialogues.",
-    pillGrounded: "⚡ GraphRAG Grounded Synthesis",
-    pillTraps: "🎯 36+ Distractor Traps & Misconceptions",
-    pillSocratic: "💬 Socratic Guided Inquiries",
-    pillRadar: "📊 5D Cognitive Competency Radar",
-    authCardTitle: "🚀 Student Identity Access & Fast Showcase",
-    authCardDesc: "Click any member profile below to load individual telemetry, or enter student ID:",
-    authInputPlaceholder: "Or enter Student ID / Name (e.g. 50106070 or Yuxuan Wu)",
-    authSubmitBtn: "Launch Study Workspace →",
-    authTip: "* Sandbox demo mode enabled. Click any card to enter interactive practice.",
-    featuresSubheading: "SYSTEM ARCHITECTURE & CAPABILITIES",
-    featuresHeading: "Four Core Capabilities: Conventional Quiz vs SmartStudy AI",
-    feat1Title: "01 · Misconception Diagnosis",
-    feat1Sub: "Distractor Trap Attribution",
-    feat1Desc: "<strong>Conventional Quiz Flaw:</strong> Merely scores correct/wrong without explaining the root misconception.<br><strong>SmartStudy Remedy:</strong> Every distractor is linked to specific traps and prerequisite blind spots. Picking an option unfolds a deep diagnosis drawer.",
-    feat1Tag: "Causal Attribution · Prerequisite Trace",
-    feat2Title: "02 · Socratic AI Companion",
-    feat2Sub: "Grounded Guided Inquiry",
-    feat2Desc: "<strong>Conventional AI Flaw:</strong> Dumps the final answer immediately, bypassing independent critical thinking.<br><strong>SmartStudy Remedy:</strong> Grounded in GraphRAG facts, the AI prompts stepped inquiry, nudging students to deduce core theorems independently.",
-    feat2Tag: "Zero Leakage · Stepped Guidance",
-    feat3Title: "03 · Knowledge Graph Topology",
-    feat3Sub: "Curriculum Concept Graph",
-    feat3Desc: "<strong>Conventional Study Flaw:</strong> Fragmented concepts cause exam confusion.<br><strong>SmartStudy Remedy:</strong> Visualises topological links across Software Engineering, Architecture, Econometrics, and Law (prerequisites, theorems, and common traps).",
-    feat3Tag: "Neo4j Topology · Prerequisite Links",
-    feat4Title: "04 · Cognitive Telemetry & Radar",
-    feat4Sub: "Real-time Skill Profiling",
-    feat4Desc: "<strong>Conventional Metric Flaw:</strong> Raw percentage score fails to reflect cognitive robustness.<br><strong>SmartStudy Remedy:</strong> Dynamically calculates 5 skill dimensions (Recall, Defense, Deduction, Synthesis, Boundary) to generate targeted review plans.",
-    feat4Tag: "5D Radar · Adaptive Tracking",
-    footerCourse: "University of Aberdeen · JC2001 Introduction to Software Engineering (2026–27)",
-    footerTeam: "Group 5 (BSc BMIS): Yuxuan Wu (PM · 50106070) · Yongtong Lin (BA · 50106038) · Sijian Wang (SA · 50106045) · Hao Jiang (Dev · 50106065) · Weixin Xie (QA · 50106034) · Zijian Zhang · Yusai Xi · Siqin Dong · Mingjie Yang · Zixuan Liang",
-    footerVersion: "SmartStudy Assistant PoC v1.0 · Grounded with GraphRAG & Dual-Mode Diagnostic Engine",
-    diagCorrectHeader: "Great Job! Concept accurately mastered, avoiding distractor traps!",
-    diagLoading: "🧠 Cognitive Engine analysing answer & trap topology...",
-    diagOfflineBadge: "[Offline Topology Fallback]",
-    diagOnlineBadge: "[AI Live Diagnosis]",
-    weakPointPrefix: "🔍 Prerequisite Blind Spot:",
-    deductionPrefix: "📉 Defense Index Impact:",
-    summonTutorBtn: "💬 Summon Socratic Tutor for Step-by-Step Guidance",
-    feedbackCorrectTip: "✔ Prerequisite Concept Mastery +4 | Defense Index +6",
-    radarRecall: "Recall",
-    radarBoundary: "Boundary",
-    radarDefense: "Defense",
-    radarSynthesis: "Synthesis",
-    radarPrecision: "Precision"
-  },
-  zh: {
-    brandName: "智学罗盘",
-    brandSubtitle: "每天学一点，慢慢变扎实",
-    courseBadge: "阿伯丁大学 JC2001 Group 5 软件工程实践",
-    fastEnter: "进入学习控制台 →",
-    backToPortal: "返回产品介绍主页",
-    tabQuiz: "智能刷题排雷",
-    tabTutor: "苏格拉底学伴",
-    tabGraph: "考点图谱全景",
-    tabReport: "学情综合诊断",
-    suitesHeading: "学习功能",
-    telemetryHeading: "我的学习",
-    groundingGate: "GROUNDING GATE",
-    hallucinationDrop: "HALLUCINATION DROP",
-    diagnosticEngine: "DIAGNOSTIC ENGINE",
-    streak: "STREAK",
-    apiStatus: "API: 沙箱模式",
-    switchBadge: "⇄ 切换",
-    radarTitle: "最近的学习状态",
-    radarCaption: "根据你的练习记录，找到下一步该复习的地方",
-    tutorName: "苏格拉底学霸助教",
-    tutorStatus: "会一步步提示你思考",
-    tutorInvite: "卡住了没关系。先说说你的想法，我会给你一个小提示，而不是直接把答案告诉你。", 
-    tutorBtn: "进入启发式学伴研讨室",
-    prevItem: "◀ PREV ITEM",
-    resetItem: "🔄 RESET",
-    nextItem: "下一题排雷练习 >",
-    counterPrefix: "第",
-    counterMid: "/",
-    counterSuffix: "题 · 今日已练 18 题",
-    benchmarkTag: "🎯 BENCHMARK TEST",
-    loadingStem: "正在加载题干...",
-    subjects: {
-      or: "[OR] 📐 运筹学",
-      mis: "[MIS] 🌐 管理信息系统",
-      prob_stat: "[MATH] 🎲 概率统计",
-      mkt: "[MKT] 🎯 市场营销",
-      eng: "[ENG] ✍️ 学术英语",
-      law: "[LAW] ⚖️ 民商法学",
-      cs: "[CS] 💻 体系结构",
-      econ: "[ECON] 📈 计量经济",
-      se: "[SE] ⚙️ 软件工程"
-    },
-    portalHeroBadge: "🎓 University of Aberdeen · JC2001 Software Engineering",
-    portalHeroTitle: "把每一次做错题，<br><span class=\"hero-gradient-text\">变成下一次进步的线索</span>",
-    portalHeroDesc: "不只告诉你答案对不对，还会帮你看懂错在哪里、该补哪一块。每天花一点时间，按自己的节奏练习、复习和回顾。",
-    pillGrounded: "📚 按课程整理知识点",
-    pillTraps: "🧭 看懂每次错题原因",
-    pillSocratic: "💬 一步步提示，不直接剧透",
-    pillRadar: "📈 记录自己的学习进度",
-    authCardTitle: "👋 从今天的学习开始",
-    authCardDesc: "选择一个体验身份，或者输入你的名字，马上开始练习：",
-    authInputPlaceholder: "输入你的名字或学号（例如：小王 或 50106070）",
-    authSubmitBtn: "开始学习",
-    authTip: "演示模式无需注册。你的学习记录只保存在当前浏览器中。",
-    featuresSubheading: "SYSTEM ARCHITECTURE & CAPABILITIES",
-    featuresHeading: "把学习拆成四件容易开始的小事",
-    feat1Title: "练一道题，知道错在哪里",
-    feat1Sub: "错题不只是一个红叉",
-    feat1Desc: "<strong>传统题库痛点：</strong>仅判断对错，无法解释“为什么错”。<br><strong>罗盘排雷方案：</strong>每个干扰项均绑定义题陷阱（Trap）与先修短板。选错即刻滑出诊断抽屉，直击思维误区。",
-    feat1Tag: "错因归因 · 先修溯源",
-    feat2Title: "卡住时，有人给你提示",
-    feat2Sub: "不直接告诉你答案",
-    feat2Desc: "<strong>传统 AI 痛点：</strong>直接倾倒标准答案，剥夺学生自主推导过程。<br><strong>罗盘导学方案：</strong>基于 GraphRAG 知识事实，采用多轮启发式反问，引导学生一步步自行推导出定理结论。",
-    feat2Tag: "零剧透 · 阶梯式点拨",
-    feat3Title: "把零散知识连起来",
-    feat3Sub: "看见前后知识点的关系",
-    feat3Desc: "<strong>传统复习痛点：</strong>知识孤岛零碎，考前死记硬背容易混淆。<br><strong>罗盘图谱方案：</strong>将法学、计组、计量经济与软工知识拓扑化，清晰展现“前置概念-核心定理-常见误区”连边。",
-    feat3Tag: "Neo4j 拓扑 · 概念脉络",
-    feat4Title: "知道下一步复习什么",
-    feat4Sub: "学习记录会给你方向",
-    feat4Desc: "<strong>传统评估痛点：</strong>单一正确率无法反映综合思维稳健度。<br><strong>罗盘诊断方案：</strong>实时计算五维能力（基础理解、陷阱防守、推演分析、综合迁移、知识广度），生成薄弱短板雷达。",
-    feat4Tag: "五维雷达 · 动态追踪",
-    footerCourse: "University of Aberdeen · JC2001 Introduction to Software Engineering (2026–27)",
-    footerTeam: "Group 5 (BSc BMIS) 全体成员：吴宇轩(PM · 50106070) · 林泳桐(BA · 50106038) · 王思鉴(SA · 50106045) · 江昊(Dev · 50106065) · 谢炜昕(QA · 50106034) · 张梓健 · 习羽赛 · 董思钦 · 杨明杰 · 梁子铉",
-    footerVersion: "SmartStudy Assistant PoC v1.0 · Grounded with GraphRAG & Dual-Mode Diagnostic Engine",
-    diagCorrectHeader: "太棒了！考点精准命中，成功避开出题陷阱！",
-    diagLoading: "🧠 认知引擎正在研判答案与陷阱拓扑...",
-    diagOfflineBadge: "[离线高可用图谱兜底]",
-    diagOnlineBadge: "[AI 实时诊断]",
-    weakPointPrefix: "🔍 盲区定位：",
-    deductionPrefix: "📉 易错扣减：",
-    summonTutorBtn: "💬 召唤苏格拉底学霸助教启发点拨",
-    feedbackCorrectTip: "✔ 基础概念牢固度 +4 | 排雷防守指数 +6",
-    radarRecall: "基础概念 (Recall)",
-    radarBoundary: "边界推演 (Boundary)",
-    radarDefense: "排雷防守 (Defense)",
-    radarSynthesis: "综合运用 (Synthesis)",
-    radarPrecision: "计算精度 (Precision)"
-  }
-};
 const API_BASE = (function() {
   if (typeof window !== "undefined" && window.location && window.location.origin && window.location.origin.startsWith("http")) {
     return window.location.origin;
@@ -1781,31 +1599,62 @@ const API_BASE = (function() {
   return "http://127.0.0.1:8000";
 })();
 
+// Only the latest request may update its view. Timeouts still use local fallback.
+function createRequestScope(timeoutMs = 10000) {
+  let revision = 0;
+  let controller = null;
+  let timer = null;
+  function cancel() {
+    revision += 1;
+    clearTimeout(timer);
+    controller?.abort();
+    controller = null;
+  }
+  return {
+    cancel,
+    start() {
+      cancel();
+      const version = revision;
+      const activeController = new AbortController();
+      controller = activeController;
+      timer = setTimeout(() => activeController.abort(), timeoutMs);
+      return {
+        signal: activeController.signal,
+        isCurrent: () => version === revision,
+        finish() {
+          if (version === revision) {
+            clearTimeout(timer);
+            controller = null;
+          }
+        }
+      };
+    }
+  };
+}
+
+const diagnosisRequests = createRequestScope();
+const reportRequests = createRequestScope();
+
 // =============================================================================
 // 全局状态机 (Global State)
 // =============================================================================
-const GEMINI_DEFAULT_KEY = "";
-const GEMINI_DEFAULT_URL = "https://uuapi.net/v1";
-const GEMINI_DEFAULT_MODEL = "gemini-3.8-flash";
+// Migrate legacy persistent credentials without exposing them to DOM/logging.
+const savedApiKey = (() => {
+  try {
+    const key = sessionStorage.getItem("smartstudy_apikey") || localStorage.getItem("smartstudy_apikey") || "";
+    if (key) sessionStorage.setItem("smartstudy_apikey", key);
+    localStorage.removeItem("smartstudy_apikey");
+    return key;
+  } catch { return ""; }
+})();
+const activeApiKey = savedApiKey?.trim() || "";
+const activeProvider = localStorage.getItem("smartstudy_provider") || "openai";
+// Restore each field independently. Never silently choose a host for someone's key.
+const activeApiUrl = localStorage.getItem("smartstudy_apiurl")?.trim() || "";
+const activeModel = localStorage.getItem("smartstudy_model")?.trim() || "";
 
-const savedApiKey = localStorage.getItem("smartstudy_apikey");
-const activeApiKey = (savedApiKey && savedApiKey.trim()) ? savedApiKey.trim() : GEMINI_DEFAULT_KEY;
-const activeProvider = localStorage.getItem("smartstudy_provider") || "gemini";
-const activeApiUrl = (savedApiKey && savedApiKey.trim()) ? (localStorage.getItem("smartstudy_apiurl") || GEMINI_DEFAULT_URL) : GEMINI_DEFAULT_URL;
-const activeModel = (savedApiKey && savedApiKey.trim()) ? (localStorage.getItem("smartstudy_model") || GEMINI_DEFAULT_MODEL) : GEMINI_DEFAULT_MODEL;
-
-const initialLang = localStorage.getItem("smartstudy_lang") || "zh";
-
-const DEFAULT_WEAK_LISTS = {
-  en: [
-    { tag: "Waterfall vs Agile Trade-offs", reason: "Confusing regulatory audit with extreme agile", count: 2 },
-    { tag: "SOLID & Dependency Inversion (DIP)", reason: "Direct coupling to low-level drivers without interface", count: 1 }
-  ],
-  zh: [
-    { tag: "除斥期间 vs 诉讼时效", reason: "混淆权利性质（形成权 vs 请求权）", count: 2 },
-    { tag: "顺序执行与乱序流水线", reason: "死搬 WAR 冒险导致判断失误", count: 1 }
-  ]
-};
+const initialLang = window.SiteI18n.language;
+const siteText = (key, values) => window.SiteI18n.t(key, values);
 
 const state = {
   lang: initialLang,
@@ -1825,34 +1674,11 @@ const state = {
     apiKey: activeApiKey,
     apiUrl: activeApiUrl,
     model: activeModel,
+    usePageImages: localStorage.getItem("smartstudy_page_images") === "true",
     neo4jUri: localStorage.getItem("smartstudy_neo4j") || "neo4j+s://smartstudy-aura.databases.neo4j.io",
     gateEnabled: localStorage.getItem("smartstudy_gate") !== "false"
-  },
-
-  // 学生能力五维画像 (0-100)
-  radar: {
-    recall: 76,       // 基础概念
-    boundary: 62,     // 边界推演
-    trapDefense: 65,  // 排雷防守
-    synthesis: 72,    // 综合运用
-    precision: 81     // 计算精度
-  },
-
-  // 历史刷题统计
-  stats: {
-    streakDays: 5,
-    trapsAvoided: 14,
-    totalAnswered: 18,
-    predictedScore: 86.5
-  },
-
-  // 待排雷薄弱考点列表
-  weakList: (initialLang === "zh" ? DEFAULT_WEAK_LISTS.zh : DEFAULT_WEAK_LISTS.en),
-  reportSubject: "all"
+  }
 };
-
-let miniRadarChart = null;
-let largeRadarChart = null;
 
 // =============================================================================
 // DOM 加载与初始化
@@ -1860,15 +1686,15 @@ let largeRadarChart = null;
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initNavTabs();
+  document.querySelector(".tutor-launch-btn")?.addEventListener("click", () => {
+    document.querySelector('.nav-tab-item[data-view="tutor"]')?.click();
+  });
   initWorkspaceHome();
   initApiModal();
   initSubjectSelector();
-  initRadarCharts();
   loadQuestion();
   renderGraph();
   initSocraticChat();
-  updateStatCards();
-  initReportFilters();
   checkBackendHealth();
   initAuthPortal();
   initI18n();
@@ -1876,106 +1702,16 @@ document.addEventListener("DOMContentLoaded", () => {
   initSpotlightCards();
   initComparisonSandbox();
   initCommandPalette();
+  const publicId = new URLSearchParams(window.location.search).get("public");
+  if (publicId) window.openPublicStudyProfile?.(publicId);
 });
 
 // =============================================================================
 // 产品介绍门户与学生档案登录控制器 (Landing & Auth Portal Controller)
 // =============================================================================
 const DEMO_STUDENTS_CONFIG = {
-  en: [
-    {
-      id: "50106070",
-      name: "Yuxuan Wu",
-      role: "PM · Group Leader",
-      avatar: "YW",
-      subject: "se",
-      subjectLabel: "⚙️ Software Eng.",
-      streak: 5
-    },
-    {
-      id: "50106038",
-      name: "Yongtong Lin",
-      role: "Lead BA · Requirements",
-      avatar: "YL",
-      subject: "econ",
-      subjectLabel: "📈 Econometrics",
-      streak: 4
-    },
-    {
-      id: "50106045",
-      name: "Sijian Wang",
-      role: "Chief Architect",
-      avatar: "SW",
-      subject: "cs",
-      subjectLabel: "💻 Architecture",
-      streak: 6
-    },
-    {
-      id: "50106065",
-      name: "Hao Jiang",
-      role: "Development Lead",
-      avatar: "HJ",
-      subject: "se",
-      subjectLabel: "⚙️ Software Eng.",
-      streak: 7
-    },
-    {
-      id: "guest",
-      name: "Guest Learner",
-      role: "Instant Sandbox Access",
-      avatar: "GL",
-      subject: "se",
-      subjectLabel: "🚀 Instant Sandbox",
-      streak: 1
-    }
-  ],
-  zh: [
-    {
-      id: "50106070",
-      name: "吴宇轩",
-      role: "PM · 课题组组长",
-      avatar: "吴",
-      subject: "se",
-      subjectLabel: "⚙️ 软件工程",
-      streak: 5
-    },
-    {
-      id: "50106038",
-      name: "林泳桐",
-      role: "Lead BA · 需求主管",
-      avatar: "林",
-      subject: "econ",
-      subjectLabel: "📈 计量经济",
-      streak: 4
-    },
-    {
-      id: "50106045",
-      name: "王思鉴",
-      role: "Architect · 架构主管",
-      avatar: "王",
-      subject: "cs",
-      subjectLabel: "💻 计算机体系",
-      streak: 6
-    },
-    {
-      id: "50106065",
-      name: "江昊",
-      role: "Dev Lead · 开发主管",
-      avatar: "江",
-      subject: "se",
-      subjectLabel: "⚙️ 软件工程",
-      streak: 7
-    },
-    {
-      id: "guest",
-      name: "访客体验生",
-      role: "Guest · 速通免密",
-      avatar: "客",
-      subject: "se",
-      subjectLabel: "🚀 全功能体验",
-      streak: 1
-    }
-  ]
+  en: [{ id: "50106070", name: "Yuxuan Wu", role: "Sample · Group Leader", avatar: "YW", subject: "se", subjectLabel: "Software Engineering" }],
+  zh: [{ id: "50106070", name: "吴宇轩", role: "样板档案 · 课题组组长", avatar: "吴", subject: "se", subjectLabel: "软件工程" }]
 };
 
 function getDemoStudents() {
@@ -1991,16 +1727,15 @@ function switchRootView(view) {
   if (view === "workspace") {
     portal.style.display = "none";
     shell.style.display = "flex";
-    localStorage.setItem("smartstudy_current_view", "workspace");
     setTimeout(() => {
       window.dispatchEvent(new Event("resize"));
-      if (typeof rebuildRadarCharts === "function") rebuildRadarCharts();
       if (typeof renderGraph === "function") renderGraph();
     }, 60);
   } else {
     shell.style.display = "none";
     portal.style.display = "block";
-    localStorage.setItem("smartstudy_current_view", "portal");
+    renderPortalAccount();
+    window.PublicStudyProfiles?.refresh();
   }
 }
 
@@ -2022,37 +1757,133 @@ function switchSubject(sub) {
   if (typeof resetChatWithContext === "function") resetChatWithContext();
 }
 
+function resolveStudentProfile(student) {
+  if (!student || typeof student.name !== "string" || !student.name.trim()) return null;
+  if (student.is_demo === false || student.workspace_type === "personal") return student;
+  const aliases = Object.values(DEMO_STUDENTS_CONFIG).flat();
+  const demo = aliases.find(item => item.id === student.id &&
+    item.name.toLowerCase() === student.name.trim().toLowerCase());
+  if (demo || student.is_demo === true) {
+    return getDemoStudents().find(item => item.id === student.id) || student;
+  }
+  // Older pages assigned custom names the first demo ID. Never restore those as a demo.
+  const saved = window.PersonalWorkspace?.profiles().find(item =>
+    item.name.toLowerCase() === student.name.trim().toLowerCase());
+  return saved || { ...student, is_demo: false, workspace_type: "personal",
+    needs_reauthentication: true, major: student.major || "个人学习空间" };
+}
+
 function applyStudentProfile(student) {
+  student = resolveStudentProfile(student);
   if (!student) return;
   state.currentUser = student;
-  localStorage.setItem("smartstudy_current_user", JSON.stringify(student));
 
   const nameEl = document.getElementById("current-user-name");
-  const roleEl = document.getElementById("current-user-role");
   const avatarEl = document.getElementById("current-user-avatar");
   if (nameEl) nameEl.textContent = student.name;
-  if (roleEl) roleEl.textContent = `${student.role} (${student.id})`;
+  renderStudentRole();
   if (avatarEl) avatarEl.textContent = student.avatar || student.name.charAt(0);
-
-  const streakStrong = document.querySelector(".streak-badge strong");
-  if (streakStrong && student.streak) streakStrong.textContent = student.streak;
+  if (window.PersonalWorkspace) {
+    window.PersonalWorkspace.activate(student);
+  }
+  if (student.is_demo === false || student.workspace_type === "personal") return;
 
   if (student.subject && DB[student.subject] && typeof switchSubject === "function") {
     switchSubject(student.subject);
   }
 }
 
+function renderStudentRole() {
+  const student = state.currentUser;
+  const roleEl = document.getElementById("current-user-role");
+  if (!student || !roleEl) return;
+  const role = student.is_demo === false || student.workspace_type === "personal"
+    ? window.SiteI18n.academicName(student.major || student.role, student.major_en, student.major_zh)
+    : student.role;
+  roleEl.textContent = `${role} (${student.id})`;
+}
+
+function savedPersonalSessions() {
+  try { return JSON.parse(localStorage.getItem("smartstudy_personal_sessions")) || {}; }
+  catch { return {}; }
+}
+
+function currentPortalAccount() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("smartstudy_current_user"));
+    const profile = resolveStudentProfile(saved);
+    if (profile && (saved.portal_sample_login || (!profile.needs_reauthentication && savedPersonalSessions()[profile.id]))) {
+      return profile;
+    }
+  } catch { /* Unreadable legacy storage falls back to the guest header. */ }
+  return null;
+}
+
+function renderPortalAccount() {
+  const signIn = document.getElementById("portal-auth-nav-btn");
+  const account = document.getElementById("portal-account");
+  if (!signIn || !account) return;
+  const profile = currentPortalAccount();
+  signIn.hidden = Boolean(profile);
+  account.hidden = !profile;
+  document.getElementById("portal-auth-nav-label").textContent = siteText("auth.signIn");
+  const name = profile?.name.trim() || "";
+  const words = name.split(/\s+/);
+  const initials = words.length > 1 ? Array.from(words[0])[0] + Array.from(words[words.length - 1])[0] : Array.from(name)[0];
+  document.getElementById("portal-account-avatar").textContent = initials?.toUpperCase() || "";
+  document.getElementById("portal-account-name").textContent = name;
+  document.getElementById("portal-account-toggle").setAttribute("aria-label", siteText("auth.accountOptions", { name }));
+  document.getElementById("portal-account-workspace").textContent = siteText("auth.profile");
+  document.getElementById("portal-account-logout").textContent = siteText("auth.signOut");
+  if (!profile) account.open = false;
+}
+
+function finishPortalSignIn(profile) {
+  state.currentUser = null;
+  window.PersonalWorkspace?.activate(null);
+  localStorage.setItem("smartstudy_current_user", JSON.stringify(profile));
+  closeAuthModal();
+  switchRootView("portal");
+  window.scrollTo(0, 0);
+  document.getElementById("portal-account-toggle")?.focus();
+}
+
+function enterPortalWorkspace() {
+  document.getElementById("portal-account").open = false;
+  applyStudentProfile(currentPortalAccount() || getDemoStudents()[0]);
+  switchRootView("workspace");
+  window.scrollTo(0, 0);
+}
+
+function signOutFromPortal() {
+  const profile = currentPortalAccount();
+  if (profile) {
+    const sessions = savedPersonalSessions();
+    delete sessions[profile.id];
+    localStorage.setItem("smartstudy_personal_sessions", JSON.stringify(sessions));
+  }
+  localStorage.removeItem("smartstudy_current_user");
+  state.currentUser = null;
+  window.PersonalWorkspace?.activate(null);
+  closeAuthModal();
+  switchRootView("portal");
+  window.scrollTo(0, 0);
+  document.getElementById("portal-auth-nav-btn")?.focus();
+}
+
 function renderDemoAccounts() {
+  window.PersonalWorkspace?.renderProfiles();
   const demoContainer = document.getElementById("portal-demo-accounts");
   if (demoContainer) {
     const students = getDemoStudents();
     demoContainer.innerHTML = students.map(s => `
-      <div class="demo-user-card" data-student-id="${s.id}" title="${state.lang === 'zh' ? '点击以【' + s.name + '】身份登入并进入控制台' : 'Click to launch workspace as ' + s.name}">
+      <button type="button" class="demo-user-card" data-student-id="${s.id}" title="${siteText("auth.openSample")}">
         <div class="demo-avatar">${s.avatar}</div>
         <div class="demo-name">${s.name}</div>
         <div class="demo-role">${s.role}</div>
         <div class="demo-subject">${s.subjectLabel}</div>
-      </div>
+        <span class="portal-profile-action">${siteText("auth.trySample")}</span>
+      </button>
     `).join("");
 
     demoContainer.querySelectorAll(".demo-user-card").forEach(card => {
@@ -2092,297 +1923,60 @@ function renderDemoAccounts() {
 }
 
 function applyLanguage(lang) {
+  reportRequests.cancel();
+  lang = window.SiteI18n.setLanguage(lang);
   state.lang = lang;
-  localStorage.setItem("smartstudy_lang", lang);
+  window.SiteI18n.render();
+  document.title = siteText("site.title");
+  renderSandboxFeedback();
+  if (document.getElementById("cmd-palette-overlay")?.style.display === "flex") {
+    filterCommandPalette(document.getElementById("cmd-palette-input").value.trim());
+  }
   DB = (lang === "zh") ? DB_ZH : DB_EN;
-  const dict = I18N[lang] || I18N.en;
 
   // 1. Language Toggle Buttons
   const portalLangBtn = document.getElementById("portal-lang-btn");
   if (portalLangBtn) {
     const label = portalLangBtn.querySelector(".lang-label");
-    if (label) label.textContent = (lang === "zh") ? "中文" : "English";
-    portalLangBtn.title = (lang === "zh") ? "切换为英文 (Switch to English)" : "Switch to Chinese / 切换中文";
+    if (label) label.textContent = siteText("site.language");
+    portalLangBtn.title = siteText("site.switchLanguage");
   }
   const sidebarLangBtn = document.getElementById("sidebar-lang-btn");
   if (sidebarLangBtn) {
     const label = sidebarLangBtn.querySelector(".lang-label");
-    if (label) label.textContent = (lang === "zh") ? "中文" : "EN";
-    sidebarLangBtn.title = (lang === "zh") ? "切换为英文 (Switch to English)" : "Switch to Chinese / 切换中文";
+    if (label) label.textContent = siteText("site.languageShort");
+    sidebarLangBtn.title = siteText("site.switchLanguage");
   }
 
-  // 2. Portal Header & Hero
-  const portalBrandSub = document.getElementById("portal-brand-sub");
-  if (portalBrandSub) portalBrandSub.textContent = dict.courseBadge;
-
-  const fastEnterText = document.getElementById("portal-fast-enter-text");
-  if (fastEnterText) fastEnterText.textContent = dict.fastEnter;
-
-  const portalAuthNavLabel = document.getElementById("portal-auth-nav-label");
-  if (portalAuthNavLabel) portalAuthNavLabel.textContent = (lang === "zh") ? "学生登录" : "Sign In";
-
-
-  const heroBadge = document.getElementById("portal-hero-badge-text") || document.querySelector(".portal-badge-pill span:not(.pulse-dot)");
-  if (heroBadge) heroBadge.textContent = dict.portalHeroBadge;
-
-  const heroTitle = document.querySelector(".portal-hero-title");
-  if (heroTitle) heroTitle.innerHTML = dict.portalHeroTitle;
-
-  const heroDesc = document.querySelector(".portal-hero-desc");
-  if (heroDesc) heroDesc.textContent = dict.portalHeroDesc;
-
-  const pills = document.querySelectorAll(".portal-highlights-row .portal-pill-chip");
-  if (pills && pills.length >= 4) {
-    pills[0].textContent = dict.pillGrounded;
-    pills[1].textContent = dict.pillTraps;
-    pills[2].textContent = dict.pillSocratic;
-    pills[3].textContent = dict.pillRadar;
-  }
-
-  // 3. Auth Card
-  const authCardTitle = document.querySelector(".auth-card-header div:first-child span:last-child");
-  if (authCardTitle) authCardTitle.textContent = dict.authCardTitle;
-
-  const authCardDesc = document.querySelector(".auth-card-header div:last-child");
-  if (authCardDesc) authCardDesc.textContent = dict.authCardDesc;
-
-  const usernameInput = document.getElementById("portal-username-input");
-  if (usernameInput) usernameInput.placeholder = dict.authInputPlaceholder;
-
-  const loginBtn = document.getElementById("portal-login-btn");
-  if (loginBtn) loginBtn.innerHTML = `${dict.authSubmitBtn}`;
-
-  const loginTip = document.getElementById("portal-login-tip");
-  if (loginTip) loginTip.textContent = dict.authTip;
-
-  // Re-render student cards
+  renderPortalAccount();
+  const authSubmit = document.getElementById("submit-auth-btn");
+  if (authSubmit && !authRequest) authSubmit.textContent = authSubmitLabel();
   renderDemoAccounts();
-
-  // 4. Features Section
-  const featuresSub = document.querySelector(".portal-features-section div div:first-child");
-  if (featuresSub) featuresSub.textContent = dict.featuresSubheading;
-
-  const featuresHeading = document.querySelector(".portal-features-section div h2");
-  if (featuresHeading) featuresHeading.textContent = dict.featuresHeading;
-
-  const featureCards = document.querySelectorAll(".portal-feature-card");
-  if (featureCards && featureCards.length >= 4) {
-    featureCards[0].querySelector(".feature-card-title").textContent = dict.feat1Title;
-    featureCards[0].querySelector(".feature-card-subtitle").textContent = dict.feat1Sub;
-    featureCards[0].querySelector(".feature-card-p").innerHTML = dict.feat1Desc;
-    featureCards[0].querySelector(".feature-card-tag").textContent = dict.feat1Tag;
-
-    featureCards[1].querySelector(".feature-card-title").textContent = dict.feat2Title;
-    featureCards[1].querySelector(".feature-card-subtitle").textContent = dict.feat2Sub;
-    featureCards[1].querySelector(".feature-card-p").innerHTML = dict.feat2Desc;
-    featureCards[1].querySelector(".feature-card-tag").textContent = dict.feat2Tag;
-
-    featureCards[2].querySelector(".feature-card-title").textContent = dict.feat3Title;
-    featureCards[2].querySelector(".feature-card-subtitle").textContent = dict.feat3Sub;
-    featureCards[2].querySelector(".feature-card-p").innerHTML = dict.feat3Desc;
-    featureCards[2].querySelector(".feature-card-tag").textContent = dict.feat3Tag;
-
-    featureCards[3].querySelector(".feature-card-title").textContent = dict.feat4Title;
-    featureCards[3].querySelector(".feature-card-subtitle").textContent = dict.feat4Sub;
-    featureCards[3].querySelector(".feature-card-p").innerHTML = dict.feat4Desc;
-    featureCards[3].querySelector(".feature-card-tag").textContent = dict.feat4Tag;
-  }
-
-  // 5. Portal Footer
-  const footerCourse = document.querySelector(".portal-footer div:nth-child(1)");
-  if (footerCourse) footerCourse.textContent = dict.footerCourse;
-
-  const footerTeam = document.querySelector(".portal-footer div:nth-child(2)");
-  if (footerTeam) footerTeam.textContent = dict.footerTeam;
-
-  const footerVersion = document.querySelector(".portal-footer div:nth-child(3)");
-  if (footerVersion) footerVersion.textContent = dict.footerVersion;
-
-  // 6. Sidebar (App Shell)
-  const brandName = document.querySelector(".brand-meta .brand-name");
-  if (brandName) brandName.textContent = dict.brandName;
-
-  const brandSub = document.querySelector(".brand-meta .brand-subtitle");
-  if (brandSub) brandSub.textContent = dict.brandSubtitle;
-
-  const backToPortalSpan = document.querySelector("#back-to-portal-btn span");
-  if (backToPortalSpan) backToPortalSpan.textContent = dict.backToPortal;
-
-  const navHeading = document.querySelector(".nav-group-heading");
-  if (navHeading) navHeading.textContent = dict.suitesHeading;
-
-  const tabQuiz = document.querySelector('.nav-tab-item[data-view="quiz"] .tab-label');
-  if (tabQuiz) tabQuiz.textContent = dict.tabQuiz;
-
-  const tabTutor = document.querySelector('.nav-tab-item[data-view="tutor"] .tab-label');
-  if (tabTutor) tabTutor.textContent = dict.tabTutor;
-
-  const tabGraph = document.querySelector('.nav-tab-item[data-view="graph"] .tab-label');
-  if (tabGraph) tabGraph.textContent = dict.tabGraph;
-
-  const tabReport = document.querySelector('.nav-tab-item[data-view="report"] .tab-label');
-  if (tabReport) tabReport.textContent = dict.tabReport;
-
-  const apiStatusText = document.getElementById("nav-api-status-text");
-  if (apiStatusText) apiStatusText.textContent = dict.apiStatus;
-
-  const switchBadge = document.querySelector(".user-switch-badge");
-  if (switchBadge) switchBadge.textContent = dict.switchBadge;
-
-  // 7. Subject Buttons in Quiz view
-  const subBtns = document.querySelectorAll(".subject-btn");
-  subBtns.forEach(btn => {
-    const s = btn.getAttribute("data-subject");
-    if (s && dict.subjects[s]) {
-      btn.textContent = dict.subjects[s];
-    }
-  });
-
-  // 8. Quiz Actions
-  const prevBtn = document.getElementById("prev-q-btn");
-  if (prevBtn) prevBtn.textContent = dict.prevItem;
-
-  const resetBtn = document.getElementById("reset-q-btn");
-  if (resetBtn) resetBtn.textContent = dict.resetItem;
-
-  const nextBtn = document.getElementById("next-q-btn");
-  if (nextBtn) nextBtn.textContent = dict.nextItem;
-
-  // 9. Quiz Sidebar Cards
-  const radarTitle = document.querySelector(".quiz-sidebar .side-title span");
-  if (radarTitle) radarTitle.textContent = dict.radarTitle;
-
-  const radarCaption = document.querySelector(".quiz-sidebar .radar-caption");
-  if (radarCaption) radarCaption.textContent = dict.radarCaption;
-
-  const compName = document.querySelector(".companion-name");
-  if (compName) compName.textContent = dict.tutorName;
-
-  const compStatus = document.querySelector(".companion-status");
-  if (compStatus) compStatus.innerHTML = `<span class="status-dot"></span> ${dict.tutorStatus}`;
-
-  const compBubble = document.querySelector(".companion-bubble");
-  if (compBubble) compBubble.textContent = dict.tutorInvite;
-
-  const tutorLaunchBtn = document.querySelector(".tutor-launch-btn");
-  if (tutorLaunchBtn) tutorLaunchBtn.textContent = dict.tutorBtn;
-
-  // 10. Socratic Chat View
-  const chatTitle = document.querySelector(".chat-title");
-  if (chatTitle) {
-    chatTitle.textContent = (lang === "zh")
-      ? "启发式苏格拉底学霸助教 (SOCRATIC AGENT)"
-      : "Socratic Reasoning AI Tutor (SOCRATIC AGENT)";
-  }
-  const chatSubtitle = document.querySelector(".chat-subtitle");
-  if (chatSubtitle) {
-    chatSubtitle.textContent = (lang === "zh")
-      ? "接入学科本体知识图谱 · 强制学术置信度仲裁 · 幻觉发生率降低 68.4%"
-      : "Grounded in Curriculum Knowledge Graph · Grounding Gate ≥ 85% · Hallucination Rate Drop -68.4%";
-  }
-
-  const chips = document.querySelectorAll(".quick-chip");
-  if (chips && chips.length >= 4) {
-    if (lang === "zh") {
-      chips[0].textContent = "💡 为什么这个选项是高频出题陷阱？";
-      chips[1].textContent = "⛓️ 解这道题必须掌握哪些前置定理？";
-      chips[2].textContent = "🎯 请给我一道同构变式强化题";
-      chips[3].textContent = "🔍 怎样快速区分这些核心概念与边界条件？";
-    } else {
-      chips[0].textContent = "💡 Why is this option a frequent distractor trap?";
-      chips[1].textContent = "⛓️ What prerequisite theorems are essential for this problem?";
-      chips[2].textContent = "🎯 Provide an isomorphic problem for reinforcement";
-      chips[3].textContent = "🔍 How to rigorously distinguish between core concepts?";
-    }
-  }
-
-  const chatInput = document.getElementById("chat-input-text");
-  if (chatInput) {
-    chatInput.placeholder = (lang === "zh")
-      ? "向苏格拉底助教输入你的解题思考或疑问（支持探讨推导思路与前置条件）..."
-      : "Enter your reasoning, hypothesis, or questions for Socratic dialogue...";
-  }
-
-  const chatSendBtn = document.getElementById("chat-send-btn");
-  if (chatSendBtn) chatSendBtn.textContent = (lang === "zh") ? "发 送" : "SEND";
-
-  // 11. Knowledge Graph View
-  const graphTitle = document.querySelector("#view-graph .section-title");
-  if (graphTitle) {
-    graphTitle.textContent = (lang === "zh")
-      ? "学科知识本体与出题陷阱拓扑图谱 (NEO4J DAG VISUALIZER)"
-      : "Curriculum Ontology & Exam Distractor Topology (NEO4J DAG VISUALIZER)";
-  }
-  const graphDesc = document.querySelector("#view-graph .section-desc");
-  if (graphDesc) {
-    graphDesc.textContent = (lang === "zh")
-      ? "核心考点 (Core Concept)、先修依赖 (Prerequisites) 与 认知混淆易错点 (Misconception Traps)"
-      : "Core Syllabus Concepts, Prerequisite Dependencies, and Cognitive Misconception Traps";
-  }
-  const graphLegends = document.querySelectorAll(".graph-legend-item span");
-  if (graphLegends && graphLegends.length >= 3) {
-    graphLegends[0].textContent = (lang === "zh") ? "核心考核考点" : "Core Syllabus Concept";
-    graphLegends[1].textContent = (lang === "zh") ? "前置定理基础" : "Prerequisite Foundation";
-    graphLegends[2].textContent = (lang === "zh") ? "典型易错陷阱" : "Distractor Misconception Trap";
-  }
-
-  // 12. Analytics & Report View
-  const statLabels = document.querySelectorAll("#view-report .stat-label");
-  if (statLabels && statLabels.length >= 4) {
-    statLabels[0].textContent = (lang === "zh") ? "CONSECUTIVE DAYS / 连续打卡" : "CONSECUTIVE STUDY DAYS";
-    statLabels[1].textContent = (lang === "zh") ? "TRAPS IDENTIFIED / 识破陷阱" : "TRAPS DEFENDED";
-    statLabels[2].textContent = (lang === "zh") ? "PREDICTED SCORE / 模拟预测" : "PROJECTED EXAM SCORE";
-    statLabels[3].textContent = (lang === "zh") ? "GROUNDING CONFIDENCE / 仲裁可信度" : "GROUNDING CONFIDENCE";
-  }
-
-  const radarBigTitle = document.querySelector("#view-report .panel-title span");
-  if (radarBigTitle) {
-    radarBigTitle.textContent = (lang === "zh")
-      ? "认知能力五维全景画像 (ECharts 5.5.1 Radar)"
-      : "Cognitive Competency 5D Panorama (ECharts 5.5.1)";
-  }
-
-  const defectLogTitle = document.querySelector("#view-report .defect-panel .panel-title span");
-  if (defectLogTitle) {
-    defectLogTitle.textContent = (lang === "zh")
-      ? "重点攻坚与薄弱知识点排雷队列 (BENCHMARK DEFECT LOG)"
-      : "Curriculum Defect Queue & Target Review (BENCHMARK DEFECT LOG)";
-  }
-
-  const colTopic = document.querySelector(".col-topic");
-  if (colTopic) {
-    colTopic.textContent = (lang === "zh")
-      ? "DEFECT TARGET & REASON / 考点与归因"
-      : "DEFECT TARGET & CAUSAL ATTRIBUTION";
-  }
-
-  const evalRec = document.querySelector(".eval-rec-box");
-  if (evalRec) {
-    evalRec.innerHTML = (lang === "zh")
-      ? `💡 <strong>EVAL RECOMMENDATION</strong>: 自适应追踪模型判定：建议今日优先复习上述失误考点前置定理，并完成 1 道同构变式强化题。`
-      : `💡 <strong>EVAL RECOMMENDATION</strong>: Adaptive tracker indicates: Focus today on prerequisite theorems for flagged items, then complete 1 reinforcement item.`;
-  }
+  window.PublicStudyProfiles?.render();
+  updateApiBadge();
+  renderStudentRole();
+  renderReportNotice();
 
   // 13. Update Active Student Profile Display
-  if (state.currentUser) {
+  if (state.currentUser && state.currentUser.is_demo !== false && state.currentUser.workspace_type !== "personal") {
     const matched = getDemoStudents().find(s => s.id === state.currentUser.id);
     if (matched) {
       applyStudentProfile(matched);
     }
   }
 
-  // 14. Update WeakList language
-  state.weakList = (lang === "zh") ? DEFAULT_WEAK_LISTS.zh : DEFAULT_WEAK_LISTS.en;
-
-  // 15. Reload Question, Radar Charts and Graph
   loadQuestion();
-  if (typeof rebuildRadarCharts === "function") rebuildRadarCharts();
+  const chat = document.getElementById("chat-msgs-container");
+  if (chat?.firstElementChild) updateChatIntro();
   if (typeof renderGraph === "function") renderGraph();
-  updateStatCards();
+  document.dispatchEvent(new Event("smartstudy-language-changed"));
 }
 
 function initI18n() {
-  const currentLang = localStorage.getItem("smartstudy_lang") || "zh";
+  const currentLang = window.SiteI18n.language;
+  window.addEventListener("pageshow", () => {
+    if (window.SiteI18n.savedLanguage() !== state.lang) applyLanguage(window.SiteI18n.savedLanguage());
+  });
 
   const portalLangBtn = document.getElementById("portal-lang-btn");
   if (portalLangBtn) {
@@ -2407,11 +2001,18 @@ function initI18n() {
 // 学生档案与登录门户交互逻辑 (Auth Portal & Modal Identity Switcher)
 // =============================================================================
 let currentAuthMode = "login"; // "login" | "register"
+let authRequest = null;
+
+function authSubmitLabel() {
+  return siteText(currentAuthMode === "register" ? "auth.create" : "auth.logIn");
+}
 
 function openAuthModal(defaultTab = "login") {
   const loginModal = document.getElementById("login-modal");
   if (!loginModal) return;
   loginModal.style.display = "flex";
+  const logout = document.getElementById("logout-btn");
+  if (logout) logout.hidden = !currentPortalAccount();
   renderDemoAccounts();
   setAuthTab(defaultTab);
   const input = document.getElementById("auth-username-input");
@@ -2421,6 +2022,7 @@ function openAuthModal(defaultTab = "login") {
 }
 
 function closeAuthModal() {
+  authRequest?.abort();
   const loginModal = document.getElementById("login-modal");
   if (loginModal) loginModal.style.display = "none";
   const feedback = document.getElementById("auth-feedback-banner");
@@ -2440,20 +2042,16 @@ function setAuthTab(mode) {
     tabRegister?.classList.add("active");
     tabLogin?.classList.remove("active");
     if (majorGroup) majorGroup.style.display = "block";
-    if (submitBtn) {
-      submitBtn.textContent = (state.lang === "zh") ? "立即创建档案并进入" : "Create Profile & Enter";
-    }
   } else {
     tabLogin?.classList.add("active");
     tabRegister?.classList.remove("active");
     if (majorGroup) majorGroup.style.display = "none";
-    if (submitBtn) {
-      submitBtn.textContent = (state.lang === "zh") ? "立即登录并进入" : "Sign In & Enter";
-    }
   }
+  if (submitBtn && !authRequest) submitBtn.textContent = authSubmitLabel();
 }
 
 async function handleModalAuthSubmit() {
+  if (authRequest) return;
   const usernameInput = document.getElementById("auth-username-input");
   const pwdInput = document.getElementById("auth-password-input");
   const majorSelect = document.getElementById("auth-major-select");
@@ -2465,145 +2063,65 @@ async function handleModalAuthSubmit() {
     if (feedback) {
       feedback.style.display = "block";
       feedback.className = "api-status-banner api-status-error";
-      feedback.textContent = (state.lang === "zh") ? "⚠️ 请输入学号或学生姓名" : "⚠️ Please enter your student ID or name";
+      feedback.textContent = siteText("auth.enterId");
     }
     usernameInput?.focus();
     return;
   }
 
-  const isZh = (state.lang === "zh");
+  const isRegister = currentAuthMode === "register";
+  if (isRegister && (!(majorSelect?.value.trim()) || (pwdInput?.value.length || 0) < 6)) {
+    feedback.style.display = "block";
+    feedback.className = "api-status-banner api-status-error";
+    feedback.textContent = siteText("auth.registerValidation");
+    return;
+  }
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.innerHTML = `<span class="spin">⏳</span> ${isZh ? "验证中..." : "Authenticating..."}`;
+    submitBtn.innerHTML = `<span class="spin">⏳</span> ${siteText("auth.authenticating")}`;
   }
 
+  const request = new AbortController();
+  authRequest = request;
   try {
-    let studentObj = null;
-
-    if (currentAuthMode === "register") {
-      const subject = majorSelect ? majorSelect.value : "se";
-      const res = await fetch(`${API_BASE}/api/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          student_id: val && val.match(/^\d+$/) ? val : `STU-${Math.floor(Math.random() * 90000 + 10000)}`,
-          name: val,
-          preferred_subject: subject,
-          password: pwdInput ? pwdInput.value : ""
-        })
-      });
-      if (res.ok) {
-        const payload = await res.json();
-        studentObj = payload.user;
-      }
-    } else {
-      const res = await fetch(`${API_BASE}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          student_id: val,
-          password: pwdInput ? pwdInput.value : ""
-        })
-      });
-      if (res.ok) {
-        const payload = await res.json();
-        studentObj = payload.user;
-      }
+    const password = pwdInput?.value || "";
+    const body = isRegister
+      ? { student_id: /^\d+$/.test(val) ? val : "", name: val, major: majorSelect.value.trim(),
+          major_en: document.getElementById("auth-major-en")?.value.trim() || "",
+          major_zh: document.getElementById("auth-major-zh")?.value.trim() || "", password }
+      : { student_id: val, password };
+    const response = await fetch(`${API_BASE}/api/auth/${isRegister ? "register" : "login"}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: request.signal
+    });
+    const payload = await response.json();
+    if (request.signal.aborted) return;
+    if (!response.ok) {
+      const fallback = isRegister ? siteText("auth.createFailed") : siteText("auth.loginFailed");
+      throw new Error(window.SiteI18n.language === "zh" && typeof payload.detail === "string" ? payload.detail : fallback);
     }
-
-    if (!studentObj) {
-      // 离线环境本地兜底匹配
-      const students = getDemoStudents();
-      studentObj = students.find(s => s.id === val || s.name.toLowerCase() === val.toLowerCase());
-      if (!studentObj) {
-        studentObj = {
-          id: val && val.match(/^\d+$/) ? val : "50106070",
-          name: val,
-          role: isZh ? "BSc BMIS · 学生档案" : "BSc BMIS · Student Profile",
-          avatar: val.charAt(0) || "学",
-          subject: (majorSelect && currentAuthMode === "register") ? majorSelect.value : "se",
-          subjectLabel: isZh ? "⚙️ 软件工程" : "⚙️ Software Eng.",
-          streak: 1
-        };
-      }
-    }
-
-    if (feedback) {
-      feedback.style.display = "block";
-      feedback.className = "api-status-banner api-status-ok";
-      feedback.textContent = isZh ? "✅ 验证通过，正在加载学习工作台..." : "✅ Authentication successful, loading workspace...";
-    }
-
-    setTimeout(() => {
-      applyStudentProfile(studentObj);
-      closeAuthModal();
-      switchRootView("workspace");
-      if (feedback) feedback.style.display = "none";
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = (currentAuthMode === "register")
-          ? (isZh ? "立即创建档案并进入" : "Create Profile & Enter")
-          : (isZh ? "立即登录并进入" : "Sign In & Enter");
-      }
-    }, 400);
-
+    if (!resolveStudentProfile(payload.user)) throw new Error(siteText("auth.invalidProfile"));
+    window.PersonalWorkspace?.remember(payload);
+    if (pwdInput) pwdInput.value = "";
+    finishPortalSignIn(payload.user.is_demo ? { ...payload.user, portal_sample_login: true } : payload.user);
   } catch (e) {
-    // 离线降级
-    const students = getDemoStudents();
-    const studentObj = students.find(s => s.id === val || s.name.toLowerCase() === val.toLowerCase()) || {
-      id: val && val.match(/^\d+$/) ? val : "50106070",
-      name: val,
-      role: isZh ? "BSc BMIS · 学生档案" : "BSc BMIS · Student Profile",
-      avatar: val.charAt(0) || "学",
-      subject: "se",
-      subjectLabel: isZh ? "⚙️ 软件工程" : "⚙️ Software Eng.",
-      streak: 1
-    };
-    applyStudentProfile(studentObj);
-    closeAuthModal();
-    switchRootView("workspace");
+    if (request.signal.aborted) return;
+    feedback.style.display = "block";
+    feedback.className = "api-status-banner api-status-error";
+    feedback.textContent = e.message === "Failed to fetch" ? siteText("auth.offline") : e.message;
+  } finally {
+    authRequest = null;
     if (submitBtn) {
       submitBtn.disabled = false;
-      submitBtn.textContent = (currentAuthMode === "register")
-        ? (isZh ? "立即创建档案并进入" : "Create Profile & Enter")
-        : (isZh ? "立即登录并进入" : "Sign In & Enter");
+      submitBtn.textContent = authSubmitLabel();
     }
   }
 }
 
 function initAuthPortal() {
   renderDemoAccounts();
-
-  // 1. 门户页面快速登入
-  const loginBtn = document.getElementById("portal-login-btn");
-  const usernameInput = document.getElementById("portal-username-input");
-  if (loginBtn && usernameInput) {
-    const handleLogin = () => {
-      const val = usernameInput.value.trim();
-      const students = getDemoStudents();
-      let matched = students.find(s => s.id === val || s.name.toLowerCase() === val.toLowerCase());
-      if (!matched) {
-        const isZh = (state.lang === "zh");
-        const displayName = val || (isZh ? "吴同学" : "Yuxuan Wu");
-        matched = {
-          id: val && val.match(/^\d+$/) ? val : "50106070",
-          name: displayName,
-          role: isZh ? "BSc BMIS · 学生档案" : "BSc BMIS · Student Profile",
-          avatar: isZh ? (displayName.charAt(0) || "学") : (displayName.slice(0, 2).toUpperCase() || "YW"),
-          subject: "se",
-          subjectLabel: isZh ? "⚙️ 软件工程" : "⚙️ Software Eng.",
-          streak: 3
-        };
-      }
-      applyStudentProfile(matched);
-      switchRootView("workspace");
-    };
-
-    loginBtn.addEventListener("click", handleLogin);
-    usernameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleLogin();
-    });
-  }
 
   // 2. 顶栏登录按钮
   const portalAuthNavBtn = document.getElementById("portal-auth-nav-btn");
@@ -2614,23 +2132,22 @@ function initAuthPortal() {
   }
 
   // 3. 顶栏快速进入工作台按钮
-  const fastEnterBtn = document.getElementById("portal-fast-enter-btn");
-  if (fastEnterBtn) {
-    fastEnterBtn.addEventListener("click", () => {
-      const savedUser = localStorage.getItem("smartstudy_current_user");
-      const students = getDemoStudents();
-      if (savedUser) {
-        try {
-          applyStudentProfile(JSON.parse(savedUser));
-        } catch (e) {
-          applyStudentProfile(students[0]);
-        }
-      } else {
-        applyStudentProfile(students[0]);
-      }
-      switchRootView("workspace");
-    });
-  }
+  document.getElementById("portal-fast-enter-btn")?.addEventListener("click", enterPortalWorkspace);
+  document.getElementById("portal-account-workspace")?.addEventListener("click", event => {
+    event.preventDefault();
+    enterPortalWorkspace();
+  });
+  document.getElementById("portal-account-logout")?.addEventListener("click", signOutFromPortal);
+  const account = document.getElementById("portal-account");
+  document.addEventListener("click", event => {
+    if (account?.open && !account.contains(event.target)) account.open = false;
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && account?.open) {
+      account.open = false;
+      document.getElementById("portal-account-toggle")?.focus();
+    }
+  });
 
   // 4. 门户主题切换
   const portalThemeBtn = document.getElementById("portal-theme-btn");
@@ -2641,7 +2158,6 @@ function initAuthPortal() {
       document.documentElement.setAttribute("data-theme", newTheme);
       localStorage.setItem("smartstudy_theme", newTheme);
       updateThemeIcon();
-      if (typeof rebuildRadarCharts === "function") rebuildRadarCharts();
       if (typeof renderGraph === "function") renderGraph();
     });
   }
@@ -2650,7 +2166,8 @@ function initAuthPortal() {
   const backToPortalBtn = document.getElementById("back-to-portal-btn");
   if (backToPortalBtn) {
     backToPortalBtn.addEventListener("click", () => {
-      switchRootView("portal");
+      if (document.body.classList.contains("is-readonly")) window.closePublicStudyProfile?.();
+      else switchRootView("portal");
     });
   }
 
@@ -2673,13 +2190,7 @@ function initAuthPortal() {
       if (e.target === loginModal) closeAuthModal();
     });
   }
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      closeAuthModal();
-      localStorage.removeItem("smartstudy_current_user");
-      switchRootView("portal");
-    });
-  }
+  logoutBtn?.addEventListener("click", signOutFromPortal);
 
   // 7. 模态框 Tab 切换 (登录 / 注册)
   const tabLoginBtn = document.getElementById("tab-login-btn");
@@ -2723,17 +2234,7 @@ function initAuthPortal() {
     });
   }
 
-  // 10. 初始视图判定：首次打开默认展示介绍门户
-  const initialView = localStorage.getItem("smartstudy_current_view");
-  if (initialView === "workspace") {
-    const savedUser = localStorage.getItem("smartstudy_current_user");
-    if (savedUser) {
-      try { applyStudentProfile(JSON.parse(savedUser)); } catch (e) {}
-    }
-    switchRootView("workspace");
-  } else {
-    switchRootView("portal");
-  }
+  switchRootView("portal");
 }
 
 
@@ -2760,6 +2261,29 @@ async function checkBackendHealth() {
 // =============================================================================
 // API Key 接口配置与模态交互管理 (API Key Configuration Manager)
 // =============================================================================
+function chatCompletionEndpoint(value) {
+  const endpoint = String(value || "").trim().replace(/\/+$/, "");
+  return endpoint.endsWith("/chat/completions") ? endpoint : `${endpoint}/chat/completions`;
+}
+
+function updateApiBadge() {
+  const badge = document.getElementById("api-settings-btn");
+  const textEl = document.getElementById("nav-api-status-text");
+  if (!badge || !textEl) return;
+
+  if (state.apiConfig.provider === "mock") {
+    textEl.textContent = siteText("api.localBadge");
+    badge.classList.remove("active");
+  } else if (state.apiConfig.apiKey) {
+    textEl.textContent = `API: ${state.apiConfig.model}`;
+    badge.classList.add("active");
+  } else {
+    textEl.textContent = siteText("api.setupBadge");
+    badge.classList.remove("active");
+  }
+}
+
+
 function initApiModal() {
   const modal = document.getElementById("api-modal");
   const openBtn = document.getElementById("api-settings-btn");
@@ -2772,6 +2296,7 @@ function initApiModal() {
   const toggleKeyBtn = document.getElementById("toggle-key-visibility-btn");
   const urlInput = document.getElementById("api-url-input");
   const modelInput = document.getElementById("api-model-input");
+  const visionInput = document.getElementById("api-vision-input");
   const neo4jInput = document.getElementById("neo4j-uri-input");
   const gateCheckbox = document.getElementById("gate-checkbox");
   const feedback = document.getElementById("api-test-feedback");
@@ -2780,29 +2305,16 @@ function initApiModal() {
   function syncConfigToUI() {
     if (providerSelect) providerSelect.value = state.apiConfig.provider;
     if (keyInput) keyInput.value = state.apiConfig.apiKey;
+    if (keyInput) keyInput.type = "password";
+    if (toggleKeyBtn) toggleKeyBtn.textContent = "👁️";
     if (urlInput) urlInput.value = state.apiConfig.apiUrl;
     if (modelInput) modelInput.value = state.apiConfig.model;
+    if (visionInput) visionInput.checked = Boolean(state.apiConfig.usePageImages);
     if (neo4jInput) neo4jInput.value = state.apiConfig.neo4jUri;
     if (gateCheckbox) gateCheckbox.checked = state.apiConfig.gateEnabled;
     updateApiBadge();
   }
 
-  function updateApiBadge() {
-    const badge = document.getElementById("api-settings-btn");
-    const textEl = document.getElementById("nav-api-status-text");
-    if (!badge || !textEl) return;
-
-    if (state.apiConfig.provider === "mock") {
-      textEl.textContent = "API: 本地沙箱";
-      badge.classList.remove("active");
-    } else if (state.apiConfig.apiKey) {
-      textEl.textContent = `API: ${state.apiConfig.model}`;
-      badge.classList.add("active");
-    } else {
-      textEl.textContent = "API: 配置Key";
-      badge.classList.remove("active");
-    }
-  }
 
   // 打开/关闭模态窗
   if (openBtn) {
@@ -2815,6 +2327,7 @@ function initApiModal() {
 
   const hideModal = () => {
     if (modal) modal.style.display = "none";
+    if (keyInput) { keyInput.value = ""; keyInput.type = "password"; }
   };
 
   if (closeBtn) closeBtn.addEventListener("click", hideModal);
@@ -2833,28 +2346,16 @@ function initApiModal() {
     });
   }
 
-  // 提供商联动预填端点
+  // A compatible protocol label does not identify the key's issuing service.
+  // Keep the endpoint, key and model together when the label changes.
   if (providerSelect) {
     providerSelect.addEventListener("change", () => {
-      const val = providerSelect.value;
-      if (val === "gemini") {
-        if (urlInput) urlInput.value = GEMINI_DEFAULT_URL;
-        if (modelInput) modelInput.value = GEMINI_DEFAULT_MODEL;
-        if (keyInput && (!keyInput.value || !keyInput.value.trim())) {
-          keyInput.value = GEMINI_DEFAULT_KEY;
-        }
-      } else if (val === "dashscope") {
-        if (urlInput) urlInput.value = "https://dashscope.aliyuncs.com/compatible-mode/v1";
-        if (modelInput) modelInput.value = "qwen-turbo";
-      } else if (val === "openai") {
-        if (urlInput) urlInput.value = "https://api.openai.com/v1";
-        if (modelInput) modelInput.value = "gpt-4o-mini";
-      } else if (val === "mock") {
-        if (feedback) {
-          feedback.className = "api-status-banner success";
-          feedback.style.display = "flex";
-          feedback.textContent = "💡 离线沙箱模式：无需 API Key，由本地知识图谱启发引擎提供稳定高效支持。";
-        }
+      if (feedback) {
+        feedback.className = "api-status-banner";
+        feedback.style.display = "flex";
+        feedback.textContent = providerSelect.value === "mock"
+          ? siteText("api.mockHelp")
+          : siteText("api.retained");
       }
     });
   }
@@ -2871,23 +2372,53 @@ function initApiModal() {
       if (provider === "mock") {
         feedback.className = "api-status-banner success";
         feedback.style.display = "flex";
-        feedback.textContent = "✅ 本地高保真沙箱已连通！多学科图谱与启发式知识引擎运行正常。";
+        feedback.textContent = siteText("api.mockReady");
         return;
       }
 
       if (!key) {
         feedback.className = "api-status-banner error";
         feedback.style.display = "flex";
-        feedback.textContent = "❌ 请先填写大模型 API Key 密钥后再发起连通性测试！";
+        feedback.textContent = siteText("api.keyNeeded");
+        return;
+      }
+      if (!url || !model) {
+        feedback.className = "api-status-banner error";
+        feedback.style.display = "flex";
+        feedback.textContent = siteText("api.urlNeeded");
         return;
       }
 
       feedback.className = "api-status-banner";
       feedback.style.display = "flex";
-      feedback.textContent = `⚡ 正在连接 ${url} 测试 ${model} 响应，请稍候...`;
+      feedback.textContent = siteText("api.connecting", {endpoint: chatCompletionEndpoint(url), model});
+
+      const personalModelTest = state.currentUser?.is_demo === false || state.currentUser?.workspace_type === "personal";
+      if (personalModelTest) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 60000);
+        testBtn.disabled = true;
+        try {
+          let sessions = {};
+          try { sessions = JSON.parse(localStorage.getItem("smartstudy_personal_sessions") || "{}"); } catch {}
+          const response = await fetch(`${API_BASE}/api/workspace/model/test`, {
+            method: "POST", signal: controller.signal,
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessions[state.currentUser.id] || ""}` },
+            body: JSON.stringify({ model_config_override: { api_key: key, api_url: url, model } })
+          });
+          const body = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(state.lang === "zh" && typeof body.detail === "string" ? body.detail : siteText("api.backendError", {status: response.status}));
+          feedback.className = "api-status-banner success";
+          feedback.textContent = state.lang === "zh" && body.message ? body.message : siteText("api.backendReady");
+        } catch (error) {
+          feedback.className = "api-status-banner error";
+          feedback.textContent = error.name === "AbortError" ? siteText("api.timeout") : error.message;
+        } finally { clearTimeout(timer); testBtn.disabled = false; }
+        return;
+      }
 
       try {
-        const resp = await fetch(`${url}/chat/completions`, {
+        const resp = await fetch(chatCompletionEndpoint(url), {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -2901,17 +2432,22 @@ function initApiModal() {
         });
 
         if (resp.ok) {
+          const body = await resp.json().catch(() => null);
+          if (!body?.choices?.[0]?.message?.content || body.error) {
+            feedback.className = "api-status-banner error";
+            feedback.textContent = siteText("api.badResponse");
+            return;
+          }
           feedback.className = "api-status-banner success";
-          feedback.innerHTML = `✅ 连通性测试成功 (HTTP 200)！成功接入 <strong>${model}</strong> 大模型。`;
+          feedback.textContent = siteText("api.connected", {model});
         } else {
-          const errData = await resp.json().catch(() => ({}));
           feedback.className = "api-status-banner error";
-          feedback.innerHTML = `❌ 接口响应异常 (HTTP ${resp.status})：${errData.error?.message || errData.message || '鉴权失败或模型权限不足'}`;
+          feedback.textContent = siteText("api.providerError", {endpoint: chatCompletionEndpoint(url), status: resp.status});
         }
       } catch (err) {
         // 浏览器直接调用常见跨域或网络告警，给予友好提示
         feedback.className = "api-status-banner error";
-        feedback.innerHTML = `⚠️ 测试提示：${err.message || '网络连接超时'}。<br><span style="font-size:0.78rem;">若本地浏览器因 CORS 策略限制直连，保存配置后在助教对话中将启用图谱仲裁保障。</span>`;
+        feedback.textContent = siteText("api.network");
       }
     });
   }
@@ -2923,22 +2459,26 @@ function initApiModal() {
       state.apiConfig.apiKey = keyInput ? keyInput.value.trim() : "";
       state.apiConfig.apiUrl = urlInput ? urlInput.value.trim() : "https://dashscope.aliyuncs.com/compatible-mode/v1";
       state.apiConfig.model = modelInput ? modelInput.value.trim() : "qwen-turbo";
+      state.apiConfig.usePageImages = Boolean(visionInput?.checked);
       state.apiConfig.neo4jUri = neo4jInput ? neo4jInput.value.trim() : "neo4j+s://smartstudy-aura.databases.neo4j.io";
       state.apiConfig.gateEnabled = gateCheckbox ? gateCheckbox.checked : true;
 
       localStorage.setItem("smartstudy_provider", state.apiConfig.provider);
-      localStorage.setItem("smartstudy_apikey", state.apiConfig.apiKey);
+      sessionStorage.setItem("smartstudy_apikey", state.apiConfig.apiKey);
+      localStorage.removeItem("smartstudy_apikey");
       localStorage.setItem("smartstudy_apiurl", state.apiConfig.apiUrl);
       localStorage.setItem("smartstudy_model", state.apiConfig.model);
+      localStorage.setItem("smartstudy_page_images", String(state.apiConfig.usePageImages));
       localStorage.setItem("smartstudy_neo4j", state.apiConfig.neo4jUri);
       localStorage.setItem("smartstudy_gate", String(state.apiConfig.gateEnabled));
 
       updateApiBadge();
+      document.dispatchEvent(new Event("smartstudy-api-saved"));
 
       if (feedback) {
         feedback.className = "api-status-banner success";
         feedback.style.display = "flex";
-        feedback.innerHTML = `💾 配置已保存！当前服务：<strong>${state.apiConfig.provider === 'mock' ? '本地沙箱' : state.apiConfig.model}</strong>。`;
+        feedback.textContent = state.apiConfig.provider === "mock" ? siteText("api.mockSaved") : siteText("api.saved", {endpoint: chatCompletionEndpoint(state.apiConfig.apiUrl), model: state.apiConfig.model});
       }
 
       setTimeout(() => {
@@ -2965,7 +2505,6 @@ function initTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
       localStorage.setItem("smartstudy_theme", state.theme);
       updateThemeIcon();
-      rebuildRadarCharts();
       renderGraph();
     });
   }
@@ -3016,12 +2555,7 @@ function initNavTabs() {
         targetSec.classList.add("active");
       }
 
-      if (viewId === "report") {
-        if (largeRadarChart) {
-          setTimeout(() => largeRadarChart.resize(), 50);
-        }
-        fetchAndRenderReport(state.reportSubject || "all");
-      }
+      if (viewId === "report") renderReportNotice();
       if (viewId === "graph") {
         renderGraph();
       }
@@ -3055,6 +2589,7 @@ function getCurrentQuestion() {
 }
 
 function loadQuestion() {
+  diagnosisRequests.cancel();
   state.hasAnswered = false;
   const q = getCurrentQuestion();
 
@@ -3067,9 +2602,9 @@ function loadQuestion() {
   if (counterEl) {
     const totalInSub = DB[state.currentSubject].questions.length;
     if (state.lang === "zh") {
-      counterEl.textContent = `${DB[state.currentSubject].name} · 第 ${state.currentQIndex + 1} / ${totalInSub} 题 (今日已练 18 题)`;
+      counterEl.textContent = `${DB[state.currentSubject].name} · 第 ${state.currentQIndex + 1} / ${totalInSub} 题`;
     } else {
-      counterEl.textContent = `${DB[state.currentSubject].name} · Item ${state.currentQIndex + 1} / ${totalInSub} (18 Items Practiced Today)`;
+      counterEl.textContent = `${DB[state.currentSubject].name} · Item ${state.currentQIndex + 1} / ${totalInSub}`;
     }
   }
 
@@ -3097,17 +2632,17 @@ function loadQuestion() {
   drawer.innerHTML = "";
 
   // 重置按钮文本
-  document.getElementById("next-q-btn").textContent = (state.lang === "zh") ? "下一题排雷练习 >" : "NEXT ITEM >";
+  document.getElementById("next-q-btn").textContent = siteText("home.nextItem");
 }
 
 async function handleSelectOption(opt, cardEl, q) {
   if (state.hasAnswered) return;
   state.hasAnswered = true;
+  const request = diagnosisRequests.start();
 
   const allCards = document.querySelectorAll(".quiz-option-card");
   allCards.forEach(c => c.classList.add("disabled"));
 
-  const dict = I18N[state.lang || "en"] || I18N.en;
   const drawer = document.getElementById("diagnostic-drawer");
   drawer.style.display = "block";
   drawer.className = "diagnostic-drawer";
@@ -3117,7 +2652,7 @@ async function handleSelectOption(opt, cardEl, q) {
         <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
         <path d="M12 2a10 10 0 0 1 10 10"></path>
       </svg>
-      <span>${dict.diagLoading}</span>
+      <span>${siteText("home.diagLoading")}</span>
     </div>
   `;
 
@@ -3139,7 +2674,8 @@ async function handleSelectOption(opt, cardEl, q) {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: request.signal
     });
 
     if (resp.ok) {
@@ -3148,16 +2684,30 @@ async function handleSelectOption(opt, cardEl, q) {
       console.warn("Backend /api/diagnose returned status:", resp.status);
     }
   } catch (err) {
-    console.warn("Backend /api/diagnose unreachable, engaging local fallback engine:", err && err.message ? err.message : err);
+    if (request.isCurrent()) {
+      console.warn("Backend /api/diagnose unreachable, engaging local fallback engine:", err && err.message ? err.message : err);
+    }
+  } finally {
+    request.finish();
+  }
+
+  if (!request.isCurrent()) return;
+
+  if (state.lang === "en" && diagResult) {
+    const localizedFields = [diagResult.trap_name, diagResult.trapTitle, diagResult.trap_title, diagResult.trapName,
+      diagResult.prerequisite, diagResult.concept_name,
+      diagResult.conceptName, diagResult.socratic_guidance, diagResult.socraticHint,
+      diagResult.socratic_hint, diagResult.socraticGuidance];
+    if (localizedFields.some(value => /\p{Script=Han}/u.test(value || ""))) diagResult = null;
   }
 
   // 2. 本地高保真兜底（若后端未启动、网络中断或返回异常）
   if (!diagResult) {
     const isCorrect = Boolean(opt.isCorrect);
     const localTrap = (q.traps && q.traps[opt.trapId]) ? q.traps[opt.trapId] : {
-      title: state.lang === "zh" ? "🚨 典型易错陷阱" : "🚨 Classic Distractor Trap",
-      desc: q.explanation || (state.lang === "zh" ? "该选项未能准确命中核心定理。" : "This option deviates from the core theorem."),
-      prereq: q.tag || (state.lang === "zh" ? "前置核心考点" : "Prerequisite Concept")
+      title: `🚨 ${siteText("quiz.trap")}`,
+      desc: q.explanation || siteText("quiz.deviation"),
+      prereq: q.tag || siteText("quiz.prerequisite")
     };
 
     diagResult = {
@@ -3165,10 +2715,10 @@ async function handleSelectOption(opt, cardEl, q) {
       isCorrect: isCorrect,
       trap_name: isCorrect ? null : localTrap.title,
       trapTitle: isCorrect ? null : localTrap.title,
-      concept_name: isCorrect ? (q.tag || "核心定理") : localTrap.prereq,
-      conceptName: isCorrect ? (q.tag || "核心定理") : localTrap.prereq,
-      socratic_guidance: isCorrect ? (q.explanation || dict.diagCorrectHeader) : (localTrap.desc || q.socraticPrompt),
-      socraticHint: isCorrect ? (q.explanation || dict.diagCorrectHeader) : (localTrap.desc || q.socraticPrompt),
+      concept_name: isCorrect ? (q.tag || siteText("quiz.prerequisite")) : localTrap.prereq,
+      conceptName: isCorrect ? (q.tag || siteText("quiz.prerequisite")) : localTrap.prereq,
+      socratic_guidance: isCorrect ? (q.explanation || siteText("home.diagCorrectHeader")) : (localTrap.desc || q.socraticPrompt),
+      socraticHint: isCorrect ? (q.explanation || siteText("home.diagCorrectHeader")) : (localTrap.desc || q.socraticPrompt),
       fallback_mode: true,
       fallbackMode: true
     };
@@ -3177,19 +2727,19 @@ async function handleSelectOption(opt, cardEl, q) {
   // 3. 字段归一化解析（严格兼容 snake_case 与 camelCase）
   const isCorrect = (diagResult.is_correct !== undefined) ? Boolean(diagResult.is_correct) : Boolean(diagResult.isCorrect);
   const fallbackMode = (diagResult.fallback_mode !== undefined) ? Boolean(diagResult.fallback_mode) : Boolean(diagResult.fallbackMode);
-  const defaultTrapTitle = state.lang === "zh" ? "典型易错陷阱" : "Classic Distractor Trap";
+  const defaultTrapTitle = siteText("quiz.trap");
   const rawTrap = diagResult.trap_name || diagResult.trapTitle || diagResult.trap_title || diagResult.trapName || defaultTrapTitle;
   const trapTitle = rawTrap.startsWith("🚨") ? rawTrap : `🚨 ${rawTrap}`;
-  const conceptName = diagResult.concept_name || diagResult.conceptName || diagResult.prerequisite || q.tag || (state.lang === "zh" ? "前置核心考点" : "Prerequisite Concept");
+  const conceptName = diagResult.concept_name || diagResult.conceptName || diagResult.prerequisite || q.tag || siteText("quiz.prerequisite");
   const socraticText = diagResult.socratic_guidance || diagResult.socraticHint || diagResult.socratic_hint || diagResult.socraticGuidance || (isCorrect ? q.explanation : (q.socraticPrompt || "Review prerequisite definitions."));
 
   // 诊断模式徽章文本与样式
-  const badgeText = fallbackMode ? dict.diagOfflineBadge : dict.diagOnlineBadge;
+  const badgeText = fallbackMode ? siteText("home.diagOfflineBadge") : siteText("home.diagOnlineBadge");
   const badgeBorder = fallbackMode ? "var(--border-subtle, #30363d)" : (isCorrect ? "var(--emerald-500, #10b981)" : "var(--primary-500, #4f8ef7)");
   const badgeColor = fallbackMode ? "var(--text-muted, #8b949e)" : (isCorrect ? "var(--emerald-500, #10b981)" : "var(--primary-500, #4f8ef7)");
   const badgeHtml = `<span class="eval-tag" style="font-size:0.75rem;margin-left:auto;padding:2px 8px;border-radius:4px;border:1px solid ${badgeBorder};color:${badgeColor};font-family:var(--font-sans);">${badgeText}</span>`;
 
-  // 4. 根据诊断结果渲染抽屉与更新能力雷达
+  // Render feedback for this question without inventing ability scores.
   if (isCorrect) {
     // 答对
     cardEl.classList.add("correct");
@@ -3197,28 +2747,19 @@ async function handleSelectOption(opt, cardEl, q) {
     drawer.innerHTML = `
       <div class="diag-header">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-        <span>${dict.diagCorrectHeader}</span>
+        <span>${siteText("home.diagCorrectHeader")}</span>
         ${badgeHtml}
       </div>
       <div class="diag-body">${socraticText}</div>
       <div class="diag-features">
         <div class="diag-feature-pill">
-          <span style="color: #10b981;">✔</span> ${state.lang === 'zh' ? '基础概念牢固度 +4' : 'Prerequisite Recall +4'}
+          <span style="color: #10b981;">✔</span> ${siteText("quiz.correct")}
         </div>
         <div class="diag-feature-pill">
-          <span style="color: #10b981;">✔</span> ${state.lang === 'zh' ? '陷阱防御指数 +5' : 'Trap Defense Index +5'}
+          <span style="color: #10b981;">✔</span> ${siteText("quiz.review")}
         </div>
       </div>
     `;
-
-    // 奖励五维雷达分
-    state.radar.recall = Math.min(100, state.radar.recall + 4);
-    state.radar.trapDefense = Math.min(100, state.radar.trapDefense + 5);
-    state.radar.synthesis = Math.min(100, state.radar.synthesis + 3);
-    state.stats.trapsAvoided++;
-    state.stats.predictedScore = Math.min(99, +(state.stats.predictedScore + 0.5).toFixed(1));
-    updateRadarCharts();
-    updateStatCards();
 
   } else {
     // 答错踩坑！
@@ -3244,23 +2785,18 @@ async function handleSelectOption(opt, cardEl, q) {
       <div class="diag-body">${socraticText}</div>
       <div class="diag-features">
         <div class="diag-feature-pill" style="border-color: #f59e0b; color: #d97706;">
-          <span>${dict.weakPointPrefix} </span><strong>${conceptName}</strong>
+          <span>${siteText("home.weakPointPrefix")} </span><strong>${conceptName}</strong>
         </div>
         <div class="diag-feature-pill" style="border-color: #f43f5e; color: #e11d48;">
-          <span>${dict.deductionPrefix} </span>${state.lang === 'zh' ? '排雷防守指数 -6' : 'Defense Index -6'}
+          <span>${siteText("home.deductionPrefix")} </span>${siteText("quiz.reviewConcept")}
         </div>
       </div>
       <div style="margin-top: 16px; display: flex; gap: 12px;">
         <button id="summon-tutor-btn" class="btn-secondary" style="background: var(--bg-surface); font-size: 0.86rem; border-color: var(--primary-500); color: var(--primary-600);">
-          ${dict.summonTutorBtn}
+          ${siteText("home.summonTutorBtn")}
         </button>
       </div>
     `;
-
-    // 扣减排雷分
-    state.radar.trapDefense = Math.max(30, state.radar.trapDefense - 6);
-    state.radar.boundary = Math.max(30, state.radar.boundary - 4);
-    updateRadarCharts();
 
     // 绑定助教召唤按钮
     const summonBtn = document.getElementById("summon-tutor-btn");
@@ -3273,43 +2809,7 @@ async function handleSelectOption(opt, cardEl, q) {
       });
     }
 
-    // 记录到薄弱考点列表
-    addWeakPoint(conceptName, trapTitle);
   }
-}
-
-function addWeakPoint(tag, reason) {
-  const existing = state.weakList.find(w => w.tag === tag);
-  if (existing) {
-    existing.count++;
-  } else {
-    state.weakList.unshift({ tag, reason, count: 1 });
-  }
-  renderWeakPointsList();
-}
-
-function renderWeakPointsList() {
-  const container = document.getElementById("weak-points-list");
-  if (!container) return;
-  container.innerHTML = "";
-  state.weakList.slice(0, 4).forEach(item => {
-    const el = document.createElement("div");
-    el.style.padding = "10px 14px";
-    el.style.borderRadius = "var(--radius-sm)";
-    el.style.background = "var(--bg-surface-subtle)";
-    el.style.border = "1px solid var(--border-subtle)";
-    el.style.marginBottom = "8px";
-    el.style.fontSize = "0.86rem";
-    const badgeText = (state.lang === "zh") ? `失误 ${item.count} 次` : `${item.count} Flagged`;
-    el.innerHTML = `
-      <div style="font-weight: 700; color: var(--text-title); display: flex; justify-content: space-between;">
-        <span>${item.tag}</span>
-        <span style="color: var(--rose-500); font-size: 0.78rem;">${badgeText}</span>
-      </div>
-      <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;">${item.reason}</div>
-    `;
-    container.appendChild(el);
-  });
 }
 
 // =============================================================================
@@ -3367,281 +2867,13 @@ document.getElementById("reset-q-btn").addEventListener("click", () => {
   loadQuestion();
 });
 
-// =============================================================================
-// ECharts 5.5.1 五维雷达图体系 (双端联动：侧栏迷你图 + 大屏分析图)
-// =============================================================================
-function getRadarOption(isDark) {
-  const dict = I18N[state.lang || "en"] || I18N.en;
-  return {
-    backgroundColor: "transparent",
-    tooltip: { trigger: "item" },
-    radar: {
-      indicator: [
-        { name: dict.radarRecall, max: 100 },
-        { name: dict.radarBoundary, max: 100 },
-        { name: dict.radarDefense, max: 100 },
-        { name: dict.radarSynthesis, max: 100 },
-        { name: dict.radarPrecision, max: 100 }
-      ],
-      shape: "polygon",
-      splitNumber: 4,
-      axisName: {
-        color: isDark ? "#94a3b8" : "#475569",
-        fontSize: 11,
-        fontWeight: 600
-      },
-      splitLine: {
-        lineStyle: {
-          color: isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(0, 0, 0, 0.07)"
-        }
-      },
-      splitArea: {
-        show: true,
-        areaStyle: {
-          color: isDark
-            ? ["rgba(30, 41, 59, 0.5)", "rgba(30, 41, 59, 0.2)"]
-            : ["rgba(241, 245, 249, 0.8)", "rgba(255, 255, 255, 0.8)"]
-        }
-      },
-      axisLine: {
-        lineStyle: {
-          color: isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(0, 0, 0, 0.1)"
-        }
-      }
-    },
-    series: [
-      {
-        type: "radar",
-        data: [
-          {
-            value: [
-              state.radar.recall,
-              state.radar.boundary,
-              state.radar.trapDefense,
-              state.radar.synthesis,
-              state.radar.precision
-            ],
-            name: (state.lang === "zh") ? "当前备考能力画像" : "Cognitive Mastery Profile",
-            symbol: "circle",
-            symbolSize: 4,
-            itemStyle: { color: "#3b82f6" },
-            lineStyle: { width: 2.2, color: "#2563eb" },
-            areaStyle: {
-              color: isDark
-                ? "rgba(37, 99, 235, 0.4)"
-                : "rgba(37, 99, 235, 0.25)"
-            }
-          }
-        ],
-        animationDuration: 500,
-        animationEasing: "cubicOut"
-      }
-    ]
-  };
-}
-
-function initRadarCharts() {
-  const isDark = state.theme === "dark";
-
-  const miniDom = document.getElementById("mini-radar-chart");
-  if (miniDom) {
-    miniRadarChart = echarts.init(miniDom);
-    miniRadarChart.setOption(getRadarOption(isDark));
-  }
-
-  const largeDom = document.getElementById("large-radar-chart");
-  if (largeDom) {
-    largeRadarChart = echarts.init(largeDom);
-    largeRadarChart.setOption(getRadarOption(isDark));
-  }
-
-  window.addEventListener("resize", () => {
-    if (miniRadarChart) miniRadarChart.resize();
-    if (largeRadarChart) largeRadarChart.resize();
-  });
-}
-
-function updateRadarCharts() {
-  const updateData = {
-    series: [
-      {
-        data: [
-          {
-            value: [
-              state.radar.recall,
-              state.radar.boundary,
-              state.radar.trapDefense,
-              state.radar.synthesis,
-              state.radar.precision
-            ]
-          }
-        ]
-      }
-    ]
-  };
-  if (miniRadarChart) miniRadarChart.setOption(updateData);
-  if (largeRadarChart) largeRadarChart.setOption(updateData);
-}
-
-function rebuildRadarCharts() {
-  if (miniRadarChart) {
-    miniRadarChart.dispose();
-    miniRadarChart = null;
-  }
-  if (largeRadarChart) {
-    largeRadarChart.dispose();
-    largeRadarChart = null;
-  }
-  initRadarCharts();
-}
-
-function updateStatCards() {
-  const elStreak = document.getElementById("stat-streak");
-  const elTraps = document.getElementById("stat-traps");
-  const elScore = document.getElementById("stat-score");
-  if (elStreak) elStreak.textContent = `${state.stats.streakDays} 天`;
-  if (elTraps) elTraps.textContent = `${state.stats.trapsAvoided} 个`;
-  if (elScore) elScore.textContent = `${state.stats.predictedScore} 分`;
-  updateRadarDefenseBadge();
-  renderWeakPointsList();
-}
-
-function initReportFilters() {
-  const filterBtns = document.querySelectorAll(".report-filter-btn");
-  filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const subj = btn.dataset.subject || "all";
-      state.reportSubject = subj;
-      fetchAndRenderReport(subj);
-    });
-  });
-}
-
-async function fetchAndRenderReport(subject = "all") {
-  const baseUrl = (window.location.protocol === "http:" || window.location.protocol === "https:")
-    ? window.location.origin
-    : "http://127.0.0.1:8000";
-
-  const isZh = (state.lang === "zh");
-  const provEl = document.getElementById("report-provenance-text");
-  if (provEl) {
-    provEl.textContent = isZh ? "正在拉取最新学情评测数据..." : "Fetching telemetry metrics...";
-  }
-
-  try {
-    const [sumRes, trendRes] = await Promise.all([
-      fetch(`${baseUrl}/api/reports/summary?subject=${encodeURIComponent(subject)}`),
-      fetch(`${baseUrl}/api/reports/trend?subject=${encodeURIComponent(subject)}`)
-    ]);
-
-    if (!sumRes.ok || !trendRes.ok) {
-      throw new Error(`API returned HTTP ${sumRes.status} / ${trendRes.status}`);
-    }
-
-    const summary = await sumRes.json();
-    const trend = await trendRes.json();
-
-    // 1. Update Core Stat Cards
-    const elAttempt = document.getElementById("stat-attempt-count");
-    const elTraps = document.getElementById("stat-traps");
-    const elAccuracy = document.getElementById("stat-accuracy");
-    const elScore = document.getElementById("stat-score");
-    const elStreakDesc = document.getElementById("stat-streak-desc");
-    const elBadgeDesc = document.getElementById("radar-badge-desc");
-
-    const attemptCount = summary.attempt_count ?? summary.attemptCount ?? 0;
-    const correctCount = summary.correct_count ?? summary.correctCount ?? 0;
-    const accuracy = summary.accuracy_rate ?? summary.accuracyRate ?? 0;
-    const trapsIdentified = summary.traps_identified ?? summary.trapsIdentified ?? 0;
-    const cogScore = summary.cognitive_score ?? summary.cognitiveScore ?? 50.0;
-    const streak = summary.streak_days ?? summary.streakDays ?? 1;
-
-    if (elAttempt) elAttempt.textContent = isZh ? `${attemptCount} 题` : `${attemptCount} Qs`;
-    if (elTraps) elTraps.textContent = isZh ? `${trapsIdentified} 处` : `${trapsIdentified} Traps`;
-    if (elAccuracy) elAccuracy.textContent = `${accuracy.toFixed(1)}%`;
-    if (elScore) elScore.textContent = isZh ? `${cogScore.toFixed(1)} 分` : `${cogScore.toFixed(1)} pts`;
-
-    if (elStreakDesc) {
-      elStreakDesc.textContent = isZh
-        ? `🔥 ${streak} 天连续打卡专注状态`
-        : `🔥 ${streak}-day active study streak`;
-    }
-
-    if (elBadgeDesc) {
-      elBadgeDesc.textContent = isZh
-        ? `综合思维防守指数 ${cogScore.toFixed(1)} 分 · 答对 ${correctCount}/${attemptCount} 核心考点题目`
-        : `Defense Score: ${cogScore.toFixed(1)} pts · Solved ${correctCount}/${attemptCount} core problems`;
-    }
-
-    // 2. Update Provenance Timestamp
-    if (provEl) {
-      const genTime = summary.generated_at ? new Date(summary.generated_at).toLocaleTimeString() : "实时聚合";
-      provEl.textContent = isZh
-        ? `数据源: ${summary.data_source || 'session_telemetry'} · 生成时间: ${genTime} · 100% 考官可复现`
-        : `Source: ${summary.data_source || 'session_telemetry'} · Time: ${genTime} · 100% Offline Reproducible`;
-    }
-
-    // 3. Render Weak Points List
-    const weakContainer = document.getElementById("weak-points-list");
-    if (weakContainer) {
-      weakContainer.innerHTML = "";
-      const wpList = summary.weak_points || summary.weakPoints || [];
-      if (wpList.length === 0) {
-        weakContainer.innerHTML = `
-          <div style="padding: 14px; text-align: center; color: var(--text-muted); font-size: 0.84rem;">
-            ${isZh ? "当前学科暂无高危失分薄弱点，概念掌握扎实！" : "No critical misconceptions recorded for this subject."}
-          </div>
-        `;
-      } else {
-        wpList.forEach(wp => {
-          const row = document.createElement("div");
-          row.style.padding = "10px 14px";
-          row.style.borderRadius = "var(--radius-sm)";
-          row.style.background = "var(--bg-surface-subtle)";
-          row.style.border = "1px solid var(--border-subtle)";
-          row.style.marginBottom = "8px";
-          row.style.fontSize = "0.86rem";
-          const failCount = wp.fail_count ?? wp.failCount ?? 1;
-          const trapTitle = wp.trap_name || wp.trapName || "概念混淆";
-          const failBadge = isZh ? `失误 ${failCount} 次` : `${failCount} Misses`;
-          row.innerHTML = `
-            <div style="font-weight: 700; color: var(--text-title); display: flex; justify-content: space-between; align-items: center;">
-              <span>${wp.topic}</span>
-              <span style="color: var(--rose-500); font-size: 0.76rem; background: rgba(239, 68, 68, 0.1); padding: 2px 8px; border-radius: 999px;">${failBadge}</span>
-            </div>
-            <div style="font-size: 0.78rem; color: #f59e0b; margin-top: 4px; font-weight: 500;">⚠️ 诱因: ${trapTitle}</div>
-            ${wp.recommendation ? `<div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 3px;">💡 建议: ${wp.recommendation}</div>` : ""}
-          `;
-          weakContainer.appendChild(row);
-        });
-      }
-    }
-
-    // 4. Update Large Radar Chart
-    if (largeRadarChart && trend && trend.scores) {
-      largeRadarChart.setOption({
-        series: [
-          {
-            data: [
-              {
-                value: trend.scores,
-                name: isZh ? "能力雷达画像" : "Cognitive Radar"
-              }
-            ]
-          }
-        ]
-      });
-    }
-
-  } catch (err) {
-    console.warn("fetchAndRenderReport fallback to in-memory telemetry:", err);
-    if (provEl) {
-      provEl.textContent = isZh ? "数据源: 本地会话离线沙箱 (Fallback Mode)" : "Source: Local In-Memory Sandbox";
-    }
-    updateStatCards();
-  }
+// The public reports API currently serves fixtures, not individual learning records.
+// Keep it out of the learner UI until authenticated aggregation is implemented.
+function renderReportNotice() {
+  const title = document.getElementById("report-status-title");
+  const message = document.getElementById("report-provenance-text");
+  if (title) title.textContent = siteText("report.heading");
+  if (message) message.textContent = siteText("report.detail");
 }
 
 // =============================================================================
@@ -3671,41 +2903,29 @@ function initSocraticChat() {
   });
 }
 
-function resetChatWithContext() {
+function updateChatIntro(reset = false) {
   const container = document.getElementById("chat-msgs-container");
   if (!container) return;
-
-  const q = getCurrentQuestion();
-  const isZh = (state.lang === "zh");
-  if (isZh) {
-    container.innerHTML = `
-      <div class="msg-row tutor">
-        <div class="msg-avatar">AI</div>
-        <div class="msg-bubble">
-          同学你好！我是你的<strong>启发式苏格拉底学霸助教</strong>。我的回答直接锚定在经过验证的学科知识图谱上，<strong>绝不直接替你抄写答案，也绝不产生虚假乱回答的知识幻觉</strong>！<br><br>
-          当前正在研习：<strong>【${DB[state.currentSubject].name}】</strong>。<br>
-          ${q.socraticPrompt}
-          <div>
-            <span class="msg-grounding-tag">🔒 Neo4j 权威事实锚定 · 幻觉率降低 68.4%</span>
-          </div>
-        </div>
-      </div>
-    `;
-  } else {
-    container.innerHTML = `
-      <div class="msg-row tutor">
-        <div class="msg-avatar">AI</div>
-        <div class="msg-bubble">
-          Greetings! I am your <strong>Socratic AI Study Companion</strong>. My responses are strictly anchored to verified syllabus knowledge graphs — <strong>no spoon-feeding solutions, zero hallucinated facts</strong>!<br><br>
-          Active Curriculum: <strong>[${DB[state.currentSubject].name}]</strong>.<br>
-          ${q.socraticPrompt}
-          <div>
-            <span class="msg-grounding-tag">🔒 GraphRAG Grounded Fact Base · Hallucination Rate Drop -68.4%</span>
-          </div>
-        </div>
-      </div>
-    `;
+  if (reset) container.replaceChildren();
+  let intro = container.querySelector(".chat-intro");
+  if (!intro) {
+    intro = document.createElement("div");
+    intro.className = "msg-row tutor chat-intro";
+    container.prepend(intro);
   }
+  intro.innerHTML = `
+    <div class="msg-avatar">AI</div>
+    <div class="msg-bubble">
+      <p>${siteText("chat.intro")}</p>
+      <p>${siteText("chat.subject")} <strong>${escapeText(DB[state.currentSubject].name)}</strong></p>
+      ${getCurrentQuestion().socraticPrompt}
+      <div><span class="msg-grounding-tag">${siteText("chat.introHint")}</span></div>
+    </div>
+  `;
+}
+
+function resetChatWithContext() {
+  updateChatIntro(true);
 }
 
 function switchToTutorTabWithQuestion(q, opt, trap) {
@@ -3716,59 +2936,41 @@ function switchToTutorTabWithQuestion(q, opt, trap) {
   document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
   document.getElementById("view-tutor").classList.add("active");
 
-  const isZh = (state.lang === "zh");
-  const userName = (state.currentUser && state.currentUser.name) || (isZh ? "吴同学" : "Yuxuan Wu");
-  const userMsg = isZh
-    ? `助教你好，我刚才在做这道【${q.tag}】题时，选了错误选项 ${opt.key}，掉进了陷阱。请问为什么会这样？`
-    : `Hello Tutor, while attempting the item on [${q.tag}], I chose distractor ${opt.key} and fell into a trap. Could you guide me through where my reasoning diverged?`;
+  const userName = (state.currentUser && state.currentUser.name) || (siteText("chat.sampleName"));
+  const userMsg = siteText("chat.questionFromQuiz", {topic: q.tag, option: opt.key});
 
   appendChatMessage("user", userMsg);
 
   setTimeout(() => {
-    const tutorMsg = isZh
-      ? `${userName}，你踩到了出题人最得意的陷阱——<strong>【${trap.title}】</strong>！<br><br>
-         根据后台 Neo4j 图谱的先修依赖链，这里你遗漏的核心前置前提是：<strong>${trap.prereq}</strong>。<br><br>
-         ${q.socraticPrompt}`
-      : `${userName}, you encountered a classic distractor trap: <strong>${trap.title}</strong>!<br><br>
-         According to our GraphRAG prerequisite chain, the primary conceptual gap is: <strong>${trap.prereq}</strong>.<br><br>
-         ${q.socraticPrompt}`;
+    const tutorMsg = siteText("chat.hintFromQuiz", {name: userName, trap: trap.title, prerequisite: trap.prereq, prompt: q.socraticPrompt});
 
     appendChatMessage("tutor", tutorMsg);
   }, 500);
 }
 
 function getLocalSmartReply(text, q) {
-  const isZh = (state.lang === "zh");
   const lower = text.toLowerCase();
   if (text.includes("前置") || text.includes("条件") || text.includes("前提") || lower.includes("prereq")) {
-    const prereqs = q.graph.nodes.filter(n => n.type === "prereq").map(n => n.label).join(isZh ? "、" : ", ");
+    const prereqs = q.graph.nodes.filter(n => n.type === "prereq").map(n => n.label).join(siteText("chat.listSeparator"));
     return {
-      text: isZh
-        ? `根据后台 Neo4j 图谱反查，掌握【${q.tag}】的核心前置基石包括：<strong>${prereqs || '核心定理先修要件'}</strong>。请问在你的解题逻辑中，是否有遗漏这些前置约束？`
-        : `According to our GraphRAG syllabus topology, foundational prerequisites for [${q.tag}] include: <strong>${prereqs || 'Core Prerequisite Theorems'}</strong>. In your reasoning process, did you account for all boundary conditions?`,
-      tag: isZh ? "💡 图谱知识反查 · 前置先修链" : "💡 Graph Topology Prerequisite Trace"
+      text: siteText("chat.localPrerequisiteHint", {topic: q.tag, prerequisites: prereqs || siteText("chat.defaultPrerequisites")}),
+      tag: siteText("chat.prerequisiteTag")
     };
   } else if (text.includes("陷阱") || text.includes("为什么") || text.includes("深坑") || lower.includes("trap")) {
     const traps = Object.values(q.traps).map(t => t.title).join("<br>");
     return {
-      text: isZh
-        ? `出题专家在设计本考点时，针对学生认知薄弱点埋伏了典型认知陷阱：<br>${traps}<br><br>请结合具体题干分析，哪一个陷阱最容易使人误入歧途？`
-        : `Examiners intentionally designed typical distractor traps around this topic:<br>${traps}<br><br>Reflecting on the problem statement, which assumption is most tempting yet flawed?`,
-      tag: isZh ? "🚨 陷阱排雷反查 · 常见易错点" : "🚨 Distractor Trap Attribution"
+      text: siteText("chat.localTrapHint", {traps: traps}),
+      tag: siteText("chat.trapTag")
     };
   } else if (text.includes("变式") || text.includes("再做") || text.includes("同构") || lower.includes("isomorphic") || lower.includes("reinforcement")) {
     return {
-      text: isZh
-        ? `已从【${DB[state.currentSubject].name}】题库拓扑中为你提取同构变式强化题：<br><br>设本题的核心前提条件发生对偶扰动，请问对应的因果推导结论是否依然成立？试在苏格拉底学伴中写出你的推导论据。`
-        : `Extracted isomorphic reinforcement problem from [${DB[state.currentSubject].name}] topology:<br><br>If the primary boundary invariant is inverted, does the architectural guarantee still hold? State your deductive proof below.`,
-      tag: isZh ? "🎯 同构变式强化 · 自适应出题" : "🎯 Isomorphic Reinforcement Item"
+      text: siteText("chat.localTransferHint", {subject: DB[state.currentSubject].name}),
+      tag: siteText("chat.transferTag")
     };
   } else {
     return {
-      text: isZh
-        ? `⚠️ <strong>未识别到 API 链接或密钥</strong><br><br>当前系统尚未接入可用的大模型服务。<br>👉 请点击侧边栏（或顶部）的 <strong>「🔑 API 配置」</strong> 填入你的大模型 API Key 与接口端点（支持 DeepSeek、阿里云通义千问、OpenAI 等兼容端点）。`
-        : `⚠️ <strong>No External LLM Endpoint Configured</strong><br><br>The system is currently operating in offline sandbox mode.<br>👉 Click <strong>"🔑 API Settings"</strong> in the sidebar to configure Gemini / Qwen / OpenAI endpoints if live inference is desired.`,
-      tag: isZh ? "⚠️ 未识别到 API 链接" : "⚠️ Sandbox Mode Active"
+      text: siteText("chat.offlineHint"),
+      tag: siteText("chat.offlineTag")
     };
   }
 }
@@ -3793,7 +2995,7 @@ async function handleUserChatMessage() {
       typingRow.innerHTML = `
         <div class="msg-avatar">AI</div>
         <div class="msg-bubble" style="color: var(--text-muted); font-style: italic;">
-          <span>🤖 助教已接入 ${state.apiConfig.model}，结合知识图谱事实锚定深度推演中...</span>
+          <span>${siteText("chat.waiting", {model: escapeText(state.apiConfig.model)})}</span>
         </div>
       `;
       container.appendChild(typingRow);
@@ -3808,9 +3010,10 @@ async function handleUserChatMessage() {
         `核心纪律：\n` +
         `1. 绝不可以直接给出正确答案选项字母或剧透答案！\n` +
         `2. 结合权威知识图谱事实启发，坚决杜绝学术幻觉与虚假乱回答；\n` +
-        `3. 回复简短有力（120字内），通过反问与定理线索引导学生自主得出正确结论。`;
+        `3. 回复简短有力（120字内），通过反问与定理线索引导学生自主得出正确结论。\n` +
+        (state.lang === "en" ? "Respond in English." : "请用中文回答。");
 
-      const resp = await fetch(`${state.apiConfig.apiUrl}/chat/completions`, {
+      const resp = await fetch(chatCompletionEndpoint(state.apiConfig.apiUrl), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -3831,7 +3034,7 @@ async function handleUserChatMessage() {
 
       if (resp.ok) {
         const data = await resp.json();
-        const rawReply = data.choices?.[0]?.message?.content || "大模型未返回有效文本内容。";
+        const rawReply = data.choices?.[0]?.message?.content || siteText("chat.empty");
         // 格式化输出
         const formattedReply = rawReply
           .replace(/&/g, "&amp;")
@@ -3841,14 +3044,13 @@ async function handleUserChatMessage() {
           .replace(/\n/g, "<br>")
           .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
 
-        appendChatMessage("tutor", formattedReply, `🔒 真实接入 ${state.apiConfig.model} · 知识图谱事实锚定`);
+        appendChatMessage("tutor", formattedReply, siteText("chat.live", {model: state.apiConfig.model}));
         return;
       } else {
-        const errData = await resp.json().catch(() => ({}));
         appendChatMessage(
           "tutor",
-          `⚠️ <strong>API 响应异常 (HTTP ${resp.status})</strong><br><br>接口返回错误：${errData.error?.message || errData.message || '鉴权失败或模型端点配置有误'}。<br>请检查「🔑 API 配置」中的 API Key 与端点地址。`,
-          "❌ API 调用失败"
+          siteText("chat.badResponse", {status: resp.status}),
+          siteText("chat.failedTag")
         );
         return;
       }
@@ -3856,8 +3058,8 @@ async function handleUserChatMessage() {
       if (typingRow) typingRow.remove();
       appendChatMessage(
         "tutor",
-        `⚠️ <strong>未识别到可用 API 链接或网络连接异常</strong><br><br>未能成功连接到 <code>${state.apiConfig.apiUrl}</code>。<br>错误提示：${err.message || '网络连接超时'}。<br><span style="font-size:0.8rem;color:var(--text-muted);">提示：若直接在本地以文件方式运行，浏览器安全策略可能会拦截跨域（CORS）请求，建议检查控制台或通过本地服务代理。</span>`,
-        "⚠️ 未识别到 API 链接"
+        siteText("chat.networkError"),
+        siteText("chat.networkTag")
       );
       return;
     }
@@ -3874,12 +3076,16 @@ async function handleUserChatMessage() {
   }, 400);
 }
 
+function escapeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
+}
+
 function appendChatMessage(sender, htmlContent, customTag) {
+  if (sender === "user") htmlContent = escapeText(htmlContent);
   const container = document.getElementById("chat-msgs-container");
   if (!container) return;
 
-  const isZh = (state.lang === "zh");
-  const tagText = customTag || (isZh ? "💡 苏格拉底启发点拨 · 严禁直接泄题" : "💡 Socratic Heuristic Guidance · Zero Spoiler Policy");
+  const tagText = customTag || (siteText("chat.hintTag"));
   const row = document.createElement("div");
   row.className = `msg-row ${sender}`;
 
@@ -3890,7 +3096,7 @@ function appendChatMessage(sender, htmlContent, customTag) {
         <summary class="reasoning-summary">
           <span class="reasoning-summary-left">
             <span class="pulse-dot pulse-purple"></span>
-            <span>${isZh ? '🧠 深度思考推演路径 (Reasoning Trace · 2.8s)' : '🧠 Deep Reasoning Trace (2.8s)'}</span>
+            <span>${siteText("chat.stepsHeading")}</span>
           </span>
           <span class="reasoning-toggle-icon">▶</span>
         </summary>
@@ -3898,25 +3104,25 @@ function appendChatMessage(sender, htmlContent, customTag) {
           <div class="reasoning-step-item">
             <span class="step-num">1</span>
             <div class="step-content">
-              <strong>${isZh ? '[GraphRAG 拓扑召回]' : '[GraphRAG Recall]'}</strong> ${isZh ? '检索考点核心知识拓扑，召回 3 个强先修依赖节点。' : 'Retrieved core concept topology, recalled 3 prerequisite nodes.'}
+              <strong>${siteText("chat.stepRetrieve")}</strong> ${siteText("chat.stepRetrieveDetail")}
             </div>
           </div>
           <div class="reasoning-step-item">
             <span class="step-num">2</span>
             <div class="step-content">
-              <strong>${isZh ? '[错因拓扑比对]' : '[Trap Arbitration]'}</strong> ${isZh ? '仲裁思维偏差，锁定典型易错诱因与法理/概念混淆边界。' : 'Arbitrated cognitive misconception against typical student error patterns.'}
+              <strong>${siteText("chat.stepCompare")}</strong> ${siteText("chat.stepCompareDetail")}
             </div>
           </div>
           <div class="reasoning-step-item">
             <span class="step-num">3</span>
             <div class="step-content">
-              <strong>${isZh ? '[防剧透安全防护]' : '[Anti-Spoiler Shield]'}</strong> ${isZh ? '严格拦截直接给出标准答案，启动苏格拉底阶梯式启发问句。' : 'Blocked standard answer reveal; activated step-by-step heuristic prompts.'}
+              <strong>${siteText("chat.stepProtect")}</strong> ${siteText("chat.stepProtectDetail")}
             </div>
           </div>
           <div class="reasoning-step-item">
             <span class="step-num">4</span>
             <div class="step-content">
-              <strong>${isZh ? '[启发式导学输出]' : '[Socratic Synthesis]'}</strong> ${isZh ? '输出引导学生自主推演的启发思考问题。' : 'Synthesized prompt to facilitate student self-derivation.'}
+              <strong>${siteText("chat.stepGuide")}</strong> ${siteText("chat.stepGuideDetail")}
             </div>
           </div>
         </div>
@@ -3925,11 +3131,11 @@ function appendChatMessage(sender, htmlContent, customTag) {
   }
 
   row.innerHTML = `
-    <div class="msg-avatar">${sender === 'tutor' ? 'AI' : (isZh ? '我' : 'Me')}</div>
+    <div class="msg-avatar">${sender === 'tutor' ? 'AI' : (siteText("chat.self"))}</div>
     <div class="msg-bubble">
       ${reasoningHtml}
       ${htmlContent}
-      ${sender === 'tutor' ? `<div><span class="msg-grounding-tag">${tagText}</span></div>` : ''}
+      ${sender === 'tutor' ? `<div><span class="msg-grounding-tag">${escapeText(tagText)}</span></div>` : ''}
     </div>
   `;
 
@@ -3992,39 +3198,6 @@ function renderGraph() {
 }
 
 // =============================================================================
-// 特性 002: 五维战力勋章实时结算 (Radar Defense Tier Badge)
-// =============================================================================
-function updateRadarDefenseBadge() {
-  const iconEl = document.getElementById("radar-badge-icon");
-  const titleEl = document.getElementById("radar-badge-title");
-  const descEl = document.getElementById("radar-badge-desc");
-  if (!iconEl || !titleEl || !descEl) return;
-
-  const isZh = (state.lang === "zh");
-  const avgDefense = state.stats.predictedScore || 86.5;
-  let tier = "S";
-  let title = isZh ? "S级 · 认知破壁先锋学者 (DEFENSE MASTER)" : "Tier S · Master Knowledge Defensor";
-  let desc = isZh
-    ? `综合思维防守指数 ${avgDefense} 分 · 成功排查并阻断 ${state.stats.trapsAvoided || 14} 处核心知识陷阱`
-    : `Defense Rating ${avgDefense} pts · Successfully isolated ${state.stats.trapsAvoided || 14} conceptual traps`;
-
-  if (avgDefense < 70) {
-    tier = "C";
-    title = isZh ? "C级 · 基础筑基研习生 (NOVICE)" : "Tier C · Foundational Learner";
-  } else if (avgDefense < 80) {
-    tier = "B";
-    title = isZh ? "B级 · 敏锐探究实战家 (PRACTITIONER)" : "Tier B · Active Practitioner";
-  } else if (avgDefense < 88) {
-    tier = "A";
-    title = isZh ? "A级 · 稳健思维精通者 (PROFICIENT)" : "Tier A · Proficient Scholar";
-  }
-
-  iconEl.textContent = tier;
-  titleEl.textContent = title;
-  descEl.textContent = desc;
-}
-
-// =============================================================================
 // 特性 002: 鼠标聚光灯跟随高光 (Spotlight Card Effect)
 // =============================================================================
 function initSpotlightCards() {
@@ -4051,78 +3224,6 @@ function initSpotlightCards() {
 const SANDBOX_STATE = {
   mode: "smartstudy", // 'smartstudy' | 'traditional'
   selectedOption: "A"
-};
-
-const SANDBOX_CASES = {
-  A: {
-    key: "A",
-    text: "自合同签订之日起算，最迟于 3 年内届满",
-    traditional: {
-      badge: "❌ 判题结果：答案错误 (WRONG)",
-      directAnswer: "标准答案：B（自知道受欺诈之日起算，最迟 1 年内届满）",
-      critique: "🚨 传统题库/通用 AI 严重缺陷：<br>直接生硬抛出标准答案，不解释为什么错。未反查‘请求权 vs 形成权’前置概念差异。64% 的学生下次遇到变型题依然会再次误套 3 年诉讼时效！",
-      tag: "机械判卷 · 剥夺自主思考"
-    },
-    smartstudy: {
-      badge: "🛡️ 智学罗盘 · 错因拓扑仲裁引擎已捕获",
-      trapTitle: "🚨 典型混淆陷阱：错将【形成权除斥期间】套用为【3年普通诉讼时效】",
-      prereq: "先修定理短板：请求权（适用诉讼时效）vs 形成权（适用不变除斥期间）核心法律关系划分",
-      radarDeduction: "📉 陷阱防守力 (Trap Defense) -5 分 · 逆向先修雷达已标记盲区",
-      reasoningSteps: [
-        { num: 1, title: "[GraphRAG 拓扑召回]", desc: "定位《民法典》第152条撤销权法定除斥期间规则。" },
-        { num: 2, title: "[错因拓扑比对]", desc: "捕获 64% 学生因套用第188条普通诉讼时效而踩中的制度混淆陷阱。" },
-        { num: 3, title: "[防剧透安全防护]", desc: "阻断直接提供正确选项 B，隔离答案泄露。" },
-        { num: 4, title: "[苏格拉底启发生成]", desc: "发起单方意志变更法律关系与给付请求权的时效差异设问。" }
-      ],
-      socraticPrompt: "💬 罗盘学伴发问：同学，请停下来想一想：撤销合同行使的是请求对方还钱的'请求权'，还是凭你单方意思就能消灭合同的'形成权'？为什么形成权绝不能适用可以中断、延长的诉讼时效？"
-    }
-  },
-  B: {
-    key: "B",
-    text: "自知道受欺诈之日起算，最迟于 1 年内届满",
-    traditional: {
-      badge: "✅ 判题结果：答案正确 (CORRECT)",
-      directAnswer: "回答正确！得分 +5 分。",
-      critique: "传统题库缺陷：只知其然不知其所以然。未考察最长 5 年存续保护期，容易产生侥幸蒙对现象。",
-      tag: "简单打分 · 无深层溯源"
-    },
-    smartstudy: {
-      badge: "🌟 智学罗盘 · 考点拓扑闭环验证通过",
-      trapTitle: "🎯 认知拓扑完美命中：准确识破除斥期间主起算点与期限限制",
-      prereq: "关联巩固知识：请留意除斥期间不适用诉讼时效的中止、中断与延长",
-      radarDeduction: "📈 陷阱防守力 (Trap Defense) +5 分 · 知识稳健度上升",
-      reasoningSteps: [
-        { num: 1, title: "[GraphRAG 拓扑召回]", desc: "全量验证除斥期间三大法定要素。" },
-        { num: 2, title: "[认知防御校验]", desc: "成功绕开 3 年诉讼时效与胁迫终止点双重陷阱。" },
-        { num: 3, title: "[知识图谱拓展]", desc: "向外发散关联最长 5 年除斥期间保护期。" },
-        { num: 4, title: "[同构变式推送]", desc: "生成第三人欺诈情境下的追认判定挑战。" }
-      ],
-      socraticPrompt: "💬 罗盘学伴进阶挑战：如果甲自合同签订后第 4 年零 11 个月才发现受欺诈，他还能否在知道之日起享有整整 1 年的撤销权？为什么《民法典》设置了最长 5 年的终期？"
-    }
-  },
-  C: {
-    key: "C",
-    text: "自欺诈行为终止之日起算，最迟于 1 年内届满",
-    traditional: {
-      badge: "❌ 判题结果：答案错误 (WRONG)",
-      directAnswer: "标准答案：B",
-      critique: "传统题库缺陷：未指出为什么不能从‘终止之日’起算，学生对欺诈和胁迫的起算条件仍然模糊混淆。",
-      tag: "机械判卷 · 无归因指引"
-    },
-    smartstudy: {
-      badge: "🛡️ 智学罗盘 · 错因拓扑仲裁引擎已捕获",
-      trapTitle: "🚨 规范错配陷阱：把【受欺诈】与【受胁迫】的法定起算点混为一谈",
-      prereq: "先修定理短板：受胁迫（意志受压制终止后起算） vs 受欺诈（受蒙骗知情后起算）法定起算根据区别",
-      radarDeduction: "📉 边界认知度 (Boundary Precision) -4 分 · 已高亮混淆连边",
-      reasoningSteps: [
-        { num: 1, title: "[GraphRAG 拓扑召回]", desc: "对比欺诈与胁迫民事法律行为撤销权起算条件。" },
-        { num: 2, title: "[错因拓扑比对]", desc: "锁定因生活经验‘事情结束才算’导致的法条错配陷阱。" },
-        { num: 3, title: "[防剧透安全防护]", desc: "阻断直接泄露选项 B，反向引导辨析意志瑕疵存续状态。" },
-        { num: 4, title: "[启发导学生成]", desc: "发起胁迫状态下受害人为何不敢起诉的法理根因追问。" }
-      ],
-      socraticPrompt: "💬 罗盘学伴发问：想一想为什么法律规定受胁迫要等到'胁迫行为终止'？因为被威胁时当事人不敢去法院！而受欺诈的人只要'知道了真相'就可以立即起诉，为何需要等待欺诈行为终止？"
-    }
-  }
 };
 
 function initComparisonSandbox() {
@@ -4163,35 +3264,34 @@ function renderSandboxFeedback() {
   const feedbackBox = document.getElementById("sandbox-feedback-box");
   if (!feedbackBox) return;
 
-  const currentCase = SANDBOX_CASES[SANDBOX_STATE.selectedOption] || SANDBOX_CASES.A;
+  const open = feedbackBox.querySelector(".reasoning-accordion")?.open ?? true;
+  const copy = key => siteText(`sandbox.${SANDBOX_STATE.selectedOption}.${key}`);
   const isSmart = (SANDBOX_STATE.mode === "smartstudy");
 
   if (!isSmart) {
-    const trad = currentCase.traditional;
     feedbackBox.innerHTML = `
       <div class="feedback-box-traditional" style="animation: fadeIn 0.25s ease;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-          <span style="font-weight: 700; font-size: 0.95rem; color: #f85149;">${trad.badge}</span>
-          <span style="font-size: 0.74rem; background: rgba(248,81,73,0.12); color: #f85149; padding: 2px 8px; border-radius: 4px; font-family: var(--font-sans);">${trad.tag}</span>
+          <span style="font-weight: 700; font-size: 0.95rem; color: #f85149;">${copy("traditionalBadge")}</span>
+          <span style="font-size: 0.74rem; background: rgba(248,81,73,0.12); color: #f85149; padding: 2px 8px; border-radius: 4px; font-family: var(--font-sans);">${copy("tag")}</span>
         </div>
         <div style="font-size: 1rem; font-weight: 700; color: var(--text-title); margin-bottom: 12px; padding: 10px 14px; background: var(--bg-surface); border-radius: 8px; border: 1px solid var(--border-subtle);">
-          ${trad.directAnswer}
+          ${copy("directAnswer")}
         </div>
         <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; padding: 10px 12px; background: rgba(248,81,73,0.06); border-radius: 8px; border: 1px dashed rgba(248,81,73,0.25);">
-          ${trad.critique}
+          ${copy("critique")}
         </div>
         <div style="margin-top: 14px; text-align: right;">
-          <span style="font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mono);">Traditional AI Model: Zero Prerequisite Tracking</span>
+          <span style="font-size: 0.78rem; color: var(--text-light); font-family: var(--font-mono);">${siteText("sandbox.traditionalFooter")}</span>
         </div>
       </div>
     `;
   } else {
-    const smart = currentCase.smartstudy;
-    const reasoningItems = smart.reasoningSteps.map(step => `
+    const reasoningItems = [1, 2, 3, 4].map(step => `
       <div class="reasoning-step-item">
-        <span class="step-num">${step.num}</span>
+        <span class="step-num">${step}</span>
         <div class="step-content">
-          <strong>${step.title}</strong> ${step.desc}
+          <strong>${copy(`title${step}`)}</strong> ${copy(`desc${step}`)}
         </div>
       </div>
     `).join("");
@@ -4199,25 +3299,25 @@ function renderSandboxFeedback() {
     feedbackBox.innerHTML = `
       <div class="feedback-box-smartstudy" style="animation: fadeIn 0.25s ease;">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-          <span style="font-weight: 700; font-size: 0.95rem; color: #10b981;">${smart.badge}</span>
+          <span style="font-weight: 700; font-size: 0.95rem; color: #10b981;">${copy("smartBadge")}</span>
           <span style="font-size: 0.74rem; background: rgba(16,185,129,0.12); color: #10b981; padding: 2px 8px; border-radius: 4px; font-family: var(--font-sans);">Neo4j GraphRAG</span>
         </div>
         <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-title); margin-bottom: 10px;">
-          ${smart.trapTitle}
+          ${copy("trapTitle")}
         </div>
         <div style="font-size: 0.82rem; color: #f59e0b; background: rgba(245,158,11,0.08); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(245,158,11,0.2); margin-bottom: 10px;">
-          ${smart.prereq}
+          ${copy("prereq")}
         </div>
         <div style="font-size: 0.8rem; color: #818cf8; margin-bottom: 10px; font-family: var(--font-sans);">
-          ${smart.radarDeduction}
+          ${copy("radarDeduction")}
         </div>
 
         <!-- 深度思维链推演折叠 -->
-        <details class="reasoning-accordion" open>
+        <details class="reasoning-accordion" ${open ? "open" : ""}>
           <summary class="reasoning-summary">
             <span class="reasoning-summary-left">
               <span class="pulse-dot pulse-purple"></span>
-              <span>🧠 深度思考过程 (Thinking Process · 2.4s)</span>
+              <span>${siteText("sandbox.feedbackSteps")}</span>
             </span>
             <span class="reasoning-toggle-icon">▶</span>
           </summary>
@@ -4227,7 +3327,7 @@ function renderSandboxFeedback() {
         </details>
 
         <div style="font-size: 0.86rem; color: var(--text-body); background: var(--bg-surface); padding: 12px; border-radius: 10px; border: 1px solid var(--border-subtle); line-height: 1.6;">
-          ${smart.socraticPrompt}
+          ${copy("socraticPrompt")}
         </div>
       </div>
     `;
@@ -4241,179 +3341,151 @@ const COMMANDS_REGISTRY = [
   // 核心视图切换
   {
     id: "nav_quiz",
-    title: "智能刷题排雷工作台",
-    subtitle: "打开核心题目研习与思维陷阱诊断控制台",
     category: "navigation",
     keywords: ["刷题", "排雷", "quiz", "题目", "练习"],
     icon: "🎯",
     shortcut: "Alt+1",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.nav-tab-item[data-view="quiz"]')?.click();
     }
   },
   {
     id: "nav_tutor",
-    title: "苏格拉底 AI 学伴",
-    subtitle: "开启多轮启发式导学推导与思维链交流",
     category: "navigation",
     keywords: ["学伴", "苏格拉底", "tutor", "ai", "对话", "辅导"],
     icon: "💬",
     shortcut: "Alt+2",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.nav-tab-item[data-view="tutor"]')?.click();
     }
   },
   {
     id: "nav_graph",
-    title: "考点拓扑图谱全景",
-    subtitle: "进入 Neo4j 知识拓扑、前置依赖与陷阱网络全景画布",
     category: "navigation",
     keywords: ["图谱", "知识图谱", "graph", "拓扑", "考点", "依赖"],
     icon: "🕸️",
     shortcut: "Alt+3",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.nav-tab-item[data-view="graph"]')?.click();
     }
   },
   {
     id: "nav_report",
-    title: "学情综合诊断与五维画像",
-    subtitle: "查看个人五维能力雷达、防守战力勋章与易错短板清单",
     category: "navigation",
     keywords: ["学情", "诊断", "雷达", "report", "画像", "能力", "战力"],
     icon: "📊",
     shortcut: "Alt+4",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.nav-tab-item[data-view="report"]')?.click();
     }
   },
   // 学科切换
   {
     id: "sub_or",
-    title: "切换学科：📐 运筹学与优化建模 (OR)",
-    subtitle: "大二上核心 · 线性规划标准型、凸集可行域与对偶理论",
     category: "discipline",
     keywords: ["运筹学", "运筹", "or", "线性规划", "单纯形法", "大二上"],
     icon: "📐",
     shortcut: "Ctrl+O",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       switchSubject("or");
     }
   },
   {
     id: "sub_mis",
-    title: "切换学科：🌐 管理信息系统 (MIS)",
-    subtitle: "大二上核心 · Laudon四层架构金字塔、C2M与ERP集成",
     category: "discipline",
     keywords: ["管理信息系统", "mis", "tps", "erp", "c2m", "大二上"],
     icon: "🌐",
     shortcut: "Ctrl+M",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       switchSubject("mis");
     }
   },
   {
     id: "sub_prob_stat",
-    title: "切换学科：🎲 概率论与数理统计 (Prob/Stat)",
-    subtitle: "大二上核心 · 贝叶斯反转公式、假阳性悖论与事件独立性",
     category: "discipline",
     keywords: ["概率统计", "统计", "数学", "概率", "贝叶斯", "大二上"],
     icon: "🎲",
     shortcut: "Ctrl+P",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       switchSubject("prob_stat");
     }
   },
   {
     id: "sub_mkt",
-    title: "切换学科：🎯 市场营销学 (MKT)",
-    subtitle: "大二上核心 · STP战略定位、4Ps营销组合与波特竞争战略",
     category: "discipline",
     keywords: ["市场营销", "营销", "mkt", "stp", "4p", "大二上"],
     icon: "🎯",
     shortcut: "Ctrl+K",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       switchSubject("mkt");
     }
   },
   {
     id: "sub_eng",
-    title: "切换学科：✍️ 学术英语与科研论文写作 (Eng)",
-    subtitle: "大二上核心 · IMRaD语篇范式、学术对冲语与深度释义反抄袭",
     category: "discipline",
     keywords: ["学术英语", "英语", "eng", "论文", "imrad", "大二上"],
     icon: "✍️",
     shortcut: "Ctrl+G",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       switchSubject("eng");
     }
   },
   {
     id: "sub_law",
-    title: "切换学科：⚖️ 民商法学 (Law)",
-    subtitle: "民法典第152条撤销权、物权善意取得高频考点",
     category: "discipline",
     keywords: ["法学", "民法", "law", "民商法"],
     icon: "⚖️",
     shortcut: "Ctrl+L",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.subject-btn[data-subject="law"]')?.click();
     }
   },
   {
     id: "sub_cs",
-    title: "切换学科：💻 计算机体系结构 (CS)",
-    subtitle: "MIPS五级流水线、数据冲突与Tomasulo动态调度",
     category: "discipline",
     keywords: ["计算机", "体系结构", "cs", "流水线", "计组"],
     icon: "💻",
     shortcut: "Ctrl+C",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.subject-btn[data-subject="cs"]')?.click();
     }
   },
   {
     id: "sub_econ",
-    title: "切换学科：📈 计量经济学 (Econ)",
-    subtitle: "OLS高斯马尔可夫假定、内生性偏误与工具变量法",
     category: "discipline",
     keywords: ["经济", "计量", "econ", "计量经济学", "内生性"],
     icon: "📈",
     shortcut: "Ctrl+E",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.subject-btn[data-subject="econ"]')?.click();
     }
   },
   {
     id: "sub_se",
-    title: "切换学科：⚙️ 软件工程 (SE)",
-    subtitle: "阿伯丁大学 JC2001 课程软件工程生命周期与架构建模",
     category: "discipline",
     keywords: ["软工", "软件工程", "se", "jc2001", "架构"],
     icon: "⚙️",
     shortcut: "Ctrl+S",
     action: () => {
-      switchRootView("app-shell");
+      switchRootView("workspace");
       document.querySelector('.subject-btn[data-subject="se"]')?.click();
     }
   },
   // 快捷操作
   {
     id: "act_theme",
-    title: "切换明暗色彩主题 (Theme Toggle)",
-    subtitle: "在深空极光 (Dark) 与学术科技白 (Light) 间无缝切换",
     category: "action",
     keywords: ["主题", "深色", "浅色", "暗色", "theme", "dark", "light"],
     icon: "🌓",
@@ -4424,20 +3496,16 @@ const COMMANDS_REGISTRY = [
   },
   {
     id: "act_portal",
-    title: "返回产品介绍门户 (Landing Page)",
-    subtitle: "返回系统首页了解项目学术背景、核心创新与课题组成员",
     category: "action",
     keywords: ["首页", "门户", "介绍", "portal", "landing", "home"],
     icon: "🏠",
     shortcut: "Ctrl+H",
     action: () => {
-      switchRootView("portal-landing");
+      switchRootView("portal");
     }
   },
   {
     id: "act_auth",
-    title: "学生档案登录与快捷切换",
-    subtitle: "打开学生学籍身份管理与 10 人课题组账号通道",
     category: "action",
     keywords: ["登录", "账号", "身份", "学生", "切换", "auth", "login"],
     icon: "👤",
@@ -4531,13 +3599,17 @@ function filterCommandPalette(query) {
   } else {
     const q = query.toLowerCase();
     filteredCommands = COMMANDS_REGISTRY.filter(item => {
-      return item.title.toLowerCase().includes(q) ||
-             (item.subtitle && item.subtitle.toLowerCase().includes(q)) ||
+      return commandText(item, "title").toLowerCase().includes(q) ||
+             commandText(item, "subtitle").toLowerCase().includes(q) ||
              item.keywords.some(k => k.toLowerCase().includes(q));
     });
   }
   activeCmdIndex = 0;
   renderCommandPaletteList();
+}
+
+function commandText(command, field) {
+  return siteText(`commands.${command.id}.${field}`);
 }
 
 function renderCommandPaletteList() {
@@ -4547,7 +3619,7 @@ function renderCommandPaletteList() {
   if (filteredCommands.length === 0) {
     listContainer.innerHTML = `
       <div style="padding: 24px; text-align: center; color: var(--text-muted); font-size: 0.88rem;">
-        未找到匹配指令。尝试搜索“刷题”、“法学”、“体系结构”或“主题”。
+        ${siteText("commands.empty")}
       </div>
     `;
     return;
@@ -4559,12 +3631,7 @@ function renderCommandPaletteList() {
   filteredCommands.forEach((cmd, idx) => {
     if (cmd.category !== lastCategory) {
       lastCategory = cmd.category;
-      const catNames = {
-        navigation: "核心功能直达",
-        discipline: "学科题库切换",
-        action: "系统快捷操作"
-      };
-      html += `<div class="cmd-palette-category">${catNames[cmd.category] || cmd.category}</div>`;
+      html += `<div class="cmd-palette-category">${siteText(`commands.category.${cmd.category}`)}</div>`;
     }
 
     const isActive = idx === activeCmdIndex;
@@ -4573,8 +3640,8 @@ function renderCommandPaletteList() {
         <div class="cmd-item-left">
           <span style="font-size: 1.1rem;">${cmd.icon}</span>
           <div>
-            <div class="cmd-item-title">${cmd.title}</div>
-            <div class="cmd-item-hint">${cmd.subtitle || ''}</div>
+            <div class="cmd-item-title">${commandText(cmd, "title")}</div>
+            <div class="cmd-item-hint">${commandText(cmd, "subtitle")}</div>
           </div>
         </div>
         ${cmd.shortcut ? `<kbd class="cmd-esc-kbd">${cmd.shortcut}</kbd>` : ''}

@@ -194,3 +194,12 @@ def test_report_adversarial_resilience(client: TestClient, adversarial_input: st
 
     resp_trend = client.get("/api/reports/trend", params={"subject": adversarial_input})
     assert resp_trend.status_code != 500, f"Trend crashed on adversarial input: {adversarial_input}"
+
+
+@pytest.mark.parametrize("subject", ["all", "cs", "unknown"])
+@pytest.mark.parametrize("endpoint", ["summary", "trend"])
+def test_report_fixtures_never_claim_to_be_personal_telemetry(client, endpoint, subject):
+    response = client.get(f"/api/reports/{endpoint}", params={"subject": subject})
+    assert response.status_code == 200
+    assert response.json()["data_source"] == "seed_baseline"
+    assert response.json()["dataSource"] == "seed_baseline"

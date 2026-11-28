@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-11-09T03:10:05.080Z",
+  "base_url": "http://127.0.0.1:8000",
+  "browser": "157.0.4341.42",
+  "desktop": [
+    1365,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "checks": [
+    {
+      "name": "Chinese learning goals and fixed-card scope are visible before starting",
+      "passed": true
+    },
+    {
+      "name": "TLB card gives a direct takeaway, example and no-key local practice",
+      "passed": true
+    },
+    {
+      "name": "Wrong answer gives specific feedback and a review link; retry, transfer question and first-attempt summary work",
+      "passed": true
+    },
+    {
+      "name": "Sources distinguish four retrieved facts from three used facts, with valid citation navigation",
+      "passed": true
+    },
+    {
+      "name": "Research comparison is optional, preserves graph paths and clearly labels templates",
+      "passed": true
+    },
+    {
+      "name": "Cache and pipeline each support a complete two-question learning session",
+      "passed": true
+    },
+    {
+      "name": "English language selection localises the card, controls and practice feedback",
+      "passed": true
+    },
+    {
+      "name": "Unknown, mixed-topic and explicit sales-pipeline queries withhold unrelated cards",
+      "passed": true
+    },
+    {
+      "name": "Query text is displayed safely without HTML execution",
+      "passed": true
+    },
+    {
+      "name": "Learning request failure hides stale cards and a subsequent retry succeeds",
+      "passed": true
+    },
+    {
+      "name": "A failed answer-check request can be retried and does not affect the first-attempt score",
+      "passed": true
+    },
+    {
+      "name": "Editing a query cancels an in-flight result and prevents a stale card from reappearing",
+      "passed": true
+    },
+    {
+      "name": "390px mobile reading, answer feedback and expanded evidence avoid page-level overflow",
+      "passed": true
+    },
+    {
+      "name": "No uncaught page errors or external model requests in default learning",
+      "passed": true
+    }
+  ],
+  "page_errors": [],
+  "real_model_calls": 0
+}

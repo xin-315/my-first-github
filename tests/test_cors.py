@@ -1,6 +1,6 @@
 """
 CORS Middleware and Cross-Origin Header Verification Suite
-Covers Tier 1 (CORS Defaults), Tier 2 (Local Development Origins & file:// null origin),
+Covers local development origins and rejection of untrusted/file origins,
 and Tier 3 (Preflight OPTIONS Handshake).
 """
 
@@ -15,7 +15,6 @@ LOCAL_ORIGINS = [
     "http://localhost:3000",
     "http://localhost:5500",
     "http://127.0.0.1:5500",
-    "null",  # Browsers send 'null' for file:/// URLs
 ]
 
 

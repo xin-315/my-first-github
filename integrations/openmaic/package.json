@@ -1,0 +1,9 @@
+{
+  "name": "smartstudy-openmaic-bridge",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "check": "node worker.mjs --check" },
+  "dependencies": { "@openmaic/generation": "0.3.32" }
+}

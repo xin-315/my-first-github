@@ -18,6 +18,13 @@ class StudentProfile(CamelModel):
     preferred_subject: str = Field("law", description="Initial enrolled discipline", example="law")
     subject_label: Optional[str] = Field("⚖️ 民商法学", description="Human-readable subject name")
     streak_days: int = Field(3, description="Continuous study streak in days", ge=0)
+    major: str = Field("BSc BMIS", max_length=120)
+    major_en: str = Field(default="", max_length=120)
+    major_zh: str = Field(default="", max_length=120)
+    is_demo: bool = True
+    workspace_type: str = "demo"
+    is_public: bool = False
+    public_id: Optional[str] = None
 
 
 class LoginRequest(CamelModel):
@@ -31,6 +38,9 @@ class RegisterRequest(CamelModel):
     student_id: str = Field(..., description="Student ID", example="50106099")
     name: str = Field(..., description="Full student name", example="陈同学")
     preferred_subject: str = Field("se", description="Major discipline code", example="se")
+    major: str = Field("自主学习", min_length=1, max_length=120)
+    major_en: str = Field(default="", max_length=120)
+    major_zh: str = Field(default="", max_length=120)
     password: Optional[str] = Field(None, description="Password credential", example="123456")
 
 
@@ -45,5 +55,5 @@ class AuthResponse(CamelModel):
 class DemoUsersResponse(CamelModel):
     """List of pre-configured group demo student accounts."""
     status: str = Field("ok", example="ok")
-    total: int = Field(..., example=11)
+    total: int = Field(..., example=1)
     data: List[StudentProfile]

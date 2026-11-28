@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>知识精讲 | StudyGraph</title>
+  <link rel="stylesheet" href="retrieval.css">
+  <script src="i18n.js?v=20261127_locale" defer></script>
+  <script src="retrieval.js?v=20261127_locale" defer></script>
+</head>
+<body>
+  <main class="lab-shell">
+    <header class="lab-header">
+      <a class="brand" href="/">StudyGraph <span data-i18n="retrieval.brand">/ 知识精讲</span></a>
+      <nav aria-label="Page controls"><a href="/" data-i18n="retrieval.home">返回学习主页</a><button id="language-button" type="button" class="quiet">English</button></nav>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow" data-i18n="retrieval.eyebrow">理解概念 · 检验思路</p><h1 data-i18n="retrieval.hero">把一个知识点，学明白。</h1>
+      <p class="lede" data-i18n="retrieval.lede">选一个困惑，读懂解释和例子，再用两道题检查自己的理解。</p></div>
+      <span class="offline-badge" data-i18n="retrieval.offline">本地学习内容 · 无需模型密钥</span>
+    </section>
+    <section aria-labelledby="choose-title">
+      <div class="section-heading"><h2 id="choose-title" data-i18n="retrieval.choose">今天想弄懂什么？</h2><span id="corpus-status" class="hint" role="status"></span></div>
+      <div id="lesson-catalogue" class="topic-grid"></div>
+      <button id="catalogue-retry" class="quiet" type="button" hidden data-i18n="retrieval.retryLoad">重新加载学习主题</button>
+    </section>
+    <form id="retrieval-form" class="query-panel">
+      <label for="query" data-i18n="retrieval.queryLabel">也可以输入问题，查找相关学习卡</label>
+      <div class="search-row"><textarea id="query" name="query" maxlength="1000" rows="2" required placeholder="例如：TLB 未命中一定会引起缺页吗？"></textarea>
+      <button id="compare-button" class="primary" type="submit" data-i18n="retrieval.search">查找学习卡 <span aria-hidden="true">↗</span></button></div>
+      <p class="hint" data-i18n="retrieval.searchNote">当前只有上面三节固定学习卡，按主题匹配；输入的问题不会被逐条自动解答。学习卡与练习均为预先编写的内容。</p>
+    </form>
+    <p id="request-status" class="request-status" role="status" aria-live="polite"></p>
+    <section id="empty-state" class="empty-state" hidden><h2 data-i18n="retrieval.emptyTitle">这次没有找到适用的学习卡</h2><p id="empty-message"></p><p data-i18n="retrieval.emptyHelp">可以直接选择上方主题，或只问其中一个知识点。</p></section>
+    <section id="results" hidden aria-label="Learning card">
+      <div class="lesson-heading"><div><p class="eyebrow" data-i18n="retrieval.cardLabel">为你找到的主题学习卡</p><h2 id="lesson-title" tabindex="-1"></h2><p id="lesson-goal" class="lede"></p></div><span class="pill" data-i18n="retrieval.authored">预编写讲解 · 非实时生成</span></div>
+      <p id="result-query" class="hint"></p>
+      <p id="lesson-scope" class="scope-note"></p>
+      <div class="journey"><a href="#takeaway" data-i18n="retrieval.journeyRead">01 读懂概念</a><a href="#practice" data-i18n="retrieval.journeyPractice">02 做题检验</a><a href="#source-details" data-i18n="retrieval.journeySource">03 查看依据</a></div>
+      <div class="learning-layout">
+        <div class="reading-column">
+          <article id="takeaway" class="takeaway"></article>
+          <section class="reading-section"><h3 data-i18n="retrieval.vocabulary">先认识两个概念</h3><div id="vocabulary" class="vocabulary-grid"></div></section>
+          <section class="reading-section"><h3 data-i18n="retrieval.steps">分三步想清楚</h3><div id="explanation-steps" class="steps"></div></section>
+          <article id="worked-example" class="worked-example"></article>
+          <article id="misconception" class="misconception"></article>
+        </div>
+        <aside id="practice" class="practice-panel" aria-labelledby="practice-title">
+          <p class="eyebrow" data-i18n="retrieval.practiceLabel">轮到你了</p><h3 id="practice-title" data-i18n="retrieval.practiceTitle">换个情境，还能判断吗？</h3>
+          <p class="hint" data-i18n="retrieval.practiceNote">先选答案，再看具体原因。答错可以回到对应讲解重试。</p>
+          <p id="practice-progress" class="practice-progress"></p>
+          <form id="practice-form"><fieldset id="practice-question"></fieldset><button id="check-answer" class="primary full-width" type="submit" disabled data-i18n="retrieval.check">检查我的理解</button></form>
+          <div id="practice-feedback" class="practice-feedback" role="status" aria-live="polite" hidden></div>
+          <div id="practice-actions" class="practice-actions"><button id="review-step" type="button" class="quiet" hidden data-i18n="retrieval.review">回看对应讲解</button><button id="next-question" type="button" class="primary" hidden data-i18n="retrieval.next">继续下一题 →</button></div>
+          <div id="practice-summary" class="practice-summary" hidden></div>
+          <p class="hint session-note" data-i18n="retrieval.sessionNote">仅记录本页两题的作答情况，刷新后重置；完成练习不代表长期掌握。</p>
+        </aside>
+      </div>
+      <details id="source-details" class="source-panel">
+        <summary><span data-i18n="retrieval.sources">这份讲解依据什么？</span><span id="evidence-count" class="hint"></span></summary>
+        <p class="hint" data-i18n="retrieval.sourceNote">讲解引用的是项目中整理的知识节点。以下可检查哪些内容被采用、从哪里来。原始节点保留英文。</p>
+        <div id="evidence-list" class="evidence-list"></div>
+        <div class="references"><h3 data-i18n="retrieval.references">编写时核对的公开课程与规范</h3><p class="hint" data-i18n="retrieval.referenceNote">这些链接用于人工核对概念，并非实时联网检索结果。</p><ul id="reference-list"></ul></div>
+      </details>
+      <details id="experiment-details" class="experiment-panel">
+        <summary data-i18n="retrieval.experiment">开发实验：查看检索与回答对比</summary>
+        <p class="hint" data-i18n="retrieval.experimentNote">此处保留研究用对照。离线模式左侧是通用引导语，右侧是检索事实列表；这不是模型准确率或学习效果的评测。</p>
+        <p id="retrieval-message" class="hint"></p>
+        <div id="graph-view" class="graph-view"><svg id="evidence-graph" viewBox="0 0 900 260" role="img" aria-label="Retrieved knowledge connections"></svg><p class="hint" data-i18n="retrieval.graphNote">箭头保留知识库中的关系方向；检索可以双向寻找相邻知识。图中检索到的内容不一定全部用于本节讲解。</p></div>
+        <div class="form-actions"><div><label for="generation-mode" data-i18n="retrieval.mode">对照方式</label><select id="generation-mode"><option value="template" data-i18n="retrieval.template">离线模板对照</option><option id="live-option" value="live" data-i18n="retrieval.live">实时 Qwen 对照</option></select><p id="model-availability" class="hint"></p></div><button id="run-comparison" type="button" class="quiet" data-i18n="retrieval.runComparison">运行回答对照</button></div>
+        <p id="generation-note" class="request-status" role="status" aria-live="polite"></p>
+        <div id="comparison-results" hidden>
+          <div class="comparison-grid"><article class="response-card"><p class="eyebrow" data-i18n="retrieval.without">未提供图谱知识</p><span id="baseline-model" class="hint"></span><p id="baseline-response" class="response-text"></p></article><article class="response-card grounded"><p class="eyebrow" data-i18n="retrieval.with">提供图谱知识</p><span id="graph-model" class="hint"></span><p id="graph-response" class="response-text"></p></article></div>
+          <details class="prompt-panel"><summary data-i18n="retrieval.prompts">查看实际输入与运行说明</summary><div class="comparison-grid"><pre id="baseline-prompt"></pre><pre id="graph-prompt"></pre></div><p id="raw-generation-note" class="hint"></p><p id="limitation" class="hint"></p></details>
+        </div>
+      </details>
+    </section>
+    <footer data-i18n="retrieval.footer">本轮原型：3 个学习主题 · 知识图谱检索 + 固定学习卡 + 即时练习反馈 · 尚未接入学习主页的错题流程</footer>
+  </main>
+</body>
+</html>

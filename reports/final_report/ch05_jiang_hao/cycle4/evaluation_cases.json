@@ -1,0 +1,17 @@
+{
+  "purpose": "Fixed retrieval and provenance checks, including known lexical limitations. This is not an independent answer-accuracy benchmark.",
+  "cases": [
+    {"id": "pipeline-en", "query": "Why is forwarding useful in an in-order pipeline?", "relevant": true, "target": "pipeline.core", "observed_status": "matched", "note": "Supported English topic."},
+    {"id": "pipeline-zh", "query": "流水线中的前递有什么作用？", "relevant": true, "target": "pipeline.core", "observed_status": "matched", "note": "Chinese query data checks bilingual aliases; the teaching facts remain English."},
+    {"id": "cache-en", "query": "How do I count sets in a four-way cache?", "relevant": true, "target": "cache.core", "observed_status": "matched", "note": "Supported English topic."},
+    {"id": "cache-zh", "query": "组相联如何计算组数？", "relevant": true, "target": "cache.core", "observed_status": "matched", "note": "Chinese query data checks bilingual aliases."},
+    {"id": "tlb-en", "query": "Does a TLB miss always mean a page fault?", "relevant": true, "target": "tlb.core", "observed_status": "matched", "note": "Supported English topic."},
+    {"id": "tlb-zh", "query": "快表未命中一定发生缺页吗？", "relevant": true, "target": "tlb.core", "observed_status": "matched", "note": "Chinese query data checks bilingual aliases."},
+    {"id": "unknown-topic", "query": "How does stellar nucleosynthesis work?", "relevant": false, "observed_status": "no_match", "note": "No astronomy knowledge is in this corpus."},
+    {"id": "unsupported-subject", "query": "pipeline", "subject": "law", "relevant": false, "observed_status": "unsupported_subject", "note": "Subject boundary is applied before aliases."},
+    {"id": "word-boundary", "query": "Draw a picture on the wallpaper.", "relevant": false, "observed_status": "no_match", "note": "The word draw must not match the alias RAW."},
+    {"id": "unseen-paraphrase", "query": "Why does a missing address-translation entry not force a disk read?", "relevant": true, "target": "tlb.core", "observed_status": "no_match", "note": "Known false negative: no configured alias occurs. Retrieval does not help."},
+    {"id": "alias-collision", "query": "Our sales pipeline needs more leads.", "relevant": false, "observed_status": "matched", "note": "Known false positive: pipeline is not necessarily a processor topic. Retrieved facts are irrelevant here."},
+    {"id": "mixed-topics", "query": "Compare cache and TLB behaviour.", "relevant": false, "observed_status": "ambiguous_query", "note": "Outside the one-topic-per-query contract; ask separate questions."}
+  ]
+}

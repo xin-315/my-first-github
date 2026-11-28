@@ -1,0 +1,705 @@
+{
+  "version": "1.0",
+  "lessons": [
+    {
+      "id": "tlb",
+      "title": {
+        "zh": "分清 TLB 未命中与缺页",
+        "en": "Separate a TLB miss from a page fault"
+      },
+      "query": {
+        "zh": "TLB 未命中一定会引起缺页吗？",
+        "en": "Does a TLB miss always mean a page fault?"
+      },
+      "goal": {
+        "zh": "看到“未命中”时，能判断下一步该检查什么，而不是直接认定要读磁盘。",
+        "en": "Decide what to check after a miss without immediately assuming a disk access."
+      },
+      "scope": {
+        "zh": "本节讨论常规分页中的 TLB 未命中、页面驻留与访问权限。它是一张固定学习卡，不逐条回答所有虚拟内存问题。",
+        "en": "This fixed card covers TLB misses, page residency and access permission in conventional paging; it is not an answer to every virtual-memory question."
+      },
+      "takeaway": {
+        "title": {
+          "zh": "先记住这一句",
+          "en": "The key distinction"
+        },
+        "body": {
+          "zh": "不一定。TLB 未命中表示“快捷记录里没找到地址转换”；缺页则需要进一步检查页表等条件。页面已在内存且允许访问时，可以补入 TLB 后继续访问。",
+          "en": "Not necessarily. A TLB miss means the translation was not cached. Page-table checks determine what happens next. A resident, permitted mapping can refill the TLB and allow the access to continue."
+        },
+        "citations": [
+          "tlb.core",
+          "tlb.walk"
+        ]
+      },
+      "vocabulary": [
+        {
+          "title": {
+            "zh": "TLB：地址转换的快捷记录",
+            "en": "TLB: cached address translations"
+          },
+          "body": {
+            "zh": "记录虚拟地址到物理地址的转换。这里查不到，不等于内存里没有页面。",
+            "en": "It caches virtual-to-physical translations. A missing entry does not prove that the page is absent from memory."
+          },
+          "citations": [
+            "tlb.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "页表：继续核对的映射信息",
+            "en": "Page table: mapping information to check"
+          },
+          "body": {
+            "zh": "TLB 未命中后，还要核对映射、页面是否在内存，以及本次访问是否被允许。",
+            "en": "After a miss, check the mapping, page residency and whether the access is permitted."
+          },
+          "citations": [
+            "tlb.walk",
+            "tlb.trap"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "zh": "先分清“没缓存”与“没页面”",
+            "en": "Separate a missing entry from a missing page"
+          },
+          "body": {
+            "zh": "TLB 是一份快捷记录。它没有某条转换记录，只能说明这次快捷查询没成功，不能据此判断页面不在内存。",
+            "en": "The TLB is a shortcut for translation. Failing to find an entry tells you that the shortcut failed, not that the page is absent."
+          },
+          "citations": [
+            "tlb.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "页面在内存且权限允许：补记录",
+            "en": "Resident and permitted: refill the entry"
+          },
+          "body": {
+            "zh": "接着检查页表。若映射有效、页面在内存且允许访问，就可以补入转换记录；这条路径不需要因为 TLB 未命中而从磁盘调页。具体处理由体系结构决定。",
+            "en": "Check the page tables. A valid, resident, permitted mapping can refill the translation cache without paging data in from disk. Handling depends on the architecture."
+          },
+          "citations": [
+            "tlb.walk"
+          ]
+        },
+        {
+          "title": {
+            "zh": "条件不满足：再判断异常原因",
+            "en": "Otherwise: inspect the fault condition"
+          },
+          "body": {
+            "zh": "如果所需页面确实不在内存，可能进入按需调页的缺页处理；权限不允许也需要单独检查。不要把所有 TLB 未命中都归为“缺页并读磁盘”。",
+            "en": "A nonresident demand page may require page-fault handling. Permission failures also need separate checks. A TLB miss alone does not establish a disk access."
+          },
+          "citations": [
+            "tlb.trap",
+            "tlb.walk"
+          ]
+        }
+      ],
+      "example": {
+        "title": {
+          "zh": "跟着一个访问走一遍",
+          "en": "Trace one memory access"
+        },
+        "body": {
+          "zh": "某次访问：TLB 没记录 → 检查页表 → 页面已在内存，且允许本次访问 → 补入 TLB，继续访问。\n结果：发生了 TLB 未命中，但没有因此发生需要调页的缺页。",
+          "en": "One access: no TLB entry → check the page tables → the page is resident and access is permitted → refill the TLB and continue.\nResult: a TLB miss without a page-in fault."
+        },
+        "citations": [
+          "tlb.core",
+          "tlb.walk"
+        ]
+      },
+      "misconception": {
+        "title": {
+          "zh": "容易混淆的地方",
+          "en": "A tempting but invalid inference"
+        },
+        "body": {
+          "zh": "“TLB 没找到，所以必须读磁盘。”这一步跳过了页表检查。正确追问是：“页面在内存吗？映射和权限允许吗？”",
+          "en": "“The TLB missed, so disk access is required” skips the page-table checks. Ask instead: is the page resident, and is the mapping permitted?"
+        },
+        "citations": [
+          "tlb.trap"
+        ]
+      },
+      "questions": [
+        {
+          "id": "tlb-resident",
+          "prompt": {
+            "zh": "TLB 未命中，但页表表明页面已在内存且允许访问。接下来应如何判断？",
+            "en": "The TLB misses, but the page table shows a resident, permitted mapping. What follows?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "一定要从磁盘调入页面。",
+                "en": "A page must be read from disk."
+              },
+              "feedback": {
+                "zh": "你把“快捷记录缺失”当成了“页面不在内存”。题目已经说明页面在内存，先回看第 2 步。",
+                "en": "This confuses a missing cached translation with a missing page. The page is already resident; review step 2."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "可以补入 TLB；未命中本身不要求调页。",
+                "en": "The TLB can be refilled; the miss alone does not require a page-in."
+              },
+              "feedback": {
+                "zh": "对。页面已在内存且允许访问，缺少的只是快捷转换记录。这正是“TLB 未命中不等于缺页”的例子。",
+                "en": "Correct. The page is resident and permitted; only the cached translation is missing."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "跳过这条访存指令。",
+                "en": "Skip the memory instruction."
+              },
+              "feedback": {
+                "zh": "这次访问仍需要完成。有效映射可以用于补入 TLB，不能因为快捷查询失败就跳过访问。",
+                "en": "The memory access still needs to complete. Use the valid mapping to refill the TLB instead of skipping the access."
+              }
+            }
+          ],
+          "correct_id": "B",
+          "review_step": 1,
+          "citations": [
+            "tlb.core",
+            "tlb.walk"
+          ]
+        },
+        {
+          "id": "tlb-inference",
+          "prompt": {
+            "zh": "只知道“发生了 TLB 未命中”，还不知道页表内容。哪项判断最严谨？",
+            "en": "You know only that the TLB missed, not what the page table contains. Which conclusion is justified?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "现在还不能确定是否需要调页，应检查映射、驻留状态与权限。",
+                "en": "Check the mapping, residency and permissions before deciding whether a page-in is needed."
+              },
+              "feedback": {
+                "zh": "对。未命中提供的信息不够；还要核对页表条件。这道题检验你能否避免过早下结论。",
+                "en": "Correct. A miss alone provides insufficient information; the page-table conditions still need checking."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "页面一定不在内存。",
+                "en": "The page must be absent from memory."
+              },
+              "feedback": {
+                "zh": "未命中只说明 TLB 没缓存到转换。页面可能已经在内存。回看第 1 步的两个“没有”。",
+                "en": "A miss means the translation is not cached. The page may be resident; review the distinction in step 1."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "页面一定在内存，而且一定能访问。",
+                "en": "The page must be resident and accessible."
+              },
+              "feedback": {
+                "zh": "这个结论也超出了已知条件。未命中既不能证明页面缺失，也不能保证驻留或访问权限。",
+                "en": "That also goes beyond the evidence. A miss proves neither absence nor residency and permission."
+              }
+            }
+          ],
+          "correct_id": "A",
+          "review_step": 0,
+          "citations": [
+            "tlb.core",
+            "tlb.trap"
+          ]
+        }
+      ],
+      "references": [
+        "https://docs.riscv.org/reference/isa/_attachments/riscv-privileged.pdf#page=141",
+        "https://www.cs.cornell.edu/courses/cs3410/2019sp/schedule/slides/14-vm.pdf"
+      ]
+    },
+    {
+      "id": "cache",
+      "title": {
+        "zh": "算清 Cache 的组数与地址位数",
+        "en": "Calculate cache sets and address fields"
+      },
+      "query": {
+        "zh": "四路组相联 cache 的组数、索引位和标记位怎么计算？",
+        "en": "How do I count sets and address bits in a four-way cache?"
+      },
+      "goal": {
+        "zh": "按“块数 → 组数 → 地址位数”的顺序计算，分清块数与组数。",
+        "en": "Calculate blocks, then sets, then address bits without confusing blocks with sets."
+      },
+      "scope": {
+        "zh": "本节使用 32 位字节编址、32 KiB 容量、四路组相联、64 字节块的固定例子；不含元数据容量。",
+        "en": "The fixed example uses 32-bit byte addresses, a 32 KiB data capacity, four ways and 64-byte blocks, excluding metadata."
+      },
+      "takeaway": {
+        "title": {
+          "zh": "先记住计算顺序",
+          "en": "Remember the calculation order"
+        },
+        "body": {
+          "zh": "组数 = 容量 ÷ 块大小 ÷ 路数。这个例子有 128 组；块内偏移 6 位，组索引 7 位，标记 19 位。",
+          "en": "Sets = capacity ÷ block size ÷ ways. This example has 128 sets: 6 offset bits, 7 index bits and 19 tag bits."
+        },
+        "citations": [
+          "cache.core",
+          "cache.sets"
+        ]
+      },
+      "vocabulary": [
+        {
+          "title": {
+            "zh": "块与路",
+            "en": "Blocks and ways"
+          },
+          "body": {
+            "zh": "每块装 64 字节数据；四路表示每组容纳 4 个块。512 个块不等于 512 个组。",
+            "en": "Each block contains 64 data bytes. Four ways means four blocks per set, so 512 blocks do not mean 512 sets."
+          },
+          "citations": [
+            "cache.core",
+            "cache.trap"
+          ]
+        },
+        {
+          "title": {
+            "zh": "偏移、索引、标记",
+            "en": "Offset, index and tag"
+          },
+          "body": {
+            "zh": "偏移选块内字节，索引选组；标记用于区分映射到同一组的不同内存块。这里采用常规的二次幂地址划分。",
+            "en": "The offset selects a byte, the index selects a set, and the tag distinguishes blocks mapped to that set under the conventional power-of-two layout."
+          },
+          "citations": [
+            "cache.offset",
+            "cache.sets"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "zh": "统一成字节，再算块数",
+            "en": "Convert to bytes and count blocks"
+          },
+          "body": {
+            "zh": "32 KiB = 32 × 1024 = 32768 字节。块数 = 32768 ÷ 64 = 512。",
+            "en": "32 KiB = 32 × 1024 = 32768 bytes. Blocks = 32768 ÷ 64 = 512."
+          },
+          "citations": [
+            "cache.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "按路数把块分组",
+            "en": "Divide the blocks into sets"
+          },
+          "body": {
+            "zh": "四路表示每组 4 块。组数 = 512 ÷ 4 = 128 = 2⁷，所以组索引需要 7 位。",
+            "en": "Four ways means four blocks per set. Sets = 512 ÷ 4 = 128 = 2⁷, so the index needs 7 bits."
+          },
+          "citations": [
+            "cache.sets",
+            "cache.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "先偏移，再从地址中扣出标记",
+            "en": "Find the offset, then the tag"
+          },
+          "body": {
+            "zh": "每块 64 = 2⁶ 字节，偏移为 6 位。32 位地址扣除偏移与索引，标记 = 32 − 6 − 7 = 19 位。",
+            "en": "64 = 2⁶ bytes per block requires 6 offset bits. Tag = 32 − 6 − 7 = 19 bits."
+          },
+          "citations": [
+            "cache.offset",
+            "cache.core"
+          ]
+        }
+      ],
+      "example": {
+        "title": {
+          "zh": "把完整计算串起来",
+          "en": "Put the calculation together"
+        },
+        "body": {
+          "zh": "32768 字节 ÷ 64 字节/块 = 512 块\n512 块 ÷ 4 块/组 = 128 组\n地址划分：标记 19 位 | 组索引 7 位 | 块内偏移 6 位\n检查：19 + 7 + 6 = 32。",
+          "en": "32768 bytes ÷ 64 bytes/block = 512 blocks\n512 blocks ÷ 4 blocks/set = 128 sets\nAddress: tag 19 bits | index 7 bits | offset 6 bits\nCheck: 19 + 7 + 6 = 32."
+        },
+        "citations": [
+          "cache.core",
+          "cache.sets",
+          "cache.offset"
+        ]
+      },
+      "misconception": {
+        "title": {
+          "zh": "别把“512 块”写成“512 组”",
+          "en": "Do not confuse 512 blocks with 512 sets"
+        },
+        "body": {
+          "zh": "漏除路数会把索引位算多。索引选的是组，而不是组里的某一路。先问自己：“每组究竟放几块？”",
+          "en": "Forgetting to divide by ways overcounts index bits. The index selects a set, not a way. Ask how many blocks belong to each set."
+        },
+        "citations": [
+          "cache.trap",
+          "cache.sets"
+        ]
+      },
+      "questions": [
+        {
+          "id": "cache-sets",
+          "prompt": {
+            "zh": "32 KiB、四路组相联、64 字节块：有多少组？",
+            "en": "How many sets are in a 32 KiB, four-way cache with 64-byte blocks?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "512 组",
+                "en": "512 sets"
+              },
+              "feedback": {
+                "zh": "512 是块数。还要除以每组的 4 块，得到 128 组。回看第 2 步。",
+                "en": "512 is the block count. Divide by four blocks per set to obtain 128 sets."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "128 组",
+                "en": "128 sets"
+              },
+              "feedback": {
+                "zh": "对。32768 ÷ 64 ÷ 4 = 128，单位最终是“组”。",
+                "en": "Correct. 32768 ÷ 64 ÷ 4 = 128 sets."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "4 组",
+                "en": "4 sets"
+              },
+              "feedback": {
+                "zh": "4 是每组的块数，也就是路数；它不是总组数。",
+                "en": "Four is the number of ways, or blocks in each set, not the total number of sets."
+              }
+            }
+          ],
+          "correct_id": "B",
+          "review_step": 1,
+          "citations": [
+            "cache.core",
+            "cache.sets"
+          ]
+        },
+        {
+          "id": "cache-transfer",
+          "prompt": {
+            "zh": "容量和块大小不变，只把四路改成八路，组数会怎样变化？",
+            "en": "Keep capacity and block size fixed, but change four ways to eight. What happens to the set count?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "从 128 组增至 256 组。",
+                "en": "It grows from 128 to 256."
+              },
+              "feedback": {
+                "zh": "总块数没变，每组容纳更多块，组数应减少，而不是增加。",
+                "en": "The block count stays fixed. More blocks per set means fewer sets, not more."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "保持 128 组。",
+                "en": "It stays at 128."
+              },
+              "feedback": {
+                "zh": "组数公式中包含路数。路数改变、容量和块大小不变时，组数也会改变。",
+                "en": "Ways appear in the set-count formula, so changing them with fixed capacity and block size changes the set count."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "从 128 组减至 64 组。",
+                "en": "It falls from 128 to 64."
+              },
+              "feedback": {
+                "zh": "对。仍有 512 块，每组改放 8 块，512 ÷ 8 = 64 组。你已经把公式用到了新条件。",
+                "en": "Correct. There are still 512 blocks; 512 ÷ 8 = 64 sets. You transferred the formula to a changed condition."
+              }
+            }
+          ],
+          "correct_id": "C",
+          "review_step": 1,
+          "citations": [
+            "cache.sets"
+          ]
+        }
+      ],
+      "references": [
+        "https://cvw.cac.cornell.edu/code-optimization/cache-considerations/cache-associativity"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "title": {
+        "zh": "理解流水线前递解决什么问题",
+        "en": "Understand what pipeline forwarding fixes"
+      },
+      "query": {
+        "zh": "流水线中的前递为什么有用？",
+        "en": "Why is forwarding useful in an in-order pipeline?"
+      },
+      "goal": {
+        "zh": "识别“后一条需要前一条结果”的数据依赖，并说清前递的作用与边界。",
+        "en": "Identify a later instruction needing an earlier result, and explain the role and limits of forwarding."
+      },
+      "scope": {
+        "zh": "本节限定为经典五级、顺序执行流水线中的相邻算术指令；不同实现的时序可能不同。",
+        "en": "This card uses adjacent arithmetic instructions in a classic five-stage in-order pipeline. Other implementations can differ."
+      },
+      "takeaway": {
+        "title": {
+          "zh": "先记住这一句",
+          "en": "The key idea"
+        },
+        "body": {
+          "zh": "后一条指令需要前一条算出的结果时，存在 RAW 数据依赖。前递把已经算出的结果直接送给需要它的阶段，减少等待写回；但不能保证消除所有停顿。",
+          "en": "A later instruction consuming an earlier result has a RAW dependency. Forwarding routes an available result to its consumer before register write-back, but cannot guarantee removal of every stall."
+        },
+        "citations": [
+          "pipeline.core",
+          "pipeline.forwarding"
+        ]
+      },
+      "vocabulary": [
+        {
+          "title": {
+            "zh": "RAW：先写后读的依赖",
+            "en": "RAW: read after write"
+          },
+          "body": {
+            "zh": "后一条指令必须读到前一条产生的新值。若过早读到旧值，计算就会出错。",
+            "en": "The later instruction must read the new value produced by the earlier one. Reading an old value too early gives the wrong result."
+          },
+          "citations": [
+            "pipeline.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "前递 / 旁路",
+            "en": "Forwarding / bypassing"
+          },
+          "body": {
+            "zh": "结果已经算出时，可以通过专门的数据通路提前交给后续指令使用，不必一律等到写回寄存器。",
+            "en": "Once a result is available, a dedicated path can deliver it to a later instruction before register write-back."
+          },
+          "citations": [
+            "pipeline.forwarding"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "title": {
+            "zh": "先找“谁需要谁的结果”",
+            "en": "Identify the producer and consumer"
+          },
+          "body": {
+            "zh": "查看相邻算术指令：第一条写 r1，第二条读 r1。第二条需要的是第一条刚算出的新值，因此存在 RAW 依赖。",
+            "en": "If the first arithmetic instruction writes r1 and the second reads r1, the second needs the newly produced value: a RAW dependency."
+          },
+          "citations": [
+            "pipeline.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "再看结果何时可用",
+            "en": "Check when the result becomes available"
+          },
+          "body": {
+            "zh": "在这个相邻 ALU 指令例子里，结果可在写回之前用于前递。前递缩短的是等待结果到达的时间，并没有让两条指令不再依赖。",
+            "en": "For this adjacent ALU example, the result can be forwarded before write-back. Forwarding reduces the wait; the dependency still exists."
+          },
+          "citations": [
+            "pipeline.forwarding",
+            "pipeline.core"
+          ]
+        },
+        {
+          "title": {
+            "zh": "区分问题类型与适用边界",
+            "en": "Check the hazard type and scope"
+          },
+          "body": {
+            "zh": "等待某个寄存器的新值是数据问题；争用同一硬件资源是结构问题。加载后立即使用数据的时序不同，即使有前递，也可能仍需停顿。",
+            "en": "Waiting for a produced register value is a data issue; competing for a hardware resource is structural. A load followed by a consumer has different timing and may still need a stall."
+          },
+          "citations": [
+            "pipeline.trap",
+            "pipeline.forwarding"
+          ]
+        }
+      ],
+      "example": {
+        "title": {
+          "zh": "看两条相邻算术指令",
+          "en": "Trace two adjacent arithmetic instructions"
+        },
+        "body": {
+          "zh": "第一条：r1 = r2 + r3\n第二条：r4 = r1 − r5\n第二条要用新的 r1。若结果已产生且有合适的前递通路，就把结果提前送到第二条所需的位置。依赖仍存在，等待可以减少。",
+          "en": "First: r1 = r2 + r3\nSecond: r4 = r1 − r5\nThe second needs the new r1. If the result is available and a suitable path exists, forward it to the consumer. The dependency remains, but waiting can be reduced."
+        },
+        "citations": [
+          "pipeline.core",
+          "pipeline.forwarding"
+        ]
+      },
+      "misconception": {
+        "title": {
+          "zh": "“有前递”不等于“永不暂停”",
+          "en": "Forwarding does not mean no stalls"
+        },
+        "body": {
+          "zh": "前递只能传递已经可用的结果。若所需数据还没产生，不能凭空提前传递；加载后立即使用就是需要额外检查的情况。",
+          "en": "Forwarding can only carry a result that is already available. It cannot send data before it exists; a load-use pair needs a separate timing check."
+        },
+        "citations": [
+          "pipeline.forwarding"
+        ]
+      },
+      "questions": [
+        {
+          "id": "pipeline-raw",
+          "prompt": {
+            "zh": "后一条算术指令读取前一条算术指令刚写入的 r1。这属于哪类问题？",
+            "en": "A later arithmetic instruction reads r1 produced by the preceding one. What kind of issue is this?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "RAW 数据依赖",
+                "en": "A RAW data dependency"
+              },
+              "feedback": {
+                "zh": "对。关键是后一条需要前一条产生的新值，与是否争用同一硬件资源不同。",
+                "en": "Correct. The consumer needs the newly produced value, rather than competing for a shared resource."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "结构冲突",
+                "en": "A structural hazard"
+              },
+              "feedback": {
+                "zh": "题目描述的是值的依赖。结构冲突需要出现对同一硬件资源的争用，不能只凭读写同一寄存器就认定。",
+                "en": "This is a value dependency. A structural hazard involves competing demand for a hardware resource."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "完全没有依赖",
+                "en": "No dependency"
+              },
+              "feedback": {
+                "zh": "第二条必须用到第一条的新 r1；这个先后关系就是依赖。前递也不会消除依赖本身。",
+                "en": "The second instruction needs the new r1. That relationship is a dependency, even when forwarding handles the timing."
+              }
+            }
+          ],
+          "correct_id": "A",
+          "review_step": 0,
+          "citations": [
+            "pipeline.core",
+            "pipeline.trap"
+          ]
+        },
+        {
+          "id": "pipeline-limit",
+          "prompt": {
+            "zh": "安装了前递通路，能否保证所有加载后立即使用数据的情况都无需停顿？",
+            "en": "Does adding forwarding guarantee no stalls for every load-use pair?"
+          },
+          "options": [
+            {
+              "id": "A",
+              "text": {
+                "zh": "能，前递会消除全部依赖。",
+                "en": "Yes; forwarding removes every dependency."
+              },
+              "feedback": {
+                "zh": "前递不消除依赖，也不能传递尚未产生的数据。需要检查加载结果何时可用。",
+                "en": "Forwarding removes neither dependencies nor the need to wait for unavailable data."
+              }
+            },
+            {
+              "id": "B",
+              "text": {
+                "zh": "不能，仍要检查数据可用时间，可能需要停顿。",
+                "en": "No; check data availability, because a stall may still be necessary."
+              },
+              "feedback": {
+                "zh": "对。前递有时序边界。把“能减少等待”理解成“保证没有停顿”就是过度推断。",
+                "en": "Correct. Forwarding has timing limits. Reducing waiting does not guarantee that every stall disappears."
+              }
+            },
+            {
+              "id": "C",
+              "text": {
+                "zh": "不能，因为前递只解决结构冲突。",
+                "en": "No, because forwarding only fixes structural hazards."
+              },
+              "feedback": {
+                "zh": "结论碰巧选了“不能”，但原因不对。这里的前递用于数据传递，限制来自结果的可用时间。",
+                "en": "The conclusion is right for the wrong reason. Forwarding carries data; the limit here is when that data becomes available."
+              }
+            }
+          ],
+          "correct_id": "B",
+          "review_step": 2,
+          "citations": [
+            "pipeline.forwarding"
+          ]
+        }
+      ],
+      "references": [
+        "https://www.cs.umd.edu/~meesh/cmsc411/CourseResources/CA-online/chapter/handling-data-hazards/index.html",
+        "https://notes.cs61c.org/content/pipeline-hazards/data-hazards/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>课件知识点抽取</title>
+<style>
+  :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
+  body { max-width: 740px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 1.65rem; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  button, input { font: inherit; }
+  progress { width: 100%; }
+  article { border-top: 1px solid #8885; padding: 12px 0; }
+  li { overflow-wrap: anywhere; }
+</style>
+<main>
+  <h1>课件知识点抽取</h1>
+  <form id="upload">
+    <label>选择 PPTX <input type="file" name="file" accept=".pptx" required></label>
+    <button type="submit">上传并抽取</button>
+  </form>
+  <p id="status" role="status"></p>
+  <progress id="progress" value="0" max="1" aria-label="抽取进度" hidden></progress>
+  <button id="retry" hidden>重跑失败阶段</button>
+  <section id="results" aria-label="逐页知识点"></section>
+</main>
+<script>
+  const form = document.getElementById("upload");
+  const status = document.getElementById("status");
+  const progress = document.getElementById("progress");
+  const retry = document.getElementById("retry");
+  const results = document.getElementById("results");
+  const submit = form.querySelector("button");
+  let stream, currentJob;
+  const labels = {parse: "解析课件", dedup: "检查重复", extract: "抽取知识点"};
+  const state = {queued: "已排队", running: "处理中", ready: "完成",
+    partial: "部分页面失败", failed: "任务失败", deduplicated: "已复用已有课件"};
+
+  async function json(url, options) {
+    const response = await fetch(url, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "请求失败，请检查服务。");
+    return data;
+  }
+
+  function append(parent, tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  async function display(id) {
+    const data = await json("/api/documents/" + id + "/points");
+    results.replaceChildren();
+    append(results, "h2", data.document.title);
+    const grouped = new Map();
+    for (const point of data.points) {
+      if (!grouped.has(point.slide_idx)) grouped.set(point.slide_idx, []);
+      grouped.get(point.slide_idx).push(point);
+    }
+    for (const slide of data.slides) {
+      const article = append(results, "article", "");
+      append(article, "h3", "第 " + slide.idx + " 页 · " + (slide.title || slide.topic || "无标题"));
+      if (slide.status === "failed") {
+        append(article, "p", slide.error_code === "model_not_configured" ? "请在服务端配置抽取模型。" : "抽取失败，可重跑该阶段。");
+      } else if (!grouped.has(slide.idx)) {
+        append(article, "p", {pending: "待处理", skipped: "无可抽取文字"}[slide.status] || "没有抽取到知识点。");
+      } else {
+        const list = append(article, "ul", "");
+        for (const point of grouped.get(slide.idx)) append(list, "li", point.type + " · " + point.text);
+      }
+    }
+  }
+
+  function follow(id) {
+    retry.hidden = true;
+    progress.hidden = false;
+    stream?.close();
+    stream = new EventSource("/api/jobs/" + id + "/events");
+    stream.onmessage = async event => {
+      const job = JSON.parse(event.data);
+      currentJob = job;
+      status.textContent = labels[job.stage] + " · " + state[job.status] + " · " + job.completed_pages + " / " + job.total_pages + " 页";
+      progress.max = job.total_pages || 1;
+      progress.value = job.completed_pages;
+      if (!["ready", "partial", "failed", "deduplicated"].includes(job.status)) return;
+      stream.close();
+      if (job.error_code) status.textContent += " · " + job.error_code;
+      try { if (job.document_id) await display(job.document_id); }
+      catch (error) { status.textContent = error.message; }
+      finally {
+        submit.disabled = false;
+        retry.hidden = !["failed", "partial"].includes(job.status);
+        retry.disabled = false;
+      }
+    };
+    stream.onerror = () => {
+      status.textContent = "进度连接中断，正在重新连接。";
+      submit.disabled = false;
+      retry.disabled = false;
+    };
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    retry.hidden = true;
+    results.replaceChildren();
+    status.textContent = "正在上传…";
+    try { follow((await json("/api/documents", {method: "POST", body: new FormData(form)})).job_id); }
+    catch (error) { status.textContent = error.message; submit.disabled = false; }
+  });
+
+  retry.addEventListener("click", async () => {
+    retry.disabled = true;
+    try {
+      await json("/api/jobs/" + currentJob.id + "/retry?stage=" + currentJob.stage, {method: "POST"});
+      follow(currentJob.id);
+    } catch (error) { status.textContent = error.message; retry.disabled = false; }
+  });
+</script>
+</html>

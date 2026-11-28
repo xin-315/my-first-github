@@ -41,6 +41,14 @@ def test_frontend_index_html_direct_route(client: TestClient):
     assert "text/html" in response.headers.get("content-type", "")
 
 
+@pytest.mark.parametrize("url", ["/", "/index.html", "/app.js?v=20261113_personal_2", "/workspace.js?v=20261113_personal_2", "/workspace.css?v=20261113_personal_2"])
+def test_frontend_updates_are_not_kept_in_browser_cache(client: TestClient, url):
+    response = client.get(url)
+    assert response.status_code == 200
+    assert "no-store" in response.headers["cache-control"]
+    assert response.headers["pragma"] == "no-cache"
+
+
 def test_frontend_static_stylesheet_serves_css(client: TestClient):
     """
     Tier 2: Verify '/style.css' is served with text/css content-type.
@@ -108,7 +116,6 @@ def test_html_dom_elements_required_by_app_js():
         "chat-input-text",        # Tutor user text input
         "chat-send-btn",          # Tutor send button
         "large-graph-svg",        # SVG knowledge graph topology canvas
-        "mini-radar-chart",       # 5-dimension competency radar container
         "api-modal",              # Settings modal for API configuration
         "api-settings-btn",       # Nav button opening API settings
         "portal-landing",         # Landing and Auth Portal container
@@ -119,8 +126,9 @@ def test_html_dom_elements_required_by_app_js():
         "submit-auth-btn",        # Modal submit button
         "auth-username-input",    # Student ID / username input in modal
         "auth-password-input",    # Student password input in modal
-        "portal-username-input",  # Student ID input on landing card
-        "portal-login-btn",       # Sign-in button on landing card
+        "public-student-profiles",  # Public profiles are embedded on the homepage
+        "portal-public-profiles",   # Opt-in profiles, separate from demo identities
+        "portal-personal-login",    # Access the personal sign-in dialog
         "user-profile-btn",       # Sidebar student profile trigger
         "logout-btn",             # Student account logout button
     ]
@@ -143,3 +151,12 @@ def test_html_dom_elements_required_by_app_js():
         assert f'data-subject="{subject_name}"' in html_content, (
             f"Subject selector button data-subject='{subject_name}' is missing in frontend/index.html"
         )
+
+
+def test_no_unmeasured_learning_metrics_in_html(client):
+    html = client.get("/").text
+    assert 'class="sidebar-telemetry"' not in html
+    assert 'class="streak-badge"' not in html
+    for element_id in ("stat-attempt-count", "stat-score", "mini-radar-chart", "large-radar-chart"):
+        assert f'id="{element_id}"' not in html
+    assert "尚未关联个人学习记录" in html

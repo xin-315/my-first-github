@@ -1,0 +1,2 @@
+# Optional second local parser; install in its own Python 3.12 environment.
+mineru==4.2.2

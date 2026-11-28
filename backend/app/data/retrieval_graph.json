@@ -1,0 +1,106 @@
+{
+  "corpus_id": "cycle4-cs-three-topics",
+  "version": "1.0",
+  "subject": "cs",
+  "scope": "Three authored teaching subgraphs adapted from cs_1, cs_2 and cs_3. No question options or answer keys are ingested. This is not an independent benchmark or a live Neo4j export.",
+  "nodes": [
+    {
+      "id": "pipeline.core", "topic": "pipeline", "kind": "concept",
+      "label": "In-order ALU data dependency",
+      "text": "In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.",
+      "aliases": ["pipeline", "pipelining", "forwarding", "raw", "war", "流水线", "前递", "旁路"],
+      "source": "backend/app/data/seed_questions.py#cs_1.graph.c1",
+      "source_note": "English authored paraphrase of the seed topic; limited to the classic in-order ALU example."
+    },
+    {
+      "id": "pipeline.order", "topic": "pipeline", "kind": "prerequisite",
+      "label": "Check execution order",
+      "text": "Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.",
+      "source": "backend/app/data/seed_questions.py#cs_1.graph.p1",
+      "source_note": "English authored paraphrase; not a claim about every processor design."
+    },
+    {
+      "id": "pipeline.forwarding", "topic": "pipeline", "kind": "prerequisite",
+      "label": "Check result availability",
+      "text": "For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.",
+      "source": "backend/app/data/seed_questions.py#cs_1.graph.p2",
+      "source_note": "English teaching paraphrase with an explicit load-use scope boundary."
+    },
+    {
+      "id": "pipeline.trap", "topic": "pipeline", "kind": "misconception",
+      "label": "Dependency versus resource conflict",
+      "text": "A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.",
+      "source": "backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2",
+      "source_note": "English authored paraphrase of the distractor's conceptual distinction."
+    },
+    {
+      "id": "cache.core", "topic": "cache", "kind": "concept",
+      "label": "Set-associative address mapping",
+      "text": "For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.",
+      "aliases": ["cache", "set associative", "set-associative", "associativity", "组相联", "高速缓存"],
+      "source": "backend/app/data/seed_questions.py#cs_2.graph.c1",
+      "source_note": "English authored paraphrase of the specific cache example; parameters must not be generalised."
+    },
+    {
+      "id": "cache.sets", "topic": "cache", "kind": "prerequisite",
+      "label": "Derive sets from capacity",
+      "text": "Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.",
+      "source": "backend/app/data/seed_questions.py#cs_2.graph.p2",
+      "source_note": "English authored paraphrase of the set-count constraint."
+    },
+    {
+      "id": "cache.offset", "topic": "cache", "kind": "prerequisite",
+      "label": "Separate offset and index",
+      "text": "For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.",
+      "source": "backend/app/data/seed_questions.py#cs_2.graph.p1",
+      "source_note": "English authored paraphrase; assumes the conventional power-of-two layout."
+    },
+    {
+      "id": "cache.trap", "topic": "cache", "kind": "misconception",
+      "label": "Blocks are not sets",
+      "text": "Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.",
+      "source": "backend/app/data/seed_questions.py#cs_2.graph.t1",
+      "source_note": "English authored paraphrase with a bounded conflict-miss statement."
+    },
+    {
+      "id": "tlb.core", "topic": "tlb", "kind": "concept",
+      "label": "Translation cache versus page residency",
+      "text": "A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory.",
+      "aliases": ["tlb", "page fault", "page-fault", "page walk", "page table", "快表", "缺页", "页表"],
+      "source": "backend/app/data/seed_questions.py#cs_3.graph.c1",
+      "source_note": "English authored paraphrase of the virtual-memory distinction."
+    },
+    {
+      "id": "tlb.walk", "topic": "tlb", "kind": "prerequisite",
+      "label": "Inspect the page-table entry",
+      "text": "On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture.",
+      "source": "backend/app/data/seed_questions.py#cs_3.graph.p2",
+      "source_note": "English authored paraphrase; does not assume every architecture has a hardware page walker."
+    },
+    {
+      "id": "tlb.restart", "topic": "tlb", "kind": "prerequisite",
+      "label": "Restart a recoverable fault",
+      "text": "After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete.",
+      "source": "backend/app/data/seed_questions.py#cs_3.traps.trap_cs_3_2",
+      "source_note": "English authored paraphrase restricted to a recoverable demand-page fault."
+    },
+    {
+      "id": "tlb.trap", "topic": "tlb", "kind": "misconception",
+      "label": "A missing cache entry is not a missing page",
+      "text": "Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception.",
+      "source": "backend/app/data/seed_questions.py#cs_3.graph.t1",
+      "source_note": "English authored paraphrase without the source's unsupported student-frequency claims."
+    }
+  ],
+  "edges": [
+    {"id": "pipeline.e1", "source": "pipeline.order", "target": "pipeline.core", "relation": "CONSTRAINS"},
+    {"id": "pipeline.e2", "source": "pipeline.forwarding", "target": "pipeline.core", "relation": "EXPLAINS_TIMING"},
+    {"id": "pipeline.e3", "source": "pipeline.core", "target": "pipeline.trap", "relation": "DISTINGUISHES_FROM"},
+    {"id": "cache.e1", "source": "cache.sets", "target": "cache.core", "relation": "DETERMINES_INDEX"},
+    {"id": "cache.e2", "source": "cache.offset", "target": "cache.core", "relation": "DETERMINES_OFFSET"},
+    {"id": "cache.e3", "source": "cache.core", "target": "cache.trap", "relation": "GUARDS_AGAINST"},
+    {"id": "tlb.e1", "source": "tlb.walk", "target": "tlb.core", "relation": "RESOLVES_MISS"},
+    {"id": "tlb.e2", "source": "tlb.restart", "target": "tlb.core", "relation": "EXPLAINS_RECOVERY"},
+    {"id": "tlb.e3", "source": "tlb.core", "target": "tlb.trap", "relation": "GUARDS_AGAINST"}
+  ]
+}

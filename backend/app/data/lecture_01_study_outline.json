@@ -1,0 +1,528 @@
+{
+  "status": "ready",
+  "kind": "reviewed",
+  "title": "第一讲 · 信息系统与企业",
+  "nodes": [
+    {
+      "id": "1",
+      "parent_id": null,
+      "title": "信息系统基础",
+      "pages": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "content": "",
+      "title_en": "Information System Basics"
+    },
+    {
+      "id": "2",
+      "parent_id": "1",
+      "title": "基本概念",
+      "pages": [
+        29,
+        31
+      ],
+      "content": "",
+      "title_en": "Key Concepts"
+    },
+    {
+      "id": "3",
+      "parent_id": "2",
+      "title": "数据与信息",
+      "pages": [
+        29
+      ],
+      "content": "数据是未经加工的事实。数据经过处理、有了可理解的含义，才成为信息。",
+      "title_en": "Data and Information",
+      "content_en": "Data are raw facts. Processing gives data meaning and turns them into information."
+    },
+    {
+      "id": "4",
+      "parent_id": "2",
+      "title": "信息系统",
+      "pages": [
+        29
+      ],
+      "content": "信息系统由相互关联的部件组成，管理信息以支持组织的分析、决策和控制。",
+      "title_en": "Information Systems",
+      "content_en": "An information system consists of interconnected components that manage information to support organizational analysis, decision-making, and control."
+    },
+    {
+      "id": "5",
+      "parent_id": "2",
+      "title": "信息技术与信息系统",
+      "pages": [
+        29,
+        31
+      ],
+      "content": "硬件和软件是信息系统的技术基础。信息系统还涉及使用这些工具的人和组织。",
+      "title_en": "IT and Information Systems",
+      "content_en": "Hardware and software provide the technical foundation. Information systems also involve the people and organizations that use these tools."
+    },
+    {
+      "id": "6",
+      "parent_id": "1",
+      "title": "信息处理流程",
+      "pages": [
+        30,
+        31
+      ],
+      "content": "输入 → 处理 → 输出。反馈把输出带回输入环节，用于评估或纠正输入。",
+      "title_en": "Information Processing",
+      "content_en": "Input → Processing → Output. Feedback sends output back to the input stage so the input can be evaluated or corrected."
+    },
+    {
+      "id": "7",
+      "parent_id": "6",
+      "title": "输入",
+      "pages": [
+        30
+      ],
+      "content": "从组织内部或外部环境采集原始数据。",
+      "title_en": "Input",
+      "content_en": "Collect raw data from inside the organization or from its environment."
+    },
+    {
+      "id": "8",
+      "parent_id": "6",
+      "title": "处理",
+      "pages": [
+        30
+      ],
+      "content": "把原始数据转成有意义的形式。",
+      "title_en": "Processing",
+      "content_en": "Convert raw data into a meaningful form."
+    },
+    {
+      "id": "9",
+      "parent_id": "6",
+      "title": "输出",
+      "pages": [
+        30
+      ],
+      "content": "将处理后的信息交给使用它的人员或业务活动。",
+      "title_en": "Output",
+      "content_en": "Deliver the processed information to the people or activities that use it."
+    },
+    {
+      "id": "10",
+      "parent_id": "6",
+      "title": "反馈",
+      "pages": [
+        31,
+        30
+      ],
+      "content": "把输出交回相关人员，评估或纠正输入，形成闭环。",
+      "title_en": "Feedback",
+      "content_en": "Return output to the people who can evaluate or correct the input, closing the loop."
+    },
+    {
+      "id": "11",
+      "parent_id": "1",
+      "title": "三大构成维度",
+      "pages": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "content": "",
+      "title_en": "Three Dimensions"
+    },
+    {
+      "id": "12",
+      "parent_id": "11",
+      "title": "组织",
+      "pages": [
+        32,
+        33,
+        34
+      ],
+      "content": "组织维度包括权责层级、业务职能、业务流程和组织文化。",
+      "title_en": "Organization",
+      "content_en": "This dimension includes authority and responsibility, business functions, workflows, and organizational culture."
+    },
+    {
+      "id": "13",
+      "parent_id": "11",
+      "title": "管理",
+      "pages": [
+        32,
+        35
+      ],
+      "content": "管理者用信息系统支持战略制定和创新，包括开发新产品、服务或重组组织。",
+      "title_en": "Management",
+      "content_en": "Managers use information systems to guide strategy and innovation, including developing new products or services and reorganizing the business."
+    },
+    {
+      "id": "14",
+      "parent_id": "11",
+      "title": "技术",
+      "pages": [
+        32,
+        36
+      ],
+      "content": "硬件、软件、数据管理以及网络与通信技术，为信息系统提供运行基础。",
+      "title_en": "Technology",
+      "content_en": "Hardware, software, data management, networks, and communications provide the technical foundation for the system."
+    },
+    {
+      "id": "15",
+      "parent_id": null,
+      "title": "企业数字化",
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19
+      ],
+      "content": "",
+      "title_en": "Digital Transformation"
+    },
+    {
+      "id": "16",
+      "parent_id": "15",
+      "title": "数字化带来的变化",
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "content": "",
+      "title_en": "Business Changes"
+    },
+    {
+      "id": "17",
+      "parent_id": "16",
+      "title": "信息技术创新",
+      "pages": [
+        12
+      ],
+      "content": "云计算、大数据、物联网、移动平台及人工智能，是课件列出的信息技术创新。",
+      "title_en": "IT Innovations",
+      "content_en": "The slides identify cloud computing, big data, the Internet of Things, mobile platforms, and artificial intelligence as examples of IT innovation."
+    },
+    {
+      "id": "18",
+      "parent_id": "16",
+      "title": "数字商业模式",
+      "pages": [
+        13,
+        14
+      ],
+      "content": "数字平台改变产品和服务的交付方式。流媒体和移动电商分别体现内容交付和交易渠道的变化。",
+      "title_en": "Digital Business Models",
+      "content_en": "Digital platforms change how businesses deliver products and services. Streaming changes content delivery, while mobile commerce changes how customers buy."
+    },
+    {
+      "id": "19",
+      "parent_id": "16",
+      "title": "组织与管理变化",
+      "pages": [
+        10,
+        15,
+        16
+      ],
+      "content": "移动办公、在线协作和商业智能改变管理方式。企业更重视跨层级协作和数据支持的决策。",
+      "title_en": "Organizational and Management Changes",
+      "content_en": "Mobile work, online collaboration, and business intelligence change how firms are managed. Firms rely more on collaboration across levels and decisions informed by data."
+    },
+    {
+      "id": "20",
+      "parent_id": "16",
+      "title": "全球化",
+      "pages": [
+        18
+      ],
+      "content": "互联网与全球通信降低了跨国运营和交易成本，也让企业面对更广泛的竞争。",
+      "title_en": "Globalization",
+      "content_en": "The internet and global communications reduce the cost of operating and trading across borders and expose firms to wider competition."
+    },
+    {
+      "id": "21",
+      "parent_id": "15",
+      "title": "数字化企业",
+      "pages": [
+        19
+      ],
+      "content": "",
+      "title_en": "The Digital Firm"
+    },
+    {
+      "id": "22",
+      "parent_id": "21",
+      "title": "数字化企业的特征",
+      "pages": [
+        19
+      ],
+      "content": "重要业务关系通过数字方式建立和维系，核心业务流程在数字网络上完成，关键资产也由数字方式管理。",
+      "title_en": "Features of Digital Firms",
+      "content_en": "Digital firms manage major business relationships electronically, run core processes over networks, and manage key assets digitally."
+    },
+    {
+      "id": "23",
+      "parent_id": "21",
+      "title": "时间与空间弹性",
+      "pages": [
+        19
+      ],
+      "content": "数字化运营让企业能跨时区安排工作，也能在不同地点开展业务。",
+      "title_en": "Flexibility Across Time and Place",
+      "content_en": "Digital operations let firms arrange work across time zones and conduct business from different locations."
+    },
+    {
+      "id": "24",
+      "parent_id": null,
+      "title": "六大战略目标",
+      "pages": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "content": "",
+      "title_en": "Six Strategic Objectives"
+    },
+    {
+      "id": "25",
+      "parent_id": "24",
+      "title": "卓越运营",
+      "pages": [
+        22,
+        21
+      ],
+      "content": "信息系统提高效率和生产率。课件以沃尔玛的供应商与门店数字连接为例。",
+      "title_en": "Operational Excellence",
+      "content_en": "Information systems improve efficiency and productivity. The slides illustrate this with the digital connection between Walmart stores and suppliers."
+    },
+    {
+      "id": "26",
+      "parent_id": "24",
+      "title": "产品、服务与商业模式创新",
+      "pages": [
+        23,
+        21
+      ],
+      "content": "信息系统支持企业改变生产、交付和销售方式。iTunes 改变了音乐的分发模式。",
+      "title_en": "Product, Service, and Business Model Innovation",
+      "content_en": "Information systems help firms change how they produce, deliver, and sell goods and services. iTunes changed the distribution of music."
+    },
+    {
+      "id": "27",
+      "parent_id": "24",
+      "title": "客户与供应商关系",
+      "pages": [
+        24,
+        21
+      ],
+      "content": "课件以酒店记录客人偏好为例，说明信息系统如何改进服务并带动回购。",
+      "title_en": "Customer and Supplier Intimacy",
+      "content_en": "The slides show how tracking hotel guests’ preferences can improve service and encourage repeat business."
+    },
+    {
+      "id": "28",
+      "parent_id": "24",
+      "title": "改善决策",
+      "pages": [
+        25,
+        21
+      ],
+      "content": "准确、实时的数据能减少猜测和资源错配。Verizon 用实时仪表盘跟踪投诉、网络表现和线路故障。",
+      "title_en": "Improved Decision-Making",
+      "content_en": "Accurate, timely data reduce guesswork and misallocation of resources. Verizon uses live dashboards to track complaints, network performance, and outages."
+    },
+    {
+      "id": "29",
+      "parent_id": "24",
+      "title": "竞争优势",
+      "pages": [
+        26,
+        21
+      ],
+      "content": "信息系统可以帮助企业提供价格更低的优质产品、改善经营表现，并更快响应客户与供应商。",
+      "title_en": "Competitive Advantage",
+      "content_en": "Information systems can help firms offer better products at lower prices, improve performance, and respond faster to customers and suppliers."
+    },
+    {
+      "id": "30",
+      "parent_id": "24",
+      "title": "企业生存",
+      "pages": [
+        27,
+        21
+      ],
+      "content": "企业有时必须投资信息系统以满足行业竞争要求。课件以花旗银行引入 ATM 为例。",
+      "title_en": "Survival",
+      "content_en": "Some firms need to invest in information systems to meet competitive expectations. The slides use Citibank’s introduction of ATMs as an example."
+    },
+    {
+      "id": "31",
+      "parent_id": null,
+      "title": "信息系统的商业价值",
+      "pages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "content": "",
+      "title_en": "Business Value of Information Systems"
+    },
+    {
+      "id": "32",
+      "parent_id": "31",
+      "title": "信息价值链",
+      "pages": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "content": "",
+      "title_en": "Information Value Chain"
+    },
+    {
+      "id": "33",
+      "parent_id": "32",
+      "title": "数据处理与业务价值",
+      "pages": [
+        38,
+        39
+      ],
+      "content": "原始数据经过采集、处理和分发后，支持业务流程与管理活动，最终影响盈利能力与战略地位。",
+      "title_en": "From Data to Business Value",
+      "content_en": "Collecting, processing, and distributing data supports business processes and management activities that affect profitability and strategic position."
+    },
+    {
+      "id": "34",
+      "parent_id": "32",
+      "title": "技术投资回报",
+      "pages": [
+        37,
+        40
+      ],
+      "content": "信息技术可能提升生产率、收益和战略地位。实际回报还取决于企业是否具备相应的互补资产。",
+      "title_en": "Returns on IT Investment",
+      "content_en": "IT can improve productivity, returns, and strategic position. The actual return also depends on whether the firm has the necessary complementary assets."
+    },
+    {
+      "id": "35",
+      "parent_id": "31",
+      "title": "互补资产",
+      "pages": [
+        40,
+        41,
+        42
+      ],
+      "content": "互补资产是让主要投资发挥价值所需的配套资源。",
+      "title_en": "Complementary Assets",
+      "content_en": "Complementary assets are resources needed to realize value from a primary investment."
+    },
+    {
+      "id": "36",
+      "parent_id": "35",
+      "title": "组织资产",
+      "pages": [
+        41,
+        42
+      ],
+      "content": "合适的商业模式和高效业务流程，帮助组织把技术投资转化为业务成果。",
+      "title_en": "Organizational Assets",
+      "content_en": "A suitable business model and efficient processes help the organization turn technology investments into business results."
+    },
+    {
+      "id": "37",
+      "parent_id": "35",
+      "title": "管理资产",
+      "pages": [
+        42
+      ],
+      "content": "鼓励创新的管理激励与团队协作环境，有助于技术投入在日常工作中发挥作用。",
+      "title_en": "Managerial Assets",
+      "content_en": "Incentives for innovation and a collaborative working environment help technology investments deliver results in everyday work."
+    },
+    {
+      "id": "38",
+      "parent_id": "35",
+      "title": "社会资产",
+      "pages": [
+        42
+      ],
+      "content": "互联网、电信基础设施与技术标准，为信息系统的应用提供外部条件。",
+      "title_en": "Social Assets",
+      "content_en": "Internet access, telecommunications infrastructure, and technology standards provide external conditions that support the use of information systems."
+    },
+    {
+      "id": "39",
+      "parent_id": null,
+      "title": "信息系统研究视角",
+      "pages": [
+        44,
+        45,
+        46,
+        47
+      ],
+      "content": "",
+      "title_en": "Perspectives on Information Systems"
+    },
+    {
+      "id": "40",
+      "parent_id": "39",
+      "title": "技术视角",
+      "pages": [
+        44
+      ],
+      "content": "用数学模型研究系统，涉及计算机科学、管理科学和运筹学。",
+      "title_en": "Technical Approach",
+      "content_en": "Uses mathematical models to study systems and draws on computer science, management science, and operations research."
+    },
+    {
+      "id": "41",
+      "parent_id": "39",
+      "title": "行为视角",
+      "pages": [
+        44
+      ],
+      "content": "研究系统实施、组织行为和战略整合，涉及心理学、经济学和社会学。",
+      "title_en": "Behavioral Approach",
+      "content_en": "Studies implementation, organizational behavior, and strategic integration, drawing on psychology, economics, and sociology."
+    },
+    {
+      "id": "42",
+      "parent_id": "39",
+      "title": "社会技术视角",
+      "pages": [
+        45,
+        46,
+        47
+      ],
+      "content": "组织与技术需要相互调整。联合优化社会系统和技术系统，才能找到更合适的整体设计。",
+      "title_en": "Sociotechnical Approach",
+      "content_en": "Organizations and technology need to adapt to one another. Jointly optimizing the social and technical systems leads to a better overall design."
+    }
+  ],
+  "title_en": "Lecture 1 · Information Systems and Business"
+}

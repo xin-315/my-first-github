@@ -9,7 +9,11 @@ if str(BASE_DIR) not in sys.path:
 import sys
 from pathlib import Path
 
+import os
 import uvicorn
+
+# New runtime databases, journals and local reports should be private to this user.
+os.umask(0o077)
 
 # Support the documented command `python backend/run.py` as well as module mode.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent

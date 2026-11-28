@@ -1,5 +1,112 @@
 # JC2001 Group 5: Smart Study Assistant System (智学罗盘)
 
+智学罗盘是一款面向课程资料的本地学习助手，支持个人课程、课件原页阅读、中英文思维导图和学习记录。
+
+- [项目介绍](docs/project-overview.md)涵盖使用场景、功能、架构和目录。
+- [运行环境声明](docs/environment.md)涵盖主项目启动、可选组件、数据库路径和 Docker 子项目。
+
+在「学习大纲 → 思维导图」中，学习导图按主主题、小标题和末级知识点组织课件。点击主题展开分支，点击末级节点查看要点和来源页。「课件索引」可继续用来逐页浏览。Lecture 1 附有按文件内容匹配、人工核对过的导图。
+
+其他课件可点击「生成学习导图」。后端使用本机 Ollama 在后台处理可读文字，默认模型为 `qwen3:8b`，可通过 `SMARTSTUDY_OUTLINE_MODEL` 指定本机已安装的模型。每节通过层级及页码检查后即可浏览，重试会从未完成的小节继续。完整导图保存后可直接重读。自动整理依赖可提取的文字。
+
+## 个人档案公开浏览（2026-11-23）
+
+演示身份仅保留**吴宇轩**一个样板，其他同学通过「新建学生档案」建立自己的课程空间并使用密码登录。旧的其他演示身份不再支持免密进入；这不会删除数据库内已有的个人课程与作答。
+
+个人空间顶部提供「公开学习档案」开关，默认关闭。开启后，本档案全部课程（包括后续新增）、课件原文、例题与已生成讲解会直接展示在首页「公开学生档案」栏目中，供他人只读查看；学号、密码、会话和个人作答不公开。吴宇轩保留为单一样板体验卡片。关闭公开后，首页卡片及后续公开读取失效；已经被浏览器读取的内容无法撤回。
+
+公开列表直接嵌入首页（`/#public-student-profiles`），已移除独立列表页和跳转链接。点击卡片在当前页面打开只读档案，支持 `/?public=share_...` 直接访问与刷新；返回首页即可继续选择其他档案。浏览不切换为档案所有者、不携带其登录会话，不提供上传、删除、生成、提问或提交作答。后端独立提供只读路由，所有原有修改接口继续校验登录人与课程所有者。公开设置保存在当前服务数据库，已有档案缺少公开字段时仍按私有处理。此功能不把学习内容提交到 GitHub；跨电脑分享仍需要共同访问同一个服务。
+
+验证：`python3 -m pytest tests/test_public_profiles.py tests/test_auth.py tests/test_workspace.py -q`；前端使用现有 Node 回归命令。
+
+## Learning data and team development (2026-11-23)
+
+The screenshot's sidebar percentages, preset streak, daily count, ability radar and mastery scores have been removed from the learner UI. The legacy report view now states that personal statistics are not connected; it no longer requests sample reports or falls back to invented metrics. `/api/reports/summary` and `/api/reports/trend` remain development fixtures, explicitly marked `seed_baseline`. They are not personal reports.
+
+Personal courses already persist accounts, materials and submitted answers in local SQLite. Course/material/exercise counts and saved answers remain available. Study duration is not recorded. Daily totals and streaks are not aggregated. Neither a page-open timer nor a successful model review establishes learning duration or mastery.
+
+GitHub collaboration can continue while a separate shared test service is developed. See [learning data and deployment workflow](docs/learning-data-workflow.md) for the current limits and staged setup. No shared database or public deployment was created by this change.
+
+## 知识精讲的失败恢复与模块覆盖（2026-11-23）
+
+大纲完成不代表精讲完成。知识笔记直接展示已复核批次与模块完成数量；章节分别标记等待生成、正在生成、正在复核、草稿待复核、部分完成、校验失败和暂停。仅参考书目、封面等已处理章节标记为非正文，不显示为漏生成。公开访客看到相同的完成范围，但无法触发生成或查看任务错误详情。
+
+模型输出违反 JSON 长度或结构要求时，同一步骤至多自动重试一次，提示压缩来源备注且继续严格校验，不截断讲解或放宽引用规则。持续失败的批次单独记录，其他章节继续处理；限流、鉴权或服务连接失败仍停止派发并保留已发请求的结果。所有批次完成复核后才进入课程汇总。再次点击继续生成会复用已完成的精讲和有效草稿。
+
+同一模型配置下追加课件时，保留原资料未变化的批次、模块和有效草稿，只对新增资料扩展大纲并生成讲解。更新前页面明确显示旧笔记页数和当前资料页数。未完成真实模型运行时，不把大纲或测试结果当成已生成精讲。
+
+## 知识点大全生成调度优化（2026-11-24）
+
+大纲按来源窗口最多并行规划两段，仍按资料顺序合并；跨窗口只参考前文标题，模块前置引用仍限定在本窗口内。成功窗口立即缓存，遇到服务错误停止派发新窗口，保留已经发出的成功结果，继续生成时不重复规划。已有大纲、批次和草稿继续复用。
+
+精讲从两批起步，草稿通过结构和来源校验后即可增加并行任务，最多四批，无需等待首批完整复核后再扩容。复核仍读取全部本批原文：只需修正个别知识点时返回其位置与完整替换知识点，由服务保留其余内容；需要修改公式、例题、覆盖范围或知识点顺序时才返回整章。合并后重新检查引用、公式索引、图解和原页证据，错误修正不能覆盖已保存草稿。
+
+这些改动减少规划排队、复核阻塞和重复输出，不保证模型服务响应时间。测试使用模拟服务验证并行调度、失败恢复与局部修正，不能作为真实模型提速倍数。若服务端请求持续达到 150 秒上限，仍会暂停并保留进度；可在 API 设置检查服务通道与模型后继续。
+
+后续补充：知识点请求对 `gpt-6.1-sol`、`gpt-6.2-sol` 及其日期后缀尝试 low 推理与 JSON 模式。模型名称可能是兼容服务的别名，不据此宣称服务一定支持；只有服务明确拒绝这些参数时，才在原来的 150 秒总时限内按旧参数回退一次。限流、鉴权失败、超时和其他请求错误不会触发此回退。请求记录包含参数回退次数、输入字符数，以及服务实际返回的推理 token / 缓存 token 用量；不估算服务未返回的用量。
+
+结构化来源中与内容块逐字相同的正文只发送一次；无法完整重建的正文保留。模型请求内将页码与内容块的长 ID 映射为短引用，图片与复核草稿使用同一映射；输出先还原原始 ID，再按原规则检查所属页面、公式、图解及来源覆盖，未知引用仍被拒绝。复核只发送讲解正文，省去服务附加的展示字段及默认空值。继续生成优先复核已保存草稿，随后处理缺失批次，最终显示顺序保持不变。当前管理信息系统资料的来源序列化字符数实测由 148203 减少到 118681（约 19.9%），这不是整体请求 token 降幅或真实模型提速倍数。
+
+## 本地文档理解接入（2026-11-15）
+
+已接入独立本地运行的 MinerU 与 Docling。PDF / PPTX 上传后后台识别文档结构、公式和图形，完成后再衔接模型知识讲解；旧资料可在资料库点击「重新理解文档」。知识点可定位到原文区域，问课件使用内容块 BM25 并补齐邻近上下文。默认采用经本次课件实测的 MinerU；Docling 的公式识别保留复核限制。旧笔记保留并提示版本更新，不自动覆盖已生成内容。
+
+安装、离线运行、安全边界、验证结果及许可说明见 [文档理解接入说明](docs/document-understanding.md)。原有轻量解析仍保留：模型未就绪时可保存文字和原图，但不宣称已经完成深度理解。
+
+## 个人课程学习空间（2026-11-13）
+
+运行 `python3 backend/run.py`，访问 `http://127.0.0.1:8000/`。在「学生登录 → 新建学生档案」填写姓名、自由填写专业并设置至少 6 位密码，新档案从零门课程开始。已有个人档案可在控制台顶部点击「填写 / 修改专业」，自由输入专业或学习方向；保存后立即更新当前档案与身份卡片，刷新、重新登录后仍保留。吴宇轩样板保留演示控制台；个人档案可从身份切换窗口进入。
+
+1. 点击「添加课程」，填写课程名称和学习目标。
+2. 点击「添加学科资料」，上传 PPTX、PDF、DOCX、TXT 或 MD，可多选或拖入；每份上限 12 MB、150 页、180000 字符。旧 PPT 请先另存为 PPTX；扫描件和图片暂不支持 OCR。
+3. 在「学习大纲」选择资料，可切换列表或思维导图。添加知识点时填写内容，可指定上级知识点、关联原文页码并标记「已掌握」。导图的本地候选从课件正文筛选，点击可回查原页，选中「加入大纲」后保存。公开档案可只读浏览已保存的大纲，掌握进度仅本人可见。
+4. 提交例题后保存作答、反馈及可用参考答案，刷新或后端重启后仍可恢复。资料库每份文件提供「删除资料」，顶部提供「清空课程知识库」；确认后删除所选原文、PDF 原文件、AI 讲解、例题及相关作答，并清除本课程知识点大全，保留课程与档案。操作无法在页面撤销，可重新上传。相关分析或课程总结进行中会阻止删除。新课程不再提供示例 TXT 添加入口。
+
+PDF 先读取文字层；遇到损坏的 Unicode 映射时，依据嵌入字体 cmap 与 ssty 字形证据恢复数学符号，不按课程内容猜测。无法恢复的符号以 `�` 标记，相关页暂停参与 AI 解读、检索和例题提取。原文处的「核对原页（含公式）」显示原 PDF 渲染图，保留分式、根号、上下标和图表；纯文本用于检索，不能视为公式布局转写。当前未启用 OCR，不会把扫描件或公式图片标为识别完成。
+
+AI 可使用服务器 `.env` 中的 `DASHSCOPE_API_KEY`（或 `QWEN_API_KEY`）与 `QWEN_MODEL`，也可使用页面「API 设置」中的公开 HTTPS、OpenAI-compatible 模型接口。课件按页分批分析并显示进度，讲解和学习任务关联来源页。没有模型时仍可整理原文、检索和作答，界面明确标注 AI 尚未生成；没有参考答案时不无依据判分。模型输出需结合原文核对。
+
+展示结构：知识精讲按课件顺序直接列出中英文知识点、公式、符号和适用条件；不再在此展示分层活动、额外自测或例题解答。所有已提取例题及完成复核的 AI 来源例题统一放入「例题练习」，保留原题编号与已有作答；同源 AI 讲解作为折叠参考解答附在原题下，未匹配到原题的例题单独提供作答框。模型参考解答不会充当课件标准答案自动判分。原题或公式待核验时可保存思路，暂不自动判分。已有成果刷新即可采用新展示，无需重新调用模型。
+
+自动图解：上传时在本机提取 PDF 图片 / 连通矢量区域、PPTX 内嵌 PNG/JPEG，并保留来源页码。每页最多四个候选；复杂矢量图、Office 原生图表等可能需要核对原文件，不能保证全部正确裁出。图解与对应知识点放在一起，提供中英文「这张图怎么看」与知识结论。模型可输出流程图、概念关系图、依据原文数值的柱形 / 折线 / 散点图，以及正态分布教学示意；页面只渲染受限数据结构，不执行模型脚本或 SVG。未提供图片、关系不完整、数值无法对应原文时标为待核对，隐藏不可靠的重绘；原图仍可在本机查看。图片页无文字且未启用图片输入时，不生成虚构知识。历史资料在明确重新生成时补提原图；旧笔记继续保留。原图接口与课程一样按所有者鉴权，图片只在可见时加载。
+
+在「学习大纲」搜索课件文字并点击结果，即可查看对应的 PDF 原页或 PPTX 幻灯片。PPTX 预览使用本机 LibreOffice，若 `soffice` 不在 PATH 中，可通过 `SMARTSTUDY_SOFFICE` 指定可执行文件，或将课件另存为 PDF。点击「生成本页解读」仅处理当前页，结果按页和界面语言保存。开启原图辅助识别，或当前页无可读文字时，生成会使用该页图片。
+
+知识讲解与数学排版：知识点按核心结论、定义、直觉、用途、条件与概念联系组织；只展示资料支持的条目。公式附符号释义与适用条件，来源例题的完整解答放在练习区。公式用本地 KaTeX 排版，支持分式、根号、希腊字母、上下标、积分和矩阵；无法排版时保留转义后的表达式供核对。每批先生成教学草稿，再单独调用模型对照原文检查来源、符号、解答和学习路径，最后汇总课程总览。界面展示实际阶段与复核摘要；这是资料整理与教学复核，不会训练模型权重，也不展示模型内部思维。复核仍可能出错，请结合原文判断。
+
+含复杂公式的 PDF 可在 API 设置中开启「用课件原图辅助识别图解与公式」，并选用服务商明确支持图片输入的模型。此选项默认关闭；开启后，当前课程相关 PDF 原页或 PPTX 内嵌图片会随请求发送给所配置的模型，增加用量。连接测试只验证文字调用。分式、上下标等布局证据不足时，保留文字知识点继续生成，将相关公式、符号表、例题题干与确定解答暂存为待核验提示，附原页入口；不会因单处不确定公式丢弃整批文字，也不从扁平文字猜补。页面单独标明待核验页数和章节，模型复核不能将未核验的数学内容标为通过。文字整理完成不代表公式识别已完成。当前原页辅助适用于已保存原文件的 PDF 与可提取 PNG/JPEG 图片的 PPTX，不提供扫描件通用 OCR 或 Office 公式对象的完整结构转换。新版内容需重新生成后显示，历史结果仍可查看。短页每批最多合并 4 个片段，正文总量最多 10000 字符；先同时处理两批，草稿通过来源校验后即可逐步增加至最多四批，无需等复核完成；每批仍有整理与复核两次调用，另有课程汇总。通过结构校验的草稿会先显示并标注待复核，模型复核完成后更新。结果按资料顺序排列。失败可复用草稿及乱序完成的批次，避免重复生成；遇到限流停止派发新批次并保存其余已发请求的结果。旧任务继续时保留已完成章节，仅合并尚未处理的短页。页面展示本轮首份草稿、首批复核及总耗时；串行对照是同一组实测请求耗时相加的估算，不重复付费运行。当前 gpt-6.1-sol / gpt-6.2-sol 的知识点任务尝试 low 推理强度与 JSON 输出模式，并为推理预留额外 token；兼容接口明确拒绝参数时回退一次，其他模型保持原调用参数。知识点任务的单次模型请求设有 150 秒总时限，超时明确提示并保留已完成内容和草稿，避免长解答在旧的 55 秒上限被过早中断或连接长期不结束。
+
+生成进度和每批结果会保存。模型限流、接口报错或服务重启后，重新打开同一课程并点击「继续生成」可复用已完成的批次。新增资料会自动更新笔记；模型配置与来源批次一致时复用已完成批次，只分析新增部分。自动启动失败可手动更新新增资料；明确点击已完成笔记的「重新生成」则重新分析全部资料。连通测试和生成请求均由后端转发；课程数据库不保存 API Key。`POST /api/workspace/courses/{course_id}/guide` 启动 / 继续任务，`GET /api/workspace/courses/{course_id}` 返回进度与结果，`POST /api/workspace/model/test` 测试自己的模型配置。
+
+个人档案、课程、提取文字、分析结果和作答保存在本机 `.local/workspace.sqlite3`（已忽略提交），可用 `SMARTSTUDY_DB_PATH` 覆盖路径。上传的 PDF / PPTX 原文件保存在同一数据库，用于原图核对，原页 API 与课程资料一样按会话和所有者隔离；其他格式保留提取文字，不提供原文件下载。旧 PDF 若没有原文件，需要重新上传以启用原页核对。密码以盐化哈希存储，资料 API 使用随机会话并按档案隔离。浏览器保存最近登录档案与会话；非敏感模型设置保留在浏览器中；API Key 仅保存在当前标签页的 SessionStorage。旧版 LocalStorage 密钥在页面加载时迁移并移除；关闭标签页后可能需要重新填写。密钥会用于所选服务商调用，后端不把临时密钥写入个人数据库。
+
+如果升级前创建的姓名仍显示演示学号（例如 `50106070`），先刷新页面。新版保留自定义姓名并显示「登录并恢复个人空间」，用原姓名、原密码登录即可读取服务器上的真实个人档案，无需重复注册。页面与脚本通过 HTTP `Cache-Control: no-store` 避免持续加载旧版资源。
+
+本机安全边界：请通过 `http://127.0.0.1:8000/` 打开页面。后端限制 Host 与跨域来源，拒绝外部网站和 `file://` 的 API 请求；保留本机 3000、5500 开发端口。页面只执行本地脚本，图表依赖已按固定版本与 npm SHA-512 完整性核验后保存到本地。数据库文件使用 0600 权限，启动脚本为新运行文件设置私有权限。此加固不等于全机安全检测；具有网页读取权限的浏览器扩展仍属于用户信任边界。
+
+专项回归：`python3 -m pytest tests/test_workspace.py tests/test_workspace_guide.py -q`。测试覆盖档案隔离、持久化、文件解析、全量知识点生成、引用验证、断点继续和模拟模型响应；真实外部模型效果需在配置有效密钥后验证。
+
+## Cycle 4 — Hao Jiang's GraphRAG retrieval prototype
+
+The [Cycle 4 assignment](reports/cycle4_task_assignment_2026-11-03.md) covers 3–30 November 2026. Hao Jiang's bounded retrieval slice was implemented and verified locally on 9 November 2026.
+
+- **Try it:** start `python3 backend/run.py`, then open `http://127.0.0.1:8000/retrieval.html` or use **Concept learning** in the workspace sidebar. Choose a learning goal, read the bilingual authored explanation and worked example, then complete two practice questions with specific feedback.
+- **Scope:** three computer architecture topics, 12 graph facts and 9 edges, with source references, graph paths and an optional developer comparison. The learning page selects fixed teaching cards; it does not answer arbitrary questions or require a model key.
+- **Reproduce:** `python3 scripts/evaluate_retrieval.py --evaluate` and `python3 -m pytest tests/ -q --disable-warnings`.
+- **Verified:** 43 retrieval tests and 42 learning-workflow tests; 317 project tests passed overall. Desktop/mobile learning and failure paths were checked. The original 12 research cases retain one missed relevant query and one irrelevant alias match; the learning page separately withholds explicit sales-pipeline queries. No model accuracy or learning improvement is claimed.
+- **Learning revision:** [Problem, teaching workflow, acceptance checks and evidence](reports/final_report/ch05_jiang_hao/cycle4/learning_revision.md).
+- **Delivery and limitations:** [Hao Jiang's Cycle 4 package](reports/final_report/ch05_jiang_hao/cycle4/README.md).
+- **Individual understanding:** `NEEDS REVIEW` until Hao Jiang independently reviews, explains and demonstrates the work. Team-wide Cycle 4 completion is not claimed.
+
+The Cycle 3 material below is historical context; its older counts are not a current test or corpus inventory.
+
+### Local development checks
+
+- Backend regression: `python3 -m pytest tests/ -q --disable-warnings`.
+- Knowledge module runtime: Node.js 22+ and pinned OpenMAIC package; install with `pnpm install --frozen-lockfile --ignore-scripts` in `integrations/openmaic`. See [bridge setup](integrations/openmaic/README.md).
+- Frontend request and workspace regression (Node.js 18+; no npm dependencies): `node --test tests/frontend_requests.test.cjs tests/frontend_workspace.test.cjs`.
+- Quiz diagnosis requests time out after 10 seconds and use local question feedback. Changing or resetting a question cancels the previous request and prevents stale results from updating the page. The legacy report view makes no sample-statistics requests.
+
 
 
 
@@ -864,115 +971,15 @@ python scripts/audit_online_baseline.py     # 无 QWEN_API_KEY 时以退出码 0
 
 ## 🚀 Quickstart for Team Members
 
+首次运行请按[运行环境声明](docs/environment.md)创建 Python 3.12 虚拟环境并安装依赖。随后用该环境的 Python 执行以下命令。
 
-
-
-
-
-
-### 1. Environment Setup
-
-
-
-
-
-
-
-```powershell
-
-
-
-pip install -r requirements.txt
-
-
-
+```sh
+python backend/run.py
 ```
 
-
-
-
-
-
-
-Python 3.13 recommended（当前基线实测为 3.13）。
-
-
-
-
-
-
-
-### 2. 启动后端
-
-
-
-
-
-
-
-```powershell
-
-
-
-python backend/app/main.py
-
-
-
-```
-
-
-
-
-
-
-
-### 3. 打开前端
-
-
-
-
-
-
-
-直接在浏览器打开 `frontend/index.html`（Chrome / Edge / Firefox，零构建）。
-
-
-
-
-
-
-
-### 4. 回归验证
-
-
-
-
-
-
-
-```powershell
-
-
-
-python -m pytest tests/ -q     # 期望：145 passed
-
-
-
-```
-
-
-
-
-
-
+在浏览器访问 <http://127.0.0.1:8000/>。后端回归使用 `python -m pytest tests/ -q`，前端回归使用 `node --test tests/frontend_*.test.cjs`。
 
 ---
-
-
-
-
-
-
 
 ## 📜 Git 工作流（主仓库分支 + PR）
 

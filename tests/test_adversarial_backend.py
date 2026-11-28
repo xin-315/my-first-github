@@ -27,6 +27,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.app.config import settings
 from backend.app.models.diagnose import DiagnoseResponse
+from backend.app.services.quiz_service import QuizService
 
 
 # =============================================================================
@@ -386,7 +387,7 @@ class TestOfflineAndFaultTolerance:
         Verify the outermost failsafe shield catches it and returns HTTP 200 DiagnoseResponse,
         satisfying the strict Zero-500 guarantee.
         """
-        with patch("backend.app.services.quiz_service.QuizService.get_question_by_id", side_effect=RuntimeError("Simulated critical DB failure")):
+        with patch.object(QuizService, "get_question_by_id", side_effect=RuntimeError("Simulated critical DB failure")):
             payload = {"question_id": "econ_1", "selected_option": "A"}
             res = client.post("/api/diagnose", json=payload)
             assert res.status_code == 200, f"Failsafe shield failed: {res.status_code}: {res.text}"

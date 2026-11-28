@@ -23,7 +23,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
     response_model=DemoUsersResponse,
     status_code=status.HTTP_200_OK,
     summary="Get demo student accounts",
-    description="Returns list of pre-configured 10-person JC2001 Group 5 members plus guest account."
+    description="Returns the single Wu Yuxuan sample profile."
 )
 async def get_demo_users():
     """Retrieve all available demo student accounts."""
@@ -58,5 +58,8 @@ async def register(req: RegisterRequest):
         student_id=req.student_id,
         name=req.name,
         preferred_subject=req.preferred_subject,
-        password=req.password
+        password=req.password,
+        major=req.major,
+        major_en=req.major_en,
+        major_zh=req.major_zh,
     )

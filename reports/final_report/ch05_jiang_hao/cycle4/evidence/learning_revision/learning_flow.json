@@ -1,0 +1,1350 @@
+{
+  "content_mode": "authored_learning_card",
+  "external_model_calls": 0,
+  "cards": [
+    {
+      "response": {
+        "status": "ready",
+        "query": "TLB 未命中一定会引起缺页吗？",
+        "lesson": {
+          "id": "tlb",
+          "title": "分清 TLB 未命中与缺页",
+          "query": "TLB 未命中一定会引起缺页吗？",
+          "goal": "看到“未命中”时，能判断下一步该检查什么，而不是直接认定要读磁盘。",
+          "scope": "本节讨论常规分页中的 TLB 未命中、页面驻留与访问权限。它是一张固定学习卡，不逐条回答所有虚拟内存问题。",
+          "takeaway": {
+            "title": "先记住这一句",
+            "body": "不一定。TLB 未命中表示“快捷记录里没找到地址转换”；缺页则需要进一步检查页表等条件。页面已在内存且允许访问时，可以补入 TLB 后继续访问。",
+            "citations": [
+              "tlb.core",
+              "tlb.walk"
+            ]
+          },
+          "vocabulary": [
+            {
+              "title": "TLB：地址转换的快捷记录",
+              "body": "记录虚拟地址到物理地址的转换。这里查不到，不等于内存里没有页面。",
+              "citations": [
+                "tlb.core"
+              ]
+            },
+            {
+              "title": "页表：继续核对的映射信息",
+              "body": "TLB 未命中后，还要核对映射、页面是否在内存，以及本次访问是否被允许。",
+              "citations": [
+                "tlb.walk",
+                "tlb.trap"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "title": "先分清“没缓存”与“没页面”",
+              "body": "TLB 是一份快捷记录。它没有某条转换记录，只能说明这次快捷查询没成功，不能据此判断页面不在内存。",
+              "citations": [
+                "tlb.core"
+              ]
+            },
+            {
+              "title": "页面在内存且权限允许：补记录",
+              "body": "接着检查页表。若映射有效、页面在内存且允许访问，就可以补入转换记录；这条路径不需要因为 TLB 未命中而从磁盘调页。具体处理由体系结构决定。",
+              "citations": [
+                "tlb.walk"
+              ]
+            },
+            {
+              "title": "条件不满足：再判断异常原因",
+              "body": "如果所需页面确实不在内存，可能进入按需调页的缺页处理；权限不允许也需要单独检查。不要把所有 TLB 未命中都归为“缺页并读磁盘”。",
+              "citations": [
+                "tlb.trap",
+                "tlb.walk"
+              ]
+            }
+          ],
+          "example": {
+            "title": "跟着一个访问走一遍",
+            "body": "某次访问：TLB 没记录 → 检查页表 → 页面已在内存，且允许本次访问 → 补入 TLB，继续访问。\n结果：发生了 TLB 未命中，但没有因此发生需要调页的缺页。",
+            "citations": [
+              "tlb.core",
+              "tlb.walk"
+            ]
+          },
+          "misconception": {
+            "title": "容易混淆的地方",
+            "body": "“TLB 没找到，所以必须读磁盘。”这一步跳过了页表检查。正确追问是：“页面在内存吗？映射和权限允许吗？”",
+            "citations": [
+              "tlb.trap"
+            ]
+          },
+          "questions": [
+            {
+              "id": "tlb-resident",
+              "prompt": "TLB 未命中，但页表表明页面已在内存且允许访问。接下来应如何判断？",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "一定要从磁盘调入页面。"
+                },
+                {
+                  "id": "B",
+                  "text": "可以补入 TLB；未命中本身不要求调页。"
+                },
+                {
+                  "id": "C",
+                  "text": "跳过这条访存指令。"
+                }
+              ],
+              "review_step": 1,
+              "citations": [
+                "tlb.core",
+                "tlb.walk"
+              ]
+            },
+            {
+              "id": "tlb-inference",
+              "prompt": "只知道“发生了 TLB 未命中”，还不知道页表内容。哪项判断最严谨？",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "现在还不能确定是否需要调页，应检查映射、驻留状态与权限。"
+                },
+                {
+                  "id": "B",
+                  "text": "页面一定不在内存。"
+                },
+                {
+                  "id": "C",
+                  "text": "页面一定在内存，而且一定能访问。"
+                }
+              ],
+              "review_step": 0,
+              "citations": [
+                "tlb.core",
+                "tlb.trap"
+              ]
+            }
+          ],
+          "references": [
+            "https://docs.riscv.org/reference/isa/_attachments/riscv-privileged.pdf#page=141",
+            "https://www.cs.cornell.edu/courses/cs3410/2019sp/schedule/slides/14-vm.pdf"
+          ]
+        },
+        "retrieval": {
+          "status": "matched",
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "seed_ids": [
+            "tlb.core"
+          ],
+          "evidence": [
+            {
+              "node": {
+                "id": "tlb.core",
+                "topic": "tlb",
+                "kind": "concept",
+                "label": "Translation cache versus page residency",
+                "text": "A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory.",
+                "aliases": [
+                  "tlb",
+                  "page fault",
+                  "page-fault",
+                  "page walk",
+                  "page table",
+                  "快表",
+                  "缺页",
+                  "页表"
+                ],
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.c1",
+                "source_note": "English authored paraphrase of the virtual-memory distinction."
+              },
+              "seed_id": "tlb.core",
+              "matched_terms": [
+                "tlb",
+                "缺页"
+              ],
+              "distance": 0,
+              "path_nodes": [
+                "tlb.core"
+              ],
+              "path_edges": []
+            },
+            {
+              "node": {
+                "id": "tlb.restart",
+                "topic": "tlb",
+                "kind": "prerequisite",
+                "label": "Restart a recoverable fault",
+                "text": "After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_3.traps.trap_cs_3_2",
+                "source_note": "English authored paraphrase restricted to a recoverable demand-page fault."
+              },
+              "seed_id": "tlb.core",
+              "matched_terms": [
+                "tlb",
+                "缺页"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "tlb.core",
+                "tlb.restart"
+              ],
+              "path_edges": [
+                "tlb.e2"
+              ]
+            },
+            {
+              "node": {
+                "id": "tlb.trap",
+                "topic": "tlb",
+                "kind": "misconception",
+                "label": "A missing cache entry is not a missing page",
+                "text": "Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.t1",
+                "source_note": "English authored paraphrase without the source's unsupported student-frequency claims."
+              },
+              "seed_id": "tlb.core",
+              "matched_terms": [
+                "tlb",
+                "缺页"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "tlb.core",
+                "tlb.trap"
+              ],
+              "path_edges": [
+                "tlb.e3"
+              ]
+            },
+            {
+              "node": {
+                "id": "tlb.walk",
+                "topic": "tlb",
+                "kind": "prerequisite",
+                "label": "Inspect the page-table entry",
+                "text": "On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.p2",
+                "source_note": "English authored paraphrase; does not assume every architecture has a hardware page walker."
+              },
+              "seed_id": "tlb.core",
+              "matched_terms": [
+                "tlb",
+                "缺页"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "tlb.core",
+                "tlb.walk"
+              ],
+              "path_edges": [
+                "tlb.e1"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "tlb.e1",
+              "source": "tlb.walk",
+              "target": "tlb.core",
+              "relation": "RESOLVES_MISS"
+            },
+            {
+              "id": "tlb.e2",
+              "source": "tlb.restart",
+              "target": "tlb.core",
+              "relation": "EXPLAINS_RECOVERY"
+            },
+            {
+              "id": "tlb.e3",
+              "source": "tlb.core",
+              "target": "tlb.trap",
+              "relation": "GUARDS_AGAINST"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal."
+        },
+        "used_fact_ids": [
+          "tlb.core",
+          "tlb.trap",
+          "tlb.walk"
+        ],
+        "unused_fact_ids": [
+          "tlb.restart"
+        ],
+        "content_mode": "authored_learning_card",
+        "language": "zh"
+      },
+      "practice_feedback": [
+        {
+          "lesson_id": "tlb",
+          "question_id": "tlb-resident",
+          "is_correct": false,
+          "feedback": "你把“快捷记录缺失”当成了“页面不在内存”。题目已经说明页面在内存，先回看第 2 步。",
+          "review_step": 1,
+          "citations": [
+            "tlb.core",
+            "tlb.walk"
+          ]
+        },
+        {
+          "lesson_id": "tlb",
+          "question_id": "tlb-resident",
+          "is_correct": true,
+          "feedback": "对。页面已在内存且允许访问，缺少的只是快捷转换记录。这正是“TLB 未命中不等于缺页”的例子。",
+          "review_step": 1,
+          "citations": [
+            "tlb.core",
+            "tlb.walk"
+          ]
+        },
+        {
+          "lesson_id": "tlb",
+          "question_id": "tlb-resident",
+          "is_correct": false,
+          "feedback": "这次访问仍需要完成。有效映射可以用于补入 TLB，不能因为快捷查询失败就跳过访问。",
+          "review_step": 1,
+          "citations": [
+            "tlb.core",
+            "tlb.walk"
+          ]
+        },
+        {
+          "lesson_id": "tlb",
+          "question_id": "tlb-inference",
+          "is_correct": true,
+          "feedback": "对。未命中提供的信息不够；还要核对页表条件。这道题检验你能否避免过早下结论。",
+          "review_step": 0,
+          "citations": [
+            "tlb.core",
+            "tlb.trap"
+          ]
+        },
+        {
+          "lesson_id": "tlb",
+          "question_id": "tlb-inference",
+          "is_correct": false,
+          "feedback": "未命中只说明 TLB 没缓存到转换。页面可能已经在内存。回看第 1 步的两个“没有”。",
+          "review_step": 0,
+          "citations": [
+            "tlb.core",
+            "tlb.trap"
+          ]
+        },
+        {
+          "lesson_id": "tlb",
+          "question_id": "tlb-inference",
+          "is_correct": false,
+          "feedback": "这个结论也超出了已知条件。未命中既不能证明页面缺失，也不能保证驻留或访问权限。",
+          "review_step": 0,
+          "citations": [
+            "tlb.core",
+            "tlb.trap"
+          ]
+        }
+      ]
+    },
+    {
+      "response": {
+        "status": "ready",
+        "query": "四路组相联 cache 的组数、索引位和标记位怎么计算？",
+        "lesson": {
+          "id": "cache",
+          "title": "算清 Cache 的组数与地址位数",
+          "query": "四路组相联 cache 的组数、索引位和标记位怎么计算？",
+          "goal": "按“块数 → 组数 → 地址位数”的顺序计算，分清块数与组数。",
+          "scope": "本节使用 32 位字节编址、32 KiB 容量、四路组相联、64 字节块的固定例子；不含元数据容量。",
+          "takeaway": {
+            "title": "先记住计算顺序",
+            "body": "组数 = 容量 ÷ 块大小 ÷ 路数。这个例子有 128 组；块内偏移 6 位，组索引 7 位，标记 19 位。",
+            "citations": [
+              "cache.core",
+              "cache.sets"
+            ]
+          },
+          "vocabulary": [
+            {
+              "title": "块与路",
+              "body": "每块装 64 字节数据；四路表示每组容纳 4 个块。512 个块不等于 512 个组。",
+              "citations": [
+                "cache.core",
+                "cache.trap"
+              ]
+            },
+            {
+              "title": "偏移、索引、标记",
+              "body": "偏移选块内字节，索引选组；标记用于区分映射到同一组的不同内存块。这里采用常规的二次幂地址划分。",
+              "citations": [
+                "cache.offset",
+                "cache.sets"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "title": "统一成字节，再算块数",
+              "body": "32 KiB = 32 × 1024 = 32768 字节。块数 = 32768 ÷ 64 = 512。",
+              "citations": [
+                "cache.core"
+              ]
+            },
+            {
+              "title": "按路数把块分组",
+              "body": "四路表示每组 4 块。组数 = 512 ÷ 4 = 128 = 2⁷，所以组索引需要 7 位。",
+              "citations": [
+                "cache.sets",
+                "cache.core"
+              ]
+            },
+            {
+              "title": "先偏移，再从地址中扣出标记",
+              "body": "每块 64 = 2⁶ 字节，偏移为 6 位。32 位地址扣除偏移与索引，标记 = 32 − 6 − 7 = 19 位。",
+              "citations": [
+                "cache.offset",
+                "cache.core"
+              ]
+            }
+          ],
+          "example": {
+            "title": "把完整计算串起来",
+            "body": "32768 字节 ÷ 64 字节/块 = 512 块\n512 块 ÷ 4 块/组 = 128 组\n地址划分：标记 19 位 | 组索引 7 位 | 块内偏移 6 位\n检查：19 + 7 + 6 = 32。",
+            "citations": [
+              "cache.core",
+              "cache.sets",
+              "cache.offset"
+            ]
+          },
+          "misconception": {
+            "title": "别把“512 块”写成“512 组”",
+            "body": "漏除路数会把索引位算多。索引选的是组，而不是组里的某一路。先问自己：“每组究竟放几块？”",
+            "citations": [
+              "cache.trap",
+              "cache.sets"
+            ]
+          },
+          "questions": [
+            {
+              "id": "cache-sets",
+              "prompt": "32 KiB、四路组相联、64 字节块：有多少组？",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "512 组"
+                },
+                {
+                  "id": "B",
+                  "text": "128 组"
+                },
+                {
+                  "id": "C",
+                  "text": "4 组"
+                }
+              ],
+              "review_step": 1,
+              "citations": [
+                "cache.core",
+                "cache.sets"
+              ]
+            },
+            {
+              "id": "cache-transfer",
+              "prompt": "容量和块大小不变，只把四路改成八路，组数会怎样变化？",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "从 128 组增至 256 组。"
+                },
+                {
+                  "id": "B",
+                  "text": "保持 128 组。"
+                },
+                {
+                  "id": "C",
+                  "text": "从 128 组减至 64 组。"
+                }
+              ],
+              "review_step": 1,
+              "citations": [
+                "cache.sets"
+              ]
+            }
+          ],
+          "references": [
+            "https://cvw.cac.cornell.edu/code-optimization/cache-considerations/cache-associativity"
+          ]
+        },
+        "retrieval": {
+          "status": "matched",
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "seed_ids": [
+            "cache.core"
+          ],
+          "evidence": [
+            {
+              "node": {
+                "id": "cache.core",
+                "topic": "cache",
+                "kind": "concept",
+                "label": "Set-associative address mapping",
+                "text": "For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.",
+                "aliases": [
+                  "cache",
+                  "set associative",
+                  "set-associative",
+                  "associativity",
+                  "组相联",
+                  "高速缓存"
+                ],
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.c1",
+                "source_note": "English authored paraphrase of the specific cache example; parameters must not be generalised."
+              },
+              "seed_id": "cache.core",
+              "matched_terms": [
+                "cache",
+                "组相联"
+              ],
+              "distance": 0,
+              "path_nodes": [
+                "cache.core"
+              ],
+              "path_edges": []
+            },
+            {
+              "node": {
+                "id": "cache.offset",
+                "topic": "cache",
+                "kind": "prerequisite",
+                "label": "Separate offset and index",
+                "text": "For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.p1",
+                "source_note": "English authored paraphrase; assumes the conventional power-of-two layout."
+              },
+              "seed_id": "cache.core",
+              "matched_terms": [
+                "cache",
+                "组相联"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "cache.core",
+                "cache.offset"
+              ],
+              "path_edges": [
+                "cache.e2"
+              ]
+            },
+            {
+              "node": {
+                "id": "cache.sets",
+                "topic": "cache",
+                "kind": "prerequisite",
+                "label": "Derive sets from capacity",
+                "text": "Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.p2",
+                "source_note": "English authored paraphrase of the set-count constraint."
+              },
+              "seed_id": "cache.core",
+              "matched_terms": [
+                "cache",
+                "组相联"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "cache.core",
+                "cache.sets"
+              ],
+              "path_edges": [
+                "cache.e1"
+              ]
+            },
+            {
+              "node": {
+                "id": "cache.trap",
+                "topic": "cache",
+                "kind": "misconception",
+                "label": "Blocks are not sets",
+                "text": "Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.t1",
+                "source_note": "English authored paraphrase with a bounded conflict-miss statement."
+              },
+              "seed_id": "cache.core",
+              "matched_terms": [
+                "cache",
+                "组相联"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "cache.core",
+                "cache.trap"
+              ],
+              "path_edges": [
+                "cache.e3"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "cache.e1",
+              "source": "cache.sets",
+              "target": "cache.core",
+              "relation": "DETERMINES_INDEX"
+            },
+            {
+              "id": "cache.e2",
+              "source": "cache.offset",
+              "target": "cache.core",
+              "relation": "DETERMINES_OFFSET"
+            },
+            {
+              "id": "cache.e3",
+              "source": "cache.core",
+              "target": "cache.trap",
+              "relation": "GUARDS_AGAINST"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal."
+        },
+        "used_fact_ids": [
+          "cache.core",
+          "cache.offset",
+          "cache.sets",
+          "cache.trap"
+        ],
+        "unused_fact_ids": [],
+        "content_mode": "authored_learning_card",
+        "language": "zh"
+      },
+      "practice_feedback": [
+        {
+          "lesson_id": "cache",
+          "question_id": "cache-sets",
+          "is_correct": false,
+          "feedback": "512 是块数。还要除以每组的 4 块，得到 128 组。回看第 2 步。",
+          "review_step": 1,
+          "citations": [
+            "cache.core",
+            "cache.sets"
+          ]
+        },
+        {
+          "lesson_id": "cache",
+          "question_id": "cache-sets",
+          "is_correct": true,
+          "feedback": "对。32768 ÷ 64 ÷ 4 = 128，单位最终是“组”。",
+          "review_step": 1,
+          "citations": [
+            "cache.core",
+            "cache.sets"
+          ]
+        },
+        {
+          "lesson_id": "cache",
+          "question_id": "cache-sets",
+          "is_correct": false,
+          "feedback": "4 是每组的块数，也就是路数；它不是总组数。",
+          "review_step": 1,
+          "citations": [
+            "cache.core",
+            "cache.sets"
+          ]
+        },
+        {
+          "lesson_id": "cache",
+          "question_id": "cache-transfer",
+          "is_correct": false,
+          "feedback": "总块数没变，每组容纳更多块，组数应减少，而不是增加。",
+          "review_step": 1,
+          "citations": [
+            "cache.sets"
+          ]
+        },
+        {
+          "lesson_id": "cache",
+          "question_id": "cache-transfer",
+          "is_correct": false,
+          "feedback": "组数公式中包含路数。路数改变、容量和块大小不变时，组数也会改变。",
+          "review_step": 1,
+          "citations": [
+            "cache.sets"
+          ]
+        },
+        {
+          "lesson_id": "cache",
+          "question_id": "cache-transfer",
+          "is_correct": true,
+          "feedback": "对。仍有 512 块，每组改放 8 块，512 ÷ 8 = 64 组。你已经把公式用到了新条件。",
+          "review_step": 1,
+          "citations": [
+            "cache.sets"
+          ]
+        }
+      ]
+    },
+    {
+      "response": {
+        "status": "ready",
+        "query": "流水线中的前递为什么有用？",
+        "lesson": {
+          "id": "pipeline",
+          "title": "理解流水线前递解决什么问题",
+          "query": "流水线中的前递为什么有用？",
+          "goal": "识别“后一条需要前一条结果”的数据依赖，并说清前递的作用与边界。",
+          "scope": "本节限定为经典五级、顺序执行流水线中的相邻算术指令；不同实现的时序可能不同。",
+          "takeaway": {
+            "title": "先记住这一句",
+            "body": "后一条指令需要前一条算出的结果时，存在 RAW 数据依赖。前递把已经算出的结果直接送给需要它的阶段，减少等待写回；但不能保证消除所有停顿。",
+            "citations": [
+              "pipeline.core",
+              "pipeline.forwarding"
+            ]
+          },
+          "vocabulary": [
+            {
+              "title": "RAW：先写后读的依赖",
+              "body": "后一条指令必须读到前一条产生的新值。若过早读到旧值，计算就会出错。",
+              "citations": [
+                "pipeline.core"
+              ]
+            },
+            {
+              "title": "前递 / 旁路",
+              "body": "结果已经算出时，可以通过专门的数据通路提前交给后续指令使用，不必一律等到写回寄存器。",
+              "citations": [
+                "pipeline.forwarding"
+              ]
+            }
+          ],
+          "steps": [
+            {
+              "title": "先找“谁需要谁的结果”",
+              "body": "查看相邻算术指令：第一条写 r1，第二条读 r1。第二条需要的是第一条刚算出的新值，因此存在 RAW 依赖。",
+              "citations": [
+                "pipeline.core"
+              ]
+            },
+            {
+              "title": "再看结果何时可用",
+              "body": "在这个相邻 ALU 指令例子里，结果可在写回之前用于前递。前递缩短的是等待结果到达的时间，并没有让两条指令不再依赖。",
+              "citations": [
+                "pipeline.forwarding",
+                "pipeline.core"
+              ]
+            },
+            {
+              "title": "区分问题类型与适用边界",
+              "body": "等待某个寄存器的新值是数据问题；争用同一硬件资源是结构问题。加载后立即使用数据的时序不同，即使有前递，也可能仍需停顿。",
+              "citations": [
+                "pipeline.trap",
+                "pipeline.forwarding"
+              ]
+            }
+          ],
+          "example": {
+            "title": "看两条相邻算术指令",
+            "body": "第一条：r1 = r2 + r3\n第二条：r4 = r1 − r5\n第二条要用新的 r1。若结果已产生且有合适的前递通路，就把结果提前送到第二条所需的位置。依赖仍存在，等待可以减少。",
+            "citations": [
+              "pipeline.core",
+              "pipeline.forwarding"
+            ]
+          },
+          "misconception": {
+            "title": "“有前递”不等于“永不暂停”",
+            "body": "前递只能传递已经可用的结果。若所需数据还没产生，不能凭空提前传递；加载后立即使用就是需要额外检查的情况。",
+            "citations": [
+              "pipeline.forwarding"
+            ]
+          },
+          "questions": [
+            {
+              "id": "pipeline-raw",
+              "prompt": "后一条算术指令读取前一条算术指令刚写入的 r1。这属于哪类问题？",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "RAW 数据依赖"
+                },
+                {
+                  "id": "B",
+                  "text": "结构冲突"
+                },
+                {
+                  "id": "C",
+                  "text": "完全没有依赖"
+                }
+              ],
+              "review_step": 0,
+              "citations": [
+                "pipeline.core",
+                "pipeline.trap"
+              ]
+            },
+            {
+              "id": "pipeline-limit",
+              "prompt": "安装了前递通路，能否保证所有加载后立即使用数据的情况都无需停顿？",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "能，前递会消除全部依赖。"
+                },
+                {
+                  "id": "B",
+                  "text": "不能，仍要检查数据可用时间，可能需要停顿。"
+                },
+                {
+                  "id": "C",
+                  "text": "不能，因为前递只解决结构冲突。"
+                }
+              ],
+              "review_step": 2,
+              "citations": [
+                "pipeline.forwarding"
+              ]
+            }
+          ],
+          "references": [
+            "https://www.cs.umd.edu/~meesh/cmsc411/CourseResources/CA-online/chapter/handling-data-hazards/index.html",
+            "https://notes.cs61c.org/content/pipeline-hazards/data-hazards/"
+          ]
+        },
+        "retrieval": {
+          "status": "matched",
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "seed_ids": [
+            "pipeline.core"
+          ],
+          "evidence": [
+            {
+              "node": {
+                "id": "pipeline.core",
+                "topic": "pipeline",
+                "kind": "concept",
+                "label": "In-order ALU data dependency",
+                "text": "In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.",
+                "aliases": [
+                  "pipeline",
+                  "pipelining",
+                  "forwarding",
+                  "raw",
+                  "war",
+                  "流水线",
+                  "前递",
+                  "旁路"
+                ],
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.c1",
+                "source_note": "English authored paraphrase of the seed topic; limited to the classic in-order ALU example."
+              },
+              "seed_id": "pipeline.core",
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "distance": 0,
+              "path_nodes": [
+                "pipeline.core"
+              ],
+              "path_edges": []
+            },
+            {
+              "node": {
+                "id": "pipeline.forwarding",
+                "topic": "pipeline",
+                "kind": "prerequisite",
+                "label": "Check result availability",
+                "text": "For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p2",
+                "source_note": "English teaching paraphrase with an explicit load-use scope boundary."
+              },
+              "seed_id": "pipeline.core",
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.forwarding"
+              ],
+              "path_edges": [
+                "pipeline.e2"
+              ]
+            },
+            {
+              "node": {
+                "id": "pipeline.order",
+                "topic": "pipeline",
+                "kind": "prerequisite",
+                "label": "Check execution order",
+                "text": "Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p1",
+                "source_note": "English authored paraphrase; not a claim about every processor design."
+              },
+              "seed_id": "pipeline.core",
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.order"
+              ],
+              "path_edges": [
+                "pipeline.e1"
+              ]
+            },
+            {
+              "node": {
+                "id": "pipeline.trap",
+                "topic": "pipeline",
+                "kind": "misconception",
+                "label": "Dependency versus resource conflict",
+                "text": "A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.",
+                "aliases": [],
+                "source": "backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2",
+                "source_note": "English authored paraphrase of the distractor's conceptual distinction."
+              },
+              "seed_id": "pipeline.core",
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "distance": 1,
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.trap"
+              ],
+              "path_edges": [
+                "pipeline.e3"
+              ]
+            }
+          ],
+          "relations": [
+            {
+              "id": "pipeline.e1",
+              "source": "pipeline.order",
+              "target": "pipeline.core",
+              "relation": "CONSTRAINS"
+            },
+            {
+              "id": "pipeline.e2",
+              "source": "pipeline.forwarding",
+              "target": "pipeline.core",
+              "relation": "EXPLAINS_TIMING"
+            },
+            {
+              "id": "pipeline.e3",
+              "source": "pipeline.core",
+              "target": "pipeline.trap",
+              "relation": "DISTINGUISHES_FROM"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal."
+        },
+        "used_fact_ids": [
+          "pipeline.core",
+          "pipeline.forwarding",
+          "pipeline.trap"
+        ],
+        "unused_fact_ids": [
+          "pipeline.order"
+        ],
+        "content_mode": "authored_learning_card",
+        "language": "zh"
+      },
+      "practice_feedback": [
+        {
+          "lesson_id": "pipeline",
+          "question_id": "pipeline-raw",
+          "is_correct": true,
+          "feedback": "对。关键是后一条需要前一条产生的新值，与是否争用同一硬件资源不同。",
+          "review_step": 0,
+          "citations": [
+            "pipeline.core",
+            "pipeline.trap"
+          ]
+        },
+        {
+          "lesson_id": "pipeline",
+          "question_id": "pipeline-raw",
+          "is_correct": false,
+          "feedback": "题目描述的是值的依赖。结构冲突需要出现对同一硬件资源的争用，不能只凭读写同一寄存器就认定。",
+          "review_step": 0,
+          "citations": [
+            "pipeline.core",
+            "pipeline.trap"
+          ]
+        },
+        {
+          "lesson_id": "pipeline",
+          "question_id": "pipeline-raw",
+          "is_correct": false,
+          "feedback": "第二条必须用到第一条的新 r1；这个先后关系就是依赖。前递也不会消除依赖本身。",
+          "review_step": 0,
+          "citations": [
+            "pipeline.core",
+            "pipeline.trap"
+          ]
+        },
+        {
+          "lesson_id": "pipeline",
+          "question_id": "pipeline-limit",
+          "is_correct": false,
+          "feedback": "前递不消除依赖，也不能传递尚未产生的数据。需要检查加载结果何时可用。",
+          "review_step": 2,
+          "citations": [
+            "pipeline.forwarding"
+          ]
+        },
+        {
+          "lesson_id": "pipeline",
+          "question_id": "pipeline-limit",
+          "is_correct": true,
+          "feedback": "对。前递有时序边界。把“能减少等待”理解成“保证没有停顿”就是过度推断。",
+          "review_step": 2,
+          "citations": [
+            "pipeline.forwarding"
+          ]
+        },
+        {
+          "lesson_id": "pipeline",
+          "question_id": "pipeline-limit",
+          "is_correct": false,
+          "feedback": "结论碰巧选了“不能”，但原因不对。这里的前递用于数据传递，限制来自结果的可用时间。",
+          "review_step": 2,
+          "citations": [
+            "pipeline.forwarding"
+          ]
+        }
+      ]
+    }
+  ],
+  "withheld_cases": [
+    {
+      "status": "out_of_scope",
+      "query": "Our sales pipeline needs more leads.",
+      "lesson": null,
+      "retrieval": {
+        "status": "matched",
+        "corpus_id": "cycle4-cs-three-topics",
+        "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+        "seed_ids": [
+          "pipeline.core"
+        ],
+        "evidence": [
+          {
+            "node": {
+              "id": "pipeline.core",
+              "topic": "pipeline",
+              "kind": "concept",
+              "label": "In-order ALU data dependency",
+              "text": "In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.",
+              "aliases": [
+                "pipeline",
+                "pipelining",
+                "forwarding",
+                "raw",
+                "war",
+                "流水线",
+                "前递",
+                "旁路"
+              ],
+              "source": "backend/app/data/seed_questions.py#cs_1.graph.c1",
+              "source_note": "English authored paraphrase of the seed topic; limited to the classic in-order ALU example."
+            },
+            "seed_id": "pipeline.core",
+            "matched_terms": [
+              "pipeline"
+            ],
+            "distance": 0,
+            "path_nodes": [
+              "pipeline.core"
+            ],
+            "path_edges": []
+          },
+          {
+            "node": {
+              "id": "pipeline.forwarding",
+              "topic": "pipeline",
+              "kind": "prerequisite",
+              "label": "Check result availability",
+              "text": "For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.",
+              "aliases": [],
+              "source": "backend/app/data/seed_questions.py#cs_1.graph.p2",
+              "source_note": "English teaching paraphrase with an explicit load-use scope boundary."
+            },
+            "seed_id": "pipeline.core",
+            "matched_terms": [
+              "pipeline"
+            ],
+            "distance": 1,
+            "path_nodes": [
+              "pipeline.core",
+              "pipeline.forwarding"
+            ],
+            "path_edges": [
+              "pipeline.e2"
+            ]
+          },
+          {
+            "node": {
+              "id": "pipeline.order",
+              "topic": "pipeline",
+              "kind": "prerequisite",
+              "label": "Check execution order",
+              "text": "Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.",
+              "aliases": [],
+              "source": "backend/app/data/seed_questions.py#cs_1.graph.p1",
+              "source_note": "English authored paraphrase; not a claim about every processor design."
+            },
+            "seed_id": "pipeline.core",
+            "matched_terms": [
+              "pipeline"
+            ],
+            "distance": 1,
+            "path_nodes": [
+              "pipeline.core",
+              "pipeline.order"
+            ],
+            "path_edges": [
+              "pipeline.e1"
+            ]
+          },
+          {
+            "node": {
+              "id": "pipeline.trap",
+              "topic": "pipeline",
+              "kind": "misconception",
+              "label": "Dependency versus resource conflict",
+              "text": "A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.",
+              "aliases": [],
+              "source": "backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2",
+              "source_note": "English authored paraphrase of the distractor's conceptual distinction."
+            },
+            "seed_id": "pipeline.core",
+            "matched_terms": [
+              "pipeline"
+            ],
+            "distance": 1,
+            "path_nodes": [
+              "pipeline.core",
+              "pipeline.trap"
+            ],
+            "path_edges": [
+              "pipeline.e3"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "id": "pipeline.e1",
+            "source": "pipeline.order",
+            "target": "pipeline.core",
+            "relation": "CONSTRAINS"
+          },
+          {
+            "id": "pipeline.e2",
+            "source": "pipeline.forwarding",
+            "target": "pipeline.core",
+            "relation": "EXPLAINS_TIMING"
+          },
+          {
+            "id": "pipeline.e3",
+            "source": "pipeline.core",
+            "target": "pipeline.trap",
+            "relation": "DISTINGUISHES_FROM"
+          }
+        ],
+        "message": "Alias match followed by bounded breadth-first graph traversal."
+      },
+      "used_fact_ids": [],
+      "unused_fact_ids": [],
+      "content_mode": "authored_learning_card",
+      "language": "zh"
+    },
+    {
+      "status": "no_match",
+      "query": "stellar nucleosynthesis",
+      "lesson": null,
+      "retrieval": {
+        "status": "no_match",
+        "corpus_id": "cycle4-cs-three-topics",
+        "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+        "seed_ids": [],
+        "evidence": [],
+        "relations": [],
+        "message": "No configured topic alias matched; no evidence was substituted."
+      },
+      "used_fact_ids": [],
+      "unused_fact_ids": [],
+      "content_mode": "authored_learning_card",
+      "language": "zh"
+    },
+    {
+      "status": "ambiguous_query",
+      "query": "cache and TLB",
+      "lesson": null,
+      "retrieval": {
+        "status": "ambiguous_query",
+        "corpus_id": "cycle4-cs-three-topics",
+        "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+        "seed_ids": [],
+        "evidence": [],
+        "relations": [],
+        "message": "Several topics matched. Ask about one topic at a time."
+      },
+      "used_fact_ids": [],
+      "unused_fact_ids": [],
+      "content_mode": "authored_learning_card",
+      "language": "zh"
+    },
+    {
+      "status": "out_of_scope",
+      "query": "Redis cache invalidation",
+      "lesson": null,
+      "retrieval": {
+        "status": "matched",
+        "corpus_id": "cycle4-cs-three-topics",
+        "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+        "seed_ids": [
+          "cache.core"
+        ],
+        "evidence": [
+          {
+            "node": {
+              "id": "cache.core",
+              "topic": "cache",
+              "kind": "concept",
+              "label": "Set-associative address mapping",
+              "text": "For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.",
+              "aliases": [
+                "cache",
+                "set associative",
+                "set-associative",
+                "associativity",
+                "组相联",
+                "高速缓存"
+              ],
+              "source": "backend/app/data/seed_questions.py#cs_2.graph.c1",
+              "source_note": "English authored paraphrase of the specific cache example; parameters must not be generalised."
+            },
+            "seed_id": "cache.core",
+            "matched_terms": [
+              "cache"
+            ],
+            "distance": 0,
+            "path_nodes": [
+              "cache.core"
+            ],
+            "path_edges": []
+          },
+          {
+            "node": {
+              "id": "cache.offset",
+              "topic": "cache",
+              "kind": "prerequisite",
+              "label": "Separate offset and index",
+              "text": "For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.",
+              "aliases": [],
+              "source": "backend/app/data/seed_questions.py#cs_2.graph.p1",
+              "source_note": "English authored paraphrase; assumes the conventional power-of-two layout."
+            },
+            "seed_id": "cache.core",
+            "matched_terms": [
+              "cache"
+            ],
+            "distance": 1,
+            "path_nodes": [
+              "cache.core",
+              "cache.offset"
+            ],
+            "path_edges": [
+              "cache.e2"
+            ]
+          },
+          {
+            "node": {
+              "id": "cache.sets",
+              "topic": "cache",
+              "kind": "prerequisite",
+              "label": "Derive sets from capacity",
+              "text": "Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.",
+              "aliases": [],
+              "source": "backend/app/data/seed_questions.py#cs_2.graph.p2",
+              "source_note": "English authored paraphrase of the set-count constraint."
+            },
+            "seed_id": "cache.core",
+            "matched_terms": [
+              "cache"
+            ],
+            "distance": 1,
+            "path_nodes": [
+              "cache.core",
+              "cache.sets"
+            ],
+            "path_edges": [
+              "cache.e1"
+            ]
+          },
+          {
+            "node": {
+              "id": "cache.trap",
+              "topic": "cache",
+              "kind": "misconception",
+              "label": "Blocks are not sets",
+              "text": "Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.",
+              "aliases": [],
+              "source": "backend/app/data/seed_questions.py#cs_2.graph.t1",
+              "source_note": "English authored paraphrase with a bounded conflict-miss statement."
+            },
+            "seed_id": "cache.core",
+            "matched_terms": [
+              "cache"
+            ],
+            "distance": 1,
+            "path_nodes": [
+              "cache.core",
+              "cache.trap"
+            ],
+            "path_edges": [
+              "cache.e3"
+            ]
+          }
+        ],
+        "relations": [
+          {
+            "id": "cache.e1",
+            "source": "cache.sets",
+            "target": "cache.core",
+            "relation": "DETERMINES_INDEX"
+          },
+          {
+            "id": "cache.e2",
+            "source": "cache.offset",
+            "target": "cache.core",
+            "relation": "DETERMINES_OFFSET"
+          },
+          {
+            "id": "cache.e3",
+            "source": "cache.core",
+            "target": "cache.trap",
+            "relation": "GUARDS_AGAINST"
+          }
+        ],
+        "message": "Alias match followed by bounded breadth-first graph traversal."
+      },
+      "used_fact_ids": [],
+      "unused_fact_ids": [],
+      "content_mode": "authored_learning_card",
+      "language": "zh"
+    }
+  ]
+}

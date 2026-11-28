@@ -19,7 +19,7 @@ def get_report_summary(
     )
 ) -> ReportSummaryResponse:
     """
-    Retrieve comprehensive learning summary metrics for the active session.
+    Retrieve fixture summary values for development; not personal learning telemetry.
     Provides total attempts, accuracy rate, distractor traps identified,
     overall cognitive defense score, and top fragile topics.
     """
@@ -34,7 +34,7 @@ def get_report_trend(
     )
 ) -> ReportTrendResponse:
     """
-    Retrieve multi-dimensional radar telemetry and misconception frequency distribution.
+    Retrieve fixture radar values and misconception distribution for development.
     Powers ECharts 5.5.1 cognitive radar profile and misconception breakdown charts.
     """
     return report_service.get_trend(subject=subject)

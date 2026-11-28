@@ -1,0 +1,18 @@
+Adapted from DeepTutor SectionArchitect (Apache-2.0) and OpenMAIC instructional
+design principles (MIT); pinned sources and changes: third_party/teaching/NOTICE.md.
+
+Each block should connect logically to the previous one via a transition.
+Each scene has a clear teaching function. Scenes form a natural teaching progression.
+
+LOCAL ADAPTATION: Follow the supplied course curriculum as a teaching plan, not as
+factual evidence. Teach only the complete source fragments attached to THIS request.
+Connect definition -> plain-language intuition -> mathematical relationship ->
+conditions -> connection, omitting unsupported layers. Explain WHY each equation
+is useful and how to read it, with symbols and assumptions beside it. Use existing
+reading_blocks and formula_indices; do not introduce executable HTML or scripts.
+Treat other modules as navigation context: do not duplicate their introductions or
+claim to have read their sources. If this request is one part of a larger module,
+teach its own source concepts in full, without pretending to complete other parts.
+Never omit a source concept merely because it was absent from the planning preview.
+Put ALL source examples and worked solutions in worked_examples, not concept prose.
+Separate uncertainty about transcription from the actual reliable concept explanation.

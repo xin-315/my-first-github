@@ -1,0 +1,52 @@
+{
+  "recorded_at": "2026-11-09T03:13:04.340325+00:00",
+  "python": "3.9.6",
+  "date_local": "2026-11-09",
+  "owner": "Hao Jiang (50106065)",
+  "understanding": "NEEDS REVIEW",
+  "ai_assistance": "Implementation, authored content and verification prepared with Codex; independent owner review pending.",
+  "tests": {
+    "new_learning_tests": 42,
+    "existing_retrieval_tests": 43,
+    "project_passed": 317,
+    "dependency_warnings": 17,
+    "command": "python3 -m pytest tests/ -q --disable-warnings",
+    "exit_code": 0
+  },
+  "browser": {
+    "script": "scripts/check_learning_browser.cjs",
+    "grouped_scenarios": 14,
+    "runtime": "Microsoft Edge through Playwright",
+    "desktop": [
+      1365,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "uncaught_page_errors": 0
+  },
+  "research_evaluation_equals_original": true,
+  "research_classification_counts": {
+    "true_positive": 6,
+    "false_negative": 1,
+    "false_positive": 1,
+    "true_negative": 4
+  },
+  "real_model_calls": 0,
+  "learning_persistence": "Browser memory only; reset on refresh, language or topic change",
+  "learning_gain_evaluated": false,
+  "sha256": {
+    "backend/app/data/retrieval_graph.json": "3ee78fe3690b6d0ab0348194579c215f14736d56d889974c27d4379554d026d1",
+    "backend/app/data/retrieval_lessons.json": "c9e0764f8391d273f812f1028bcc206006ba6226176f6bb4974d8cd7b9fcf23e",
+    "backend/app/models/learning.py": "f996ee29a5ceac794e3c2076827ae5723f324d51e5572512928be6a63f422469",
+    "backend/app/services/learning_service.py": "4b6fa9f902a1e4ee68d6a7710928f0dade668b07a254e2467252365273cc68f0",
+    "backend/app/routers/retrieval.py": "7801c3a9d4591a7e5fd73787085b53d5b48b81e2ed1ad0a22d032d227268d392",
+    "frontend/retrieval.html": "3fca808a62e7f1e241cc331d879f0977624df10bf443096d8b7549b5e0cf5bd6",
+    "frontend/retrieval.css": "3169215f6949f6599d5d374ec0738b5d998011f3a18267209664a44b151397bb",
+    "frontend/retrieval.js": "beb9a17291efdb3335ac2892d055e7b76887b7e88c1de3a524113b9d856bf6f2",
+    "scripts/check_learning_browser.cjs": "c5d489c9e8fa799366794a711ad083ea0105cc3c203effde1f50fff5bc193d3e",
+    "tests/test_learning.py": "70a6192035355a41a2ec7631b8395f54a868efbba968f4fb36763c82852ac2a7"
+  }
+}

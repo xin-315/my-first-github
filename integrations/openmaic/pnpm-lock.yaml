@@ -1,0 +1,153 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@openmaic/generation':
+        specifier: 0.3.32
+        version: 0.3.32
+
+packages:
+
+  '@openmaic/dsl@0.12.0':
+    resolution: {integrity: sha512-cFkoJiY4X3Qz2C2y+LIfpvbuCEtxIeDcqvyz98TtK/2ALVGgzuIBAIpYiAHXPAAHv+88/I+j4SMaYhQ6pXHI8g==}
+
+  '@openmaic/dsl@0.13.0':
+    resolution: {integrity: sha512-DTplyTm9VPovrKVWihDRqzI8VonR5iLX69ppwtNHevkrGLf93TBxvhvInmnG0KKPVKrSD+0su4xpxdyf4i4gIw==}
+
+  '@openmaic/generation@0.3.32':
+    resolution: {integrity: sha512-kEz+60IBfrz/4xenv2tDq6whDBBNOrT+kh3mOgYqxYIq3bdN1Cgau36J0SDL/nCUaOZy1IeU89qXeKyX+xRdlw==}
+
+  '@openmaic/geometry@0.1.0':
+    resolution: {integrity: sha512-CpMjv4h96I8pXz6e2TqUwCR877lVTL81wAuQcWCSD5tcjZorPT/4sIhPQ0LrUHZsXwggwvlgZu3OzSh9iG+gRw==}
+
+  commander@8.3.0:
+    resolution: {integrity: sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww==}
+    engines: {node: '>= 12'}
+
+  entities@6.0.1:
+    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
+    engines: {node: '>=0.12'}
+
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+    engines: {node: '>=20.19.0'}
+
+  es-module-lexer@2.3.2:
+    resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
+
+  jsonrepair@3.15.0:
+    resolution: {integrity: sha512-wy8OTjwsJwQRnQJkKnMJJ9vcytRdBPAgIF/Hy6+s1dAj42BHMKiyL8JzEieIl3JY7idt8eyHwBWTO8mh/+mtwA==}
+    hasBin: true
+
+  katex@0.16.38:
+    resolution: {integrity: sha512-cjHooZUmIAUmDsHBN+1n8LaZdpmbj03LtYeYPyuYB7OuloiaeaV6N4LcfjcnHVzGWjVQmKrxxTrpDcmSzEZQwQ==}
+    hasBin: true
+
+  nanoid@3.3.20:
+    resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
+    engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
+    hasBin: true
+
+  nanoid@5.1.16:
+    resolution: {integrity: sha512-kVrnsrJqMR8+oLJnGEmSWw9BivK5mt7H3FZatVRjrc5wGqFYuBxX1yG7+A7Gi5AefkX6t/oCkizcQgpu0cY1dQ==}
+    engines: {node: ^18 || >=20}
+    hasBin: true
+
+  parse5@8.1.1:
+    resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
+
+  partial-json@0.1.7:
+    resolution: {integrity: sha512-Njv/59hHaokb/hRUjce3Hdv12wd60MtM9Z5Olmn+nehe0QDAsRtRbJPvJ0Z91TusF0SuZRIvnM+S4l6EIP8leA==}
+
+  picocolors@1.1.1:
+    resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
+
+  postcss-value-parser@4.2.0:
+    resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
+
+  postcss@8.5.33:
+    resolution: {integrity: sha512-RVHEU9/Pp1Fnjr/MpAJsZoADukCKhfIi15OunEYiGktIkYLkPVvC1sioWolGDS7XByMTx9m/IGbro0Js13zhnQ==}
+    engines: {node: ^10 || ^12 || >=14}
+
+  source-map-js@1.2.2:
+    resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
+    engines: {node: '>=0.10.0'}
+
+  svg-pathdata@8.0.0:
+    resolution: {integrity: sha512-2Zqf5zsrX44Ws9y52EdHYrzGGnzyQG0jgREw+S3nP7zdx7QeH3QJonnGPvjtxPmYzU5mJMJ2YM+q2hUWGENWFg==}
+    engines: {node: '>=22.16.0'}
+
+  tinycolor2@1.6.0:
+    resolution: {integrity: sha512-XPaBkWQJdsf3pLKJV9p4qN/S+fm2Oj8AIPo1BTUhg5oxkvm9+SVEGFdhyOz7tTdUTfvxMiAs4sp6/eZO2Ew+pw==}
+
+snapshots:
+
+  '@openmaic/dsl@0.12.0': {}
+
+  '@openmaic/dsl@0.13.0': {}
+
+  '@openmaic/generation@0.3.32':
+    dependencies:
+      '@openmaic/dsl': 0.13.0
+      '@openmaic/geometry': 0.1.0
+      es-module-lexer: 2.3.2
+      jsonrepair: 3.15.0
+      katex: 0.16.38
+      nanoid: 5.1.16
+      parse5: 8.1.1
+      partial-json: 0.1.7
+      postcss: 8.5.33
+      postcss-value-parser: 4.2.0
+
+  '@openmaic/geometry@0.1.0':
+    dependencies:
+      '@openmaic/dsl': 0.12.0
+      entities: 6.0.1
+      svg-pathdata: 8.0.0
+      tinycolor2: 1.6.0
+
+  commander@8.3.0: {}
+
+  entities@6.0.1: {}
+
+  entities@9.0.0: {}
+
+  es-module-lexer@2.3.2: {}
+
+  jsonrepair@3.15.0: {}
+
+  katex@0.16.38:
+    dependencies:
+      commander: 8.3.0
+
+  nanoid@3.3.20: {}
+
+  nanoid@5.1.16: {}
+
+  parse5@8.1.1:
+    dependencies:
+      entities: 9.0.0
+
+  partial-json@0.1.7: {}
+
+  picocolors@1.1.1: {}
+
+  postcss-value-parser@4.2.0: {}
+
+  postcss@8.5.33:
+    dependencies:
+      nanoid: 3.3.20
+      picocolors: 1.1.1
+      source-map-js: 1.2.2
+
+  source-map-js@1.2.2: {}
+
+  svg-pathdata@8.0.0: {}
+
+  tinycolor2@1.6.0: {}

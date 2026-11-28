@@ -1,6 +1,6 @@
 """
-Report Service - Learning Telemetry, Mastery Analytics, and Diagnostic Aggregation
-Provides domain metrics and cognitive radar evaluations with strict zero-crash guarantees.
+Legacy report fixtures for development and API compatibility.
+These values are not derived from a user session or personal learning records.
 """
 
 from typing import Optional, List, Dict, Any
@@ -102,7 +102,7 @@ DISCIPLINE_METADATA: Dict[str, Dict[str, Any]] = {
 
 
 class ReportService:
-    """Service generating student telemetry summaries and trend analysis."""
+    """Serve explicitly labeled sample summaries and radar values."""
 
     def get_summary(self, subject: Optional[str] = None) -> ReportSummaryResponse:
         """
@@ -126,7 +126,7 @@ class ReportService:
                 traps_identified=9,
                 cognitive_score=86.5,
                 streak_days=5,
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso,
                 weak_points=all_weak_points[:4]
             )
@@ -146,7 +146,7 @@ class ReportService:
                 traps_identified=len(meta["weak_points"]),
                 cognitive_score=85.0,
                 streak_days=5,
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso,
                 weak_points=meta["weak_points"]
             )
@@ -161,7 +161,7 @@ class ReportService:
             traps_identified=0,
             cognitive_score=50.0,
             streak_days=0,
-            data_source="session_telemetry (empty)",
+            data_source="seed_baseline",
             generated_at=now_iso,
             weak_points=[]
         )
@@ -192,7 +192,7 @@ class ReportService:
                     TrapDistributionItem(trap_name="保留站与ROB职能偏差", subject="cs", count=2),
                     TrapDistributionItem(trap_name="善意取得占有脱离物认定", subject="law", count=2),
                 ],
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso
             )
 
@@ -209,7 +209,7 @@ class ReportService:
                 dimensions=dim_labels,
                 scores=meta["radar"],
                 trap_distribution=traps,
-                data_source="session_telemetry",
+                data_source="seed_baseline",
                 generated_at=now_iso
             )
 
@@ -219,7 +219,7 @@ class ReportService:
             dimensions=dim_labels,
             scores=[50.0, 50.0, 50.0, 50.0, 50.0],
             trap_distribution=[],
-            data_source="session_telemetry (empty)",
+            data_source="seed_baseline",
             generated_at=now_iso
         )
 

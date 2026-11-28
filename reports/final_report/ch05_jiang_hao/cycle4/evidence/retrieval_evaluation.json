@@ -1,0 +1,1531 @@
+{
+  "all_contract_checks_passed": true,
+  "case_count": 12,
+  "cases_sha256": "d80e475b4e5dba862b8f610d1089b6dc7f1eecd8c57ba3125a68f6d08b84108b",
+  "classification_counts": {
+    "false_negative": 1,
+    "false_positive": 1,
+    "true_negative": 4,
+    "true_positive": 6
+  },
+  "corpus": {
+    "corpus_id": "cycle4-cs-three-topics",
+    "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+    "default_generation": "template",
+    "edge_count": 9,
+    "live_key_configured": "not inspected by this evaluation",
+    "node_count": 12,
+    "scope": "Three authored teaching subgraphs adapted from cs_1, cs_2 and cs_3. No question options or answer keys are ingested. This is not an independent benchmark or a live Neo4j export.",
+    "subject": "cs",
+    "topics": [
+      "cache",
+      "pipeline",
+      "tlb"
+    ],
+    "version": "1.0"
+  },
+  "evaluation_kind": "authored_retrieval_contract_checks",
+  "interpretation": "Known false positives and false negatives are retained. Passing contract checks does not mean every retrieval is relevant. No answer-accuracy, latency, LLM improvement or educational-effectiveness result is measured.",
+  "results": [
+    {
+      "case": {
+        "id": "pipeline-en",
+        "note": "Supported English topic.",
+        "observed_status": "matched",
+        "query": "Why is forwarding useful in an in-order pipeline?",
+        "relevant": true,
+        "target": "pipeline.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Why is forwarding useful in an in-order pipeline?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "pipeline.core",
+            "pipeline.forwarding",
+            "pipeline.order",
+            "pipeline.trap"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.\", \"node_id\": \"pipeline.core\", \"path_edges\": [], \"path_nodes\": [\"pipeline.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.c1\"}, {\"fact\": \"For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.\", \"node_id\": \"pipeline.forwarding\", \"path_edges\": [\"pipeline.e2\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.forwarding\"], \"relations\": [{\"id\": \"pipeline.e2\", \"relation\": \"EXPLAINS_TIMING\", \"source\": \"pipeline.forwarding\", \"target\": \"pipeline.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.p2\"}, {\"fact\": \"Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.\", \"node_id\": \"pipeline.order\", \"path_edges\": [\"pipeline.e1\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.order\"], \"relations\": [{\"id\": \"pipeline.e1\", \"relation\": \"CONSTRAINS\", \"source\": \"pipeline.order\", \"target\": \"pipeline.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.p1\"}, {\"fact\": \"A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.\", \"node_id\": \"pipeline.trap\", \"path_edges\": [\"pipeline.e3\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.trap\"], \"relations\": [{\"id\": \"pipeline.e3\", \"relation\": \"DISTINGUISHES_FROM\", \"source\": \"pipeline.core\", \"target\": \"pipeline.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2\"}], \"question\": \"Why is forwarding useful in an in-order pipeline?\"}",
+          "text": "Retrieved teaching facts:\n- In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency. [pipeline.core]\n- For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall. [pipeline.forwarding]\n- Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example. [pipeline.order]\n- A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource. [pipeline.trap]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "Why is forwarding useful in an in-order pipeline?",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "forwarding",
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [
+                  "pipeline",
+                  "pipelining",
+                  "forwarding",
+                  "raw",
+                  "war",
+                  "流水线",
+                  "前递",
+                  "旁路"
+                ],
+                "id": "pipeline.core",
+                "kind": "concept",
+                "label": "In-order ALU data dependency",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.c1",
+                "source_note": "English authored paraphrase of the seed topic; limited to the classic in-order ALU example.",
+                "text": "In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.",
+                "topic": "pipeline"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "pipeline.core"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "forwarding",
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.forwarding",
+                "kind": "prerequisite",
+                "label": "Check result availability",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p2",
+                "source_note": "English teaching paraphrase with an explicit load-use scope boundary.",
+                "text": "For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e2"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.forwarding"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "forwarding",
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.order",
+                "kind": "prerequisite",
+                "label": "Check execution order",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p1",
+                "source_note": "English authored paraphrase; not a claim about every processor design.",
+                "text": "Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e1"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.order"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "forwarding",
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.trap",
+                "kind": "misconception",
+                "label": "Dependency versus resource conflict",
+                "source": "backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2",
+                "source_note": "English authored paraphrase of the distractor's conceptual distinction.",
+                "text": "A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e3"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.trap"
+              ],
+              "seed_id": "pipeline.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "pipeline.e1",
+              "relation": "CONSTRAINS",
+              "source": "pipeline.order",
+              "target": "pipeline.core"
+            },
+            {
+              "id": "pipeline.e2",
+              "relation": "EXPLAINS_TIMING",
+              "source": "pipeline.forwarding",
+              "target": "pipeline.core"
+            },
+            {
+              "id": "pipeline.e3",
+              "relation": "DISTINGUISHES_FROM",
+              "source": "pipeline.core",
+              "target": "pipeline.trap"
+            }
+          ],
+          "seed_ids": [
+            "pipeline.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "pipeline-zh",
+        "note": "Chinese query data checks bilingual aliases; the teaching facts remain English.",
+        "observed_status": "matched",
+        "query": "流水线中的前递有什么作用？",
+        "relevant": true,
+        "target": "pipeline.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"流水线中的前递有什么作用？\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "pipeline.core",
+            "pipeline.forwarding",
+            "pipeline.order",
+            "pipeline.trap"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.\", \"node_id\": \"pipeline.core\", \"path_edges\": [], \"path_nodes\": [\"pipeline.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.c1\"}, {\"fact\": \"For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.\", \"node_id\": \"pipeline.forwarding\", \"path_edges\": [\"pipeline.e2\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.forwarding\"], \"relations\": [{\"id\": \"pipeline.e2\", \"relation\": \"EXPLAINS_TIMING\", \"source\": \"pipeline.forwarding\", \"target\": \"pipeline.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.p2\"}, {\"fact\": \"Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.\", \"node_id\": \"pipeline.order\", \"path_edges\": [\"pipeline.e1\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.order\"], \"relations\": [{\"id\": \"pipeline.e1\", \"relation\": \"CONSTRAINS\", \"source\": \"pipeline.order\", \"target\": \"pipeline.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.p1\"}, {\"fact\": \"A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.\", \"node_id\": \"pipeline.trap\", \"path_edges\": [\"pipeline.e3\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.trap\"], \"relations\": [{\"id\": \"pipeline.e3\", \"relation\": \"DISTINGUISHES_FROM\", \"source\": \"pipeline.core\", \"target\": \"pipeline.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2\"}], \"question\": \"流水线中的前递有什么作用？\"}",
+          "text": "Retrieved teaching facts:\n- In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency. [pipeline.core]\n- For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall. [pipeline.forwarding]\n- Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example. [pipeline.order]\n- A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource. [pipeline.trap]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "流水线中的前递有什么作用？",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "node": {
+                "aliases": [
+                  "pipeline",
+                  "pipelining",
+                  "forwarding",
+                  "raw",
+                  "war",
+                  "流水线",
+                  "前递",
+                  "旁路"
+                ],
+                "id": "pipeline.core",
+                "kind": "concept",
+                "label": "In-order ALU data dependency",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.c1",
+                "source_note": "English authored paraphrase of the seed topic; limited to the classic in-order ALU example.",
+                "text": "In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.",
+                "topic": "pipeline"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "pipeline.core"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.forwarding",
+                "kind": "prerequisite",
+                "label": "Check result availability",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p2",
+                "source_note": "English teaching paraphrase with an explicit load-use scope boundary.",
+                "text": "For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e2"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.forwarding"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.order",
+                "kind": "prerequisite",
+                "label": "Check execution order",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p1",
+                "source_note": "English authored paraphrase; not a claim about every processor design.",
+                "text": "Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e1"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.order"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "前递",
+                "流水线"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.trap",
+                "kind": "misconception",
+                "label": "Dependency versus resource conflict",
+                "source": "backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2",
+                "source_note": "English authored paraphrase of the distractor's conceptual distinction.",
+                "text": "A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e3"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.trap"
+              ],
+              "seed_id": "pipeline.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "pipeline.e1",
+              "relation": "CONSTRAINS",
+              "source": "pipeline.order",
+              "target": "pipeline.core"
+            },
+            {
+              "id": "pipeline.e2",
+              "relation": "EXPLAINS_TIMING",
+              "source": "pipeline.forwarding",
+              "target": "pipeline.core"
+            },
+            {
+              "id": "pipeline.e3",
+              "relation": "DISTINGUISHES_FROM",
+              "source": "pipeline.core",
+              "target": "pipeline.trap"
+            }
+          ],
+          "seed_ids": [
+            "pipeline.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "cache-en",
+        "note": "Supported English topic.",
+        "observed_status": "matched",
+        "query": "How do I count sets in a four-way cache?",
+        "relevant": true,
+        "target": "cache.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"How do I count sets in a four-way cache?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "cache.core",
+            "cache.offset",
+            "cache.sets",
+            "cache.trap"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.\", \"node_id\": \"cache.core\", \"path_edges\": [], \"path_nodes\": [\"cache.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.c1\"}, {\"fact\": \"For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.\", \"node_id\": \"cache.offset\", \"path_edges\": [\"cache.e2\"], \"path_nodes\": [\"cache.core\", \"cache.offset\"], \"relations\": [{\"id\": \"cache.e2\", \"relation\": \"DETERMINES_OFFSET\", \"source\": \"cache.offset\", \"target\": \"cache.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.p1\"}, {\"fact\": \"Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.\", \"node_id\": \"cache.sets\", \"path_edges\": [\"cache.e1\"], \"path_nodes\": [\"cache.core\", \"cache.sets\"], \"relations\": [{\"id\": \"cache.e1\", \"relation\": \"DETERMINES_INDEX\", \"source\": \"cache.sets\", \"target\": \"cache.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.p2\"}, {\"fact\": \"Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.\", \"node_id\": \"cache.trap\", \"path_edges\": [\"cache.e3\"], \"path_nodes\": [\"cache.core\", \"cache.trap\"], \"relations\": [{\"id\": \"cache.e3\", \"relation\": \"GUARDS_AGAINST\", \"source\": \"cache.core\", \"target\": \"cache.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.t1\"}], \"question\": \"How do I count sets in a four-way cache?\"}",
+          "text": "Retrieved teaching facts:\n- For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits. [cache.core]\n- For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width. [cache.offset]\n- Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way. [cache.sets]\n- Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss. [cache.trap]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "How do I count sets in a four-way cache?",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "cache"
+              ],
+              "node": {
+                "aliases": [
+                  "cache",
+                  "set associative",
+                  "set-associative",
+                  "associativity",
+                  "组相联",
+                  "高速缓存"
+                ],
+                "id": "cache.core",
+                "kind": "concept",
+                "label": "Set-associative address mapping",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.c1",
+                "source_note": "English authored paraphrase of the specific cache example; parameters must not be generalised.",
+                "text": "For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.",
+                "topic": "cache"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "cache.core"
+              ],
+              "seed_id": "cache.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "cache"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "cache.offset",
+                "kind": "prerequisite",
+                "label": "Separate offset and index",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.p1",
+                "source_note": "English authored paraphrase; assumes the conventional power-of-two layout.",
+                "text": "For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.",
+                "topic": "cache"
+              },
+              "path_edges": [
+                "cache.e2"
+              ],
+              "path_nodes": [
+                "cache.core",
+                "cache.offset"
+              ],
+              "seed_id": "cache.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "cache"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "cache.sets",
+                "kind": "prerequisite",
+                "label": "Derive sets from capacity",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.p2",
+                "source_note": "English authored paraphrase of the set-count constraint.",
+                "text": "Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.",
+                "topic": "cache"
+              },
+              "path_edges": [
+                "cache.e1"
+              ],
+              "path_nodes": [
+                "cache.core",
+                "cache.sets"
+              ],
+              "seed_id": "cache.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "cache"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "cache.trap",
+                "kind": "misconception",
+                "label": "Blocks are not sets",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.t1",
+                "source_note": "English authored paraphrase with a bounded conflict-miss statement.",
+                "text": "Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.",
+                "topic": "cache"
+              },
+              "path_edges": [
+                "cache.e3"
+              ],
+              "path_nodes": [
+                "cache.core",
+                "cache.trap"
+              ],
+              "seed_id": "cache.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "cache.e1",
+              "relation": "DETERMINES_INDEX",
+              "source": "cache.sets",
+              "target": "cache.core"
+            },
+            {
+              "id": "cache.e2",
+              "relation": "DETERMINES_OFFSET",
+              "source": "cache.offset",
+              "target": "cache.core"
+            },
+            {
+              "id": "cache.e3",
+              "relation": "GUARDS_AGAINST",
+              "source": "cache.core",
+              "target": "cache.trap"
+            }
+          ],
+          "seed_ids": [
+            "cache.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "cache-zh",
+        "note": "Chinese query data checks bilingual aliases.",
+        "observed_status": "matched",
+        "query": "组相联如何计算组数？",
+        "relevant": true,
+        "target": "cache.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"组相联如何计算组数？\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "cache.core",
+            "cache.offset",
+            "cache.sets",
+            "cache.trap"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.\", \"node_id\": \"cache.core\", \"path_edges\": [], \"path_nodes\": [\"cache.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.c1\"}, {\"fact\": \"For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.\", \"node_id\": \"cache.offset\", \"path_edges\": [\"cache.e2\"], \"path_nodes\": [\"cache.core\", \"cache.offset\"], \"relations\": [{\"id\": \"cache.e2\", \"relation\": \"DETERMINES_OFFSET\", \"source\": \"cache.offset\", \"target\": \"cache.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.p1\"}, {\"fact\": \"Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.\", \"node_id\": \"cache.sets\", \"path_edges\": [\"cache.e1\"], \"path_nodes\": [\"cache.core\", \"cache.sets\"], \"relations\": [{\"id\": \"cache.e1\", \"relation\": \"DETERMINES_INDEX\", \"source\": \"cache.sets\", \"target\": \"cache.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.p2\"}, {\"fact\": \"Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.\", \"node_id\": \"cache.trap\", \"path_edges\": [\"cache.e3\"], \"path_nodes\": [\"cache.core\", \"cache.trap\"], \"relations\": [{\"id\": \"cache.e3\", \"relation\": \"GUARDS_AGAINST\", \"source\": \"cache.core\", \"target\": \"cache.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_2.graph.t1\"}], \"question\": \"组相联如何计算组数？\"}",
+          "text": "Retrieved teaching facts:\n- For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits. [cache.core]\n- For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width. [cache.offset]\n- Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way. [cache.sets]\n- Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss. [cache.trap]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "组相联如何计算组数？",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "组相联"
+              ],
+              "node": {
+                "aliases": [
+                  "cache",
+                  "set associative",
+                  "set-associative",
+                  "associativity",
+                  "组相联",
+                  "高速缓存"
+                ],
+                "id": "cache.core",
+                "kind": "concept",
+                "label": "Set-associative address mapping",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.c1",
+                "source_note": "English authored paraphrase of the specific cache example; parameters must not be generalised.",
+                "text": "For a 32-bit byte-addressed machine with a 32 KiB, four-way cache and 64-byte blocks: 512 blocks form 128 sets; offset uses 6 bits, index 7 bits, and tag 19 bits.",
+                "topic": "cache"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "cache.core"
+              ],
+              "seed_id": "cache.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "组相联"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "cache.offset",
+                "kind": "prerequisite",
+                "label": "Separate offset and index",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.p1",
+                "source_note": "English authored paraphrase; assumes the conventional power-of-two layout.",
+                "text": "For power-of-two block sizes, byte offset bits equal log2(block size in bytes). Subtract offset and set-index widths from the address width to obtain tag width.",
+                "topic": "cache"
+              },
+              "path_edges": [
+                "cache.e2"
+              ],
+              "path_nodes": [
+                "cache.core",
+                "cache.offset"
+              ],
+              "seed_id": "cache.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "组相联"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "cache.sets",
+                "kind": "prerequisite",
+                "label": "Derive sets from capacity",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.p2",
+                "source_note": "English authored paraphrase of the set-count constraint.",
+                "text": "Number of sets equals capacity in bytes divided by block size in bytes and by associativity. Index bits select a set, not an individual way.",
+                "topic": "cache"
+              },
+              "path_edges": [
+                "cache.e1"
+              ],
+              "path_nodes": [
+                "cache.core",
+                "cache.sets"
+              ],
+              "seed_id": "cache.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "组相联"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "cache.trap",
+                "kind": "misconception",
+                "label": "Blocks are not sets",
+                "source": "backend/app/data/seed_questions.py#cs_2.graph.t1",
+                "source_note": "English authored paraphrase with a bounded conflict-miss statement.",
+                "text": "Treating every block as a separate set ignores the ways in a set-associative cache. Increasing associativity can reduce conflict misses; it does not eliminate every class of cache miss.",
+                "topic": "cache"
+              },
+              "path_edges": [
+                "cache.e3"
+              ],
+              "path_nodes": [
+                "cache.core",
+                "cache.trap"
+              ],
+              "seed_id": "cache.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "cache.e1",
+              "relation": "DETERMINES_INDEX",
+              "source": "cache.sets",
+              "target": "cache.core"
+            },
+            {
+              "id": "cache.e2",
+              "relation": "DETERMINES_OFFSET",
+              "source": "cache.offset",
+              "target": "cache.core"
+            },
+            {
+              "id": "cache.e3",
+              "relation": "GUARDS_AGAINST",
+              "source": "cache.core",
+              "target": "cache.trap"
+            }
+          ],
+          "seed_ids": [
+            "cache.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "tlb-en",
+        "note": "Supported English topic.",
+        "observed_status": "matched",
+        "query": "Does a TLB miss always mean a page fault?",
+        "relevant": true,
+        "target": "tlb.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Does a TLB miss always mean a page fault?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "tlb.core",
+            "tlb.restart",
+            "tlb.trap",
+            "tlb.walk"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory.\", \"node_id\": \"tlb.core\", \"path_edges\": [], \"path_nodes\": [\"tlb.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_3.graph.c1\"}, {\"fact\": \"After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete.\", \"node_id\": \"tlb.restart\", \"path_edges\": [\"tlb.e2\"], \"path_nodes\": [\"tlb.core\", \"tlb.restart\"], \"relations\": [{\"id\": \"tlb.e2\", \"relation\": \"EXPLAINS_RECOVERY\", \"source\": \"tlb.restart\", \"target\": \"tlb.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_3.traps.trap_cs_3_2\"}, {\"fact\": \"Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception.\", \"node_id\": \"tlb.trap\", \"path_edges\": [\"tlb.e3\"], \"path_nodes\": [\"tlb.core\", \"tlb.trap\"], \"relations\": [{\"id\": \"tlb.e3\", \"relation\": \"GUARDS_AGAINST\", \"source\": \"tlb.core\", \"target\": \"tlb.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_3.graph.t1\"}, {\"fact\": \"On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture.\", \"node_id\": \"tlb.walk\", \"path_edges\": [\"tlb.e1\"], \"path_nodes\": [\"tlb.core\", \"tlb.walk\"], \"relations\": [{\"id\": \"tlb.e1\", \"relation\": \"RESOLVES_MISS\", \"source\": \"tlb.walk\", \"target\": \"tlb.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_3.graph.p2\"}], \"question\": \"Does a TLB miss always mean a page fault?\"}",
+          "text": "Retrieved teaching facts:\n- A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory. [tlb.core]\n- After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete. [tlb.restart]\n- Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception. [tlb.trap]\n- On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture. [tlb.walk]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "Does a TLB miss always mean a page fault?",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "page fault",
+                "tlb"
+              ],
+              "node": {
+                "aliases": [
+                  "tlb",
+                  "page fault",
+                  "page-fault",
+                  "page walk",
+                  "page table",
+                  "快表",
+                  "缺页",
+                  "页表"
+                ],
+                "id": "tlb.core",
+                "kind": "concept",
+                "label": "Translation cache versus page residency",
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.c1",
+                "source_note": "English authored paraphrase of the virtual-memory distinction.",
+                "text": "A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory.",
+                "topic": "tlb"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "tlb.core"
+              ],
+              "seed_id": "tlb.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "page fault",
+                "tlb"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "tlb.restart",
+                "kind": "prerequisite",
+                "label": "Restart a recoverable fault",
+                "source": "backend/app/data/seed_questions.py#cs_3.traps.trap_cs_3_2",
+                "source_note": "English authored paraphrase restricted to a recoverable demand-page fault.",
+                "text": "After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete.",
+                "topic": "tlb"
+              },
+              "path_edges": [
+                "tlb.e2"
+              ],
+              "path_nodes": [
+                "tlb.core",
+                "tlb.restart"
+              ],
+              "seed_id": "tlb.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "page fault",
+                "tlb"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "tlb.trap",
+                "kind": "misconception",
+                "label": "A missing cache entry is not a missing page",
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.t1",
+                "source_note": "English authored paraphrase without the source's unsupported student-frequency claims.",
+                "text": "Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception.",
+                "topic": "tlb"
+              },
+              "path_edges": [
+                "tlb.e3"
+              ],
+              "path_nodes": [
+                "tlb.core",
+                "tlb.trap"
+              ],
+              "seed_id": "tlb.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "page fault",
+                "tlb"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "tlb.walk",
+                "kind": "prerequisite",
+                "label": "Inspect the page-table entry",
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.p2",
+                "source_note": "English authored paraphrase; does not assume every architecture has a hardware page walker.",
+                "text": "On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture.",
+                "topic": "tlb"
+              },
+              "path_edges": [
+                "tlb.e1"
+              ],
+              "path_nodes": [
+                "tlb.core",
+                "tlb.walk"
+              ],
+              "seed_id": "tlb.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "tlb.e1",
+              "relation": "RESOLVES_MISS",
+              "source": "tlb.walk",
+              "target": "tlb.core"
+            },
+            {
+              "id": "tlb.e2",
+              "relation": "EXPLAINS_RECOVERY",
+              "source": "tlb.restart",
+              "target": "tlb.core"
+            },
+            {
+              "id": "tlb.e3",
+              "relation": "GUARDS_AGAINST",
+              "source": "tlb.core",
+              "target": "tlb.trap"
+            }
+          ],
+          "seed_ids": [
+            "tlb.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "tlb-zh",
+        "note": "Chinese query data checks bilingual aliases.",
+        "observed_status": "matched",
+        "query": "快表未命中一定发生缺页吗？",
+        "relevant": true,
+        "target": "tlb.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"快表未命中一定发生缺页吗？\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "tlb.core",
+            "tlb.restart",
+            "tlb.trap",
+            "tlb.walk"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory.\", \"node_id\": \"tlb.core\", \"path_edges\": [], \"path_nodes\": [\"tlb.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_3.graph.c1\"}, {\"fact\": \"After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete.\", \"node_id\": \"tlb.restart\", \"path_edges\": [\"tlb.e2\"], \"path_nodes\": [\"tlb.core\", \"tlb.restart\"], \"relations\": [{\"id\": \"tlb.e2\", \"relation\": \"EXPLAINS_RECOVERY\", \"source\": \"tlb.restart\", \"target\": \"tlb.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_3.traps.trap_cs_3_2\"}, {\"fact\": \"Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception.\", \"node_id\": \"tlb.trap\", \"path_edges\": [\"tlb.e3\"], \"path_nodes\": [\"tlb.core\", \"tlb.trap\"], \"relations\": [{\"id\": \"tlb.e3\", \"relation\": \"GUARDS_AGAINST\", \"source\": \"tlb.core\", \"target\": \"tlb.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_3.graph.t1\"}, {\"fact\": \"On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture.\", \"node_id\": \"tlb.walk\", \"path_edges\": [\"tlb.e1\"], \"path_nodes\": [\"tlb.core\", \"tlb.walk\"], \"relations\": [{\"id\": \"tlb.e1\", \"relation\": \"RESOLVES_MISS\", \"source\": \"tlb.walk\", \"target\": \"tlb.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_3.graph.p2\"}], \"question\": \"快表未命中一定发生缺页吗？\"}",
+          "text": "Retrieved teaching facts:\n- A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory. [tlb.core]\n- After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete. [tlb.restart]\n- Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception. [tlb.trap]\n- On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture. [tlb.walk]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "快表未命中一定发生缺页吗？",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "快表",
+                "缺页"
+              ],
+              "node": {
+                "aliases": [
+                  "tlb",
+                  "page fault",
+                  "page-fault",
+                  "page walk",
+                  "page table",
+                  "快表",
+                  "缺页",
+                  "页表"
+                ],
+                "id": "tlb.core",
+                "kind": "concept",
+                "label": "Translation cache versus page residency",
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.c1",
+                "source_note": "English authored paraphrase of the virtual-memory distinction.",
+                "text": "A TLB caches virtual-to-physical translations. A TLB miss alone does not establish that the referenced page is absent from physical memory.",
+                "topic": "tlb"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "tlb.core"
+              ],
+              "seed_id": "tlb.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "快表",
+                "缺页"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "tlb.restart",
+                "kind": "prerequisite",
+                "label": "Restart a recoverable fault",
+                "source": "backend/app/data/seed_questions.py#cs_3.traps.trap_cs_3_2",
+                "source_note": "English authored paraphrase restricted to a recoverable demand-page fault.",
+                "text": "After a recoverable demand-page fault is resolved, the faulting memory instruction must be retried. Simply skipping it leaves its memory operation incomplete.",
+                "topic": "tlb"
+              },
+              "path_edges": [
+                "tlb.e2"
+              ],
+              "path_nodes": [
+                "tlb.core",
+                "tlb.restart"
+              ],
+              "seed_id": "tlb.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "快表",
+                "缺页"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "tlb.trap",
+                "kind": "misconception",
+                "label": "A missing cache entry is not a missing page",
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.t1",
+                "source_note": "English authored paraphrase without the source's unsupported student-frequency claims.",
+                "text": "Do not infer a disk access solely from a missing translation-cache entry. Check the page-table mapping, residency and access permissions before classifying the exception.",
+                "topic": "tlb"
+              },
+              "path_edges": [
+                "tlb.e3"
+              ],
+              "path_nodes": [
+                "tlb.core",
+                "tlb.trap"
+              ],
+              "seed_id": "tlb.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "快表",
+                "缺页"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "tlb.walk",
+                "kind": "prerequisite",
+                "label": "Inspect the page-table entry",
+                "source": "backend/app/data/seed_questions.py#cs_3.graph.p2",
+                "source_note": "English authored paraphrase; does not assume every architecture has a hardware page walker.",
+                "text": "On a TLB miss, the address-translation mechanism checks the page tables. A resident, permitted mapping can refill the TLB without a page-in; handling details depend on the architecture.",
+                "topic": "tlb"
+              },
+              "path_edges": [
+                "tlb.e1"
+              ],
+              "path_nodes": [
+                "tlb.core",
+                "tlb.walk"
+              ],
+              "seed_id": "tlb.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "tlb.e1",
+              "relation": "RESOLVES_MISS",
+              "source": "tlb.walk",
+              "target": "tlb.core"
+            },
+            {
+              "id": "tlb.e2",
+              "relation": "EXPLAINS_RECOVERY",
+              "source": "tlb.restart",
+              "target": "tlb.core"
+            },
+            {
+              "id": "tlb.e3",
+              "relation": "GUARDS_AGAINST",
+              "source": "tlb.core",
+              "target": "tlb.trap"
+            }
+          ],
+          "seed_ids": [
+            "tlb.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "unknown-topic",
+        "note": "No astronomy knowledge is in this corpus.",
+        "observed_status": "no_match",
+        "query": "How does stellar nucleosynthesis work?",
+        "relevant": false
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_negative",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"How does stellar nucleosynthesis work?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"How does stellar nucleosynthesis work?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "How does stellar nucleosynthesis work?",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [],
+          "message": "No configured topic alias matched; no evidence was substituted.",
+          "relations": [],
+          "seed_ids": [],
+          "status": "no_match"
+        }
+      },
+      "response_changed": false
+    },
+    {
+      "case": {
+        "id": "unsupported-subject",
+        "note": "Subject boundary is applied before aliases.",
+        "observed_status": "unsupported_subject",
+        "query": "pipeline",
+        "relevant": false,
+        "subject": "law"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_negative",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"pipeline\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"pipeline\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "pipeline",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [],
+          "message": "This corpus supports computer architecture only.",
+          "relations": [],
+          "seed_ids": [],
+          "status": "unsupported_subject"
+        }
+      },
+      "response_changed": false
+    },
+    {
+      "case": {
+        "id": "word-boundary",
+        "note": "The word draw must not match the alias RAW.",
+        "observed_status": "no_match",
+        "query": "Draw a picture on the wallpaper.",
+        "relevant": false
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_negative",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Draw a picture on the wallpaper.\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Draw a picture on the wallpaper.\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "Draw a picture on the wallpaper.",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [],
+          "message": "No configured topic alias matched; no evidence was substituted.",
+          "relations": [],
+          "seed_ids": [],
+          "status": "no_match"
+        }
+      },
+      "response_changed": false
+    },
+    {
+      "case": {
+        "id": "unseen-paraphrase",
+        "note": "Known false negative: no configured alias occurs. Retrieval does not help.",
+        "observed_status": "no_match",
+        "query": "Why does a missing address-translation entry not force a disk read?",
+        "relevant": true,
+        "target": "tlb.core"
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "false_negative",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Why does a missing address-translation entry not force a disk read?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Why does a missing address-translation entry not force a disk read?\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "Why does a missing address-translation entry not force a disk read?",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [],
+          "message": "No configured topic alias matched; no evidence was substituted.",
+          "relations": [],
+          "seed_ids": [],
+          "status": "no_match"
+        }
+      },
+      "response_changed": false
+    },
+    {
+      "case": {
+        "id": "alias-collision",
+        "note": "Known false positive: pipeline is not necessarily a processor topic. Retrieved facts are irrelevant here.",
+        "observed_status": "matched",
+        "query": "Our sales pipeline needs more leads.",
+        "relevant": false
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "false_positive",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Our sales pipeline needs more leads.\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [
+            "pipeline.core",
+            "pipeline.forwarding",
+            "pipeline.order",
+            "pipeline.trap"
+          ],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [{\"fact\": \"In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.\", \"node_id\": \"pipeline.core\", \"path_edges\": [], \"path_nodes\": [\"pipeline.core\"], \"relations\": [], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.c1\"}, {\"fact\": \"For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.\", \"node_id\": \"pipeline.forwarding\", \"path_edges\": [\"pipeline.e2\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.forwarding\"], \"relations\": [{\"id\": \"pipeline.e2\", \"relation\": \"EXPLAINS_TIMING\", \"source\": \"pipeline.forwarding\", \"target\": \"pipeline.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.p2\"}, {\"fact\": \"Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.\", \"node_id\": \"pipeline.order\", \"path_edges\": [\"pipeline.e1\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.order\"], \"relations\": [{\"id\": \"pipeline.e1\", \"relation\": \"CONSTRAINS\", \"source\": \"pipeline.order\", \"target\": \"pipeline.core\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.graph.p1\"}, {\"fact\": \"A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.\", \"node_id\": \"pipeline.trap\", \"path_edges\": [\"pipeline.e3\"], \"path_nodes\": [\"pipeline.core\", \"pipeline.trap\"], \"relations\": [{\"id\": \"pipeline.e3\", \"relation\": \"DISTINGUISHES_FROM\", \"source\": \"pipeline.core\", \"target\": \"pipeline.trap\"}], \"source\": \"backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2\"}], \"question\": \"Our sales pipeline needs more leads.\"}",
+          "text": "Retrieved teaching facts:\n- In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency. [pipeline.core]\n- For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall. [pipeline.forwarding]\n- Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example. [pipeline.order]\n- A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource. [pipeline.trap]\nWhich of these conditions applies to your example, and which tempting inference does it rule out?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "Our sales pipeline needs more leads.",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [
+            {
+              "distance": 0,
+              "matched_terms": [
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [
+                  "pipeline",
+                  "pipelining",
+                  "forwarding",
+                  "raw",
+                  "war",
+                  "流水线",
+                  "前递",
+                  "旁路"
+                ],
+                "id": "pipeline.core",
+                "kind": "concept",
+                "label": "In-order ALU data dependency",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.c1",
+                "source_note": "English authored paraphrase of the seed topic; limited to the classic in-order ALU example.",
+                "text": "In the classic five-stage in-order pipeline considered here, a later arithmetic instruction that consumes an earlier arithmetic result has a read-after-write (RAW) data dependency.",
+                "topic": "pipeline"
+              },
+              "path_edges": [],
+              "path_nodes": [
+                "pipeline.core"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.forwarding",
+                "kind": "prerequisite",
+                "label": "Check result availability",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p2",
+                "source_note": "English teaching paraphrase with an explicit load-use scope boundary.",
+                "text": "For the adjacent ALU-to-ALU example, a forwarding path can deliver the result before register write-back. A load-use dependency has different timing and may still need a stall.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e2"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.forwarding"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.order",
+                "kind": "prerequisite",
+                "label": "Check execution order",
+                "source": "backend/app/data/seed_questions.py#cs_1.graph.p1",
+                "source_note": "English authored paraphrase; not a claim about every processor design.",
+                "text": "Under the classic fixed-stage in-order assumptions, earlier instructions read their operands before later instructions write them. Do not transfer out-of-order WAR reasoning into this example.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e1"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.order"
+              ],
+              "seed_id": "pipeline.core"
+            },
+            {
+              "distance": 1,
+              "matched_terms": [
+                "pipeline"
+              ],
+              "node": {
+                "aliases": [],
+                "id": "pipeline.trap",
+                "kind": "misconception",
+                "label": "Dependency versus resource conflict",
+                "source": "backend/app/data/seed_questions.py#cs_1.traps.trap_cs_2",
+                "source_note": "English authored paraphrase of the distractor's conceptual distinction.",
+                "text": "A dependency on a produced register value is a data hazard. A structural hazard instead involves simultaneous demand for the same hardware resource.",
+                "topic": "pipeline"
+              },
+              "path_edges": [
+                "pipeline.e3"
+              ],
+              "path_nodes": [
+                "pipeline.core",
+                "pipeline.trap"
+              ],
+              "seed_id": "pipeline.core"
+            }
+          ],
+          "message": "Alias match followed by bounded breadth-first graph traversal.",
+          "relations": [
+            {
+              "id": "pipeline.e1",
+              "relation": "CONSTRAINS",
+              "source": "pipeline.order",
+              "target": "pipeline.core"
+            },
+            {
+              "id": "pipeline.e2",
+              "relation": "EXPLAINS_TIMING",
+              "source": "pipeline.forwarding",
+              "target": "pipeline.core"
+            },
+            {
+              "id": "pipeline.e3",
+              "relation": "DISTINGUISHES_FROM",
+              "source": "pipeline.core",
+              "target": "pipeline.trap"
+            }
+          ],
+          "seed_ids": [
+            "pipeline.core"
+          ],
+          "status": "matched"
+        }
+      },
+      "response_changed": true
+    },
+    {
+      "case": {
+        "id": "mixed-topics",
+        "note": "Outside the one-topic-per-query contract; ask separate questions.",
+        "observed_status": "ambiguous_query",
+        "query": "Compare cache and TLB behaviour.",
+        "relevant": false
+      },
+      "checks": {
+        "citations_resolve": true,
+        "only_evidence_changes_between_prompts": true,
+        "paths_resolve": true,
+        "sources_present": true,
+        "status_matches_documented_observation": true,
+        "target_present_when_retrieved": true,
+        "template_generation": true
+      },
+      "classification": "true_negative",
+      "comparison": {
+        "baseline": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Compare cache and TLB behaviour.\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "generation_mode_requested": "template",
+        "generation_mode_used": "template",
+        "generation_note": "Deterministic templates; no external model request was made.",
+        "graph_rag": {
+          "citations": [],
+          "model_used": "evidence-template-v1",
+          "prompt": "{\"graph_evidence\": [], \"question\": \"Compare cache and TLB behaviour.\"}",
+          "text": "No graph evidence is supplied to this response. Which definitions and assumptions does your reasoning rely on, and how could you check them?"
+        },
+        "limitation": "This three-topic authored corpus and lexical matcher are a retrieval prototype. Template comparisons do not measure LLM accuracy or learning gains. Matching an alias does not prove relevance; unseen paraphrases may be missed. Live citation validation checks identifiers, not the truth of generated statements.",
+        "query": "Compare cache and TLB behaviour.",
+        "retrieval": {
+          "corpus_id": "cycle4-cs-three-topics",
+          "corpus_sha256": "6f77b66b1c0fa98c8463983a950b6d53b50d88d09deb0144d1355aaaadbb93f7",
+          "evidence": [],
+          "message": "Several topics matched. Ask about one topic at a time.",
+          "relations": [],
+          "seed_ids": [],
+          "status": "ambiguous_query"
+        }
+      },
+      "response_changed": false
+    }
+  ],
+  "schema_version": "1.0"
+}
