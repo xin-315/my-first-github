@@ -1,0 +1,112 @@
+{
+  "verified_at_utc": "2026-11-23T16:29:42.176995+00:00",
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pytest": {
+    "returncode": 0,
+    "tests": 244,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time_s": 4.554
+  },
+  "cli_checks": {
+    "dong_valid_pack": {
+      "returncode": 0,
+      "expected_rc": 0,
+      "passed": true
+    },
+    "dong_invalid_pack": {
+      "returncode": 1,
+      "expected_rc": 1,
+      "passed": true
+    },
+    "jiang_graphrag_demo": {
+      "returncode": 0,
+      "expected_rc": 0,
+      "passed": true
+    },
+    "liang_clean_start": {
+      "returncode": 0,
+      "expected_rc": 0,
+      "passed": true
+    },
+    "lin_user_trial": {
+      "returncode": 0,
+      "expected_rc": 0,
+      "passed": true
+    }
+  },
+  "member_folder_presence": {
+    "01_siqin_dong": {
+      "exists_in_checkout": true,
+      "file_count": 6
+    },
+    "02_hao_jiang": {
+      "exists_in_checkout": true,
+      "file_count": 6
+    },
+    "03_yuxuan_wu": {
+      "exists_in_checkout": true,
+      "file_count": 11
+    },
+    "04_yusai_xi": {
+      "exists_in_checkout": true,
+      "file_count": 8
+    },
+    "05_mingjie_yang_local": {
+      "exists_in_checkout": false,
+      "file_count": 0
+    },
+    "06_weixin_xie_local": {
+      "exists_in_checkout": false,
+      "file_count": 0
+    },
+    "07_sijian_wang": {
+      "exists_in_checkout": true,
+      "file_count": 8
+    },
+    "08_zixuan_liang": {
+      "exists_in_checkout": true,
+      "file_count": 7
+    },
+    "09_yongtong_lin": {
+      "exists_in_checkout": true,
+      "file_count": 7
+    },
+    "10_wenxi_luo": {
+      "exists_in_checkout": true,
+      "file_count": 8
+    }
+  },
+  "hygiene": {
+    "suspected_secret_hits": [
+      {
+        "file": "frontend\\app.js",
+        "kind": "neo4j_uri_literal"
+      },
+      {
+        "file": "frontend\\app.js",
+        "kind": "neo4j_uri_literal"
+      },
+      {
+        "file": "frontend\\index.html",
+        "kind": "neo4j_uri_literal"
+      },
+      {
+        "file": "frontend\\index.html",
+        "kind": "neo4j_uri_literal"
+      },
+      {
+        "file": "reports\\final_report\\ch08_luo_wenxi\\cycle4\\discrepancies_and_risks.md",
+        "kind": "neo4j_uri_literal"
+      },
+      {
+        "file": "reports\\final_report\\ch08_luo_wenxi\\cycle4\\verification_checklist.md",
+        "kind": "neo4j_uri_literal"
+      }
+    ],
+    "zip_archives_in_tree": []
+  },
+  "overall_pass": true
+}

@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 380" width="1010" height="380" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="380" fill="#ffffff"/>
-  <text x="400" y="32" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Figure 2.1: MoSCoW Requirements Distribution (N = 14 Functional Requirements, R01–R14)</text>
   <line x1="180" y1="65" x2="180" y2="310" stroke="#334155" stroke-width="2"/>
   <line x1="180" y1="310" x2="740" y2="310" stroke="#334155" stroke-width="2"/>
   <text x="168" y="108" font-size="13" font-weight="bold" text-anchor="end" fill="#1e3a8a">Must Have (7 / 50%)</text>

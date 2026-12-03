@@ -1,0 +1,62 @@
+{
+  "US-01_option_level_diagnosis": {
+    "law_question_count": 3,
+    "wrong_option_response": {
+      "is_correct": false,
+      "trap_title": "🚨 典型混淆陷阱：把'形成权除斥期间'错套为'3年普通诉讼时效'",
+      "prerequisite": "先修定理前置：请求权 vs 形成权区别与法定除斥期间",
+      "radar_dimension": "trapDefense",
+      "fallback_mode": true,
+      "contains_socratic_guidance": true
+    },
+    "correct_option_response": {
+      "is_correct": true,
+      "has_explanation": true
+    },
+    "usability_note": "Diagnosis clearly names the misconception, prerequisite, and radar dimension, but curated strings in seed_questions.py are predominantly Chinese even when an English learner inspects the API."
+  },
+  "US-02_empty_and_unknown_subject": {
+    "quiz_response": [],
+    "summary_attempt_count": 0,
+    "summary_data_source": "session_telemetry (empty)",
+    "usability_note": "Unknown subjects degrade cleanly to [] and zero-attempt summaries rather than crashing; known subjects still display static demo baselines labelled 'session_telemetry', which can confuse learners."
+  },
+  "US-03_author_pack_validation": {
+    "valid_exit_code": 0,
+    "valid_question_count": 2,
+    "invalid_exit_code": 1,
+    "invalid_error_count": 12,
+    "invalid_warning_count": 1,
+    "sample_error_paths": [
+      "questions[0].subject",
+      "questions[0].explanation",
+      "questions[0].options",
+      "questions[0].options"
+    ],
+    "usability_note": "Each authoring defect reports a stable code and JSON path in one pass, making fixes actionable for non-developers."
+  },
+  "US-04_offline_and_failure_clarity": {
+    "llm_health_ok": false,
+    "llm_health_kind": "no_key",
+    "llm_health_suggestion": "Set QWEN_API_KEY (or DASHSCOPE_API_KEY) in .env, then restart the backend. Until then every diagnosis uses the offline fallback.",
+    "prototype_has_error_recovery": true,
+    "prototype_has_empty_reset": true,
+    "usability_note": "/api/health/llm gives an actionable English suggestion when no key is set, and the Cycle 4 prototype provides explicit retry/fallback/reset buttons; main frontend/index.html still needs local ECharts bundling."
+  },
+  "US-05_graph_evidence_transparency": {
+    "exit_code": 0,
+    "helpful_demo_count": 3,
+    "non_helpful_count": 2,
+    "mmlu_negative_subjects": [
+      {
+        "subject": "High School Physics",
+        "delta_pp": -1.32
+      },
+      {
+        "subject": "High School Us History",
+        "delta_pp": -1.0
+      }
+    ],
+    "usability_note": "Output states plainly when no graph triples exist and exposes the two negative MMLU subjects rather than hiding them."
+  }
+}

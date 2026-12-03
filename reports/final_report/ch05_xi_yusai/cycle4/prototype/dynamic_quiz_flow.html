@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyGraph — Cycle 4 Dynamic Quiz Flow Prototype</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --ok: #15803d;
+      --warn: #b45309;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    button, select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.primary { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+    .skeleton-line {
+      height: 16px;
+      background: var(--surface-alt);
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+    .options-grid { display: grid; gap: 10px; margin: 16px 0; }
+    .option-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .option-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 600;
+    }
+    .alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .alert.error { border-left-color: var(--err); background: #fef2f2; }
+    .alert.warn { border-left-color: var(--warn); background: #fffbeb; }
+    .alert.ok { border-left-color: var(--ok); background: #f0fdf4; }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .radar-card {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 style="margin:0;font-size:1.35rem;">StudyGraph — Dynamic Quiz Flow Prototype (Cycle 4)</h1>
+        <p class="muted" style="margin:4px 0 0;">Zero external CDN assets · Explicit ready, loading, empty, error, and offline-fallback states</p>
+      </div>
+      <span id="state-indicator" class="badge" data-flow-state="ready">State: ready</span>
+    </header>
+
+    <section class="controls" aria-label="Flow state controls">
+      <label for="subject-select" class="muted" style="align-self:center;">Subject:</label>
+      <select id="subject-select">
+        <option value="all">All subjects</option>
+        <option value="law">Law (law)</option>
+        <option value="cs">Computer Science (cs)</option>
+        <option value="econ">Econometrics (econ)</option>
+        <option value="se">Software Engineering (se)</option>
+        <option value="unknown_dept">Unknown Subject (triggers empty)</option>
+      </select>
+      <button id="btn-load-live" class="primary" type="button">Load from API / Local Pack</button>
+      <button id="btn-sim-loading" type="button">Simulate Loading</button>
+      <button id="btn-sim-empty" type="button">Simulate Empty</button>
+      <button id="btn-sim-error" type="button">Simulate Error</button>
+      <button id="btn-sim-fallback" type="button">Simulate Offline Fallback</button>
+    </section>
+
+    <main id="quiz-flow-root" aria-live="polite" aria-busy="false">
+      <!-- 1. Loading State -->
+      <section id="state-loading" class="panel hidden" role="status" aria-label="Loading quiz questions">
+        <h2 style="margin-top:0;">Loading curated questions...</h2>
+        <p class="muted">Fetching question pack and distractor trap metadata. Submission controls are locked until data is ready.</p>
+        <div class="skeleton-line" style="width:80%;"></div>
+        <div class="skeleton-line" style="width:95%;"></div>
+        <div class="skeleton-line" style="width:65%;"></div>
+      </section>
+
+      <!-- 2. Empty State -->
+      <section id="state-empty" class="panel hidden" role="status" aria-label="No matching questions">
+        <div class="alert warn">
+          <h2 style="margin-top:0;">No questions available for this filter</h2>
+          <p id="empty-reason" class="muted">The selected discipline returned an empty list (<code>[]</code>). No attempt was recorded.</p>
+          <button id="btn-empty-reset" class="primary" type="button">Reset to All Subjects</button>
+        </div>
+      </section>
+
+      <!-- 3. Error State -->
+      <section id="state-error" class="panel hidden" role="alert" aria-label="Quiz request error">
+        <div class="alert error">
+          <h2 style="margin-top:0;">Unable to complete quiz request</h2>
+          <p id="error-message" class="muted">The backend service did not respond or returned an invalid payload.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button id="btn-error-retry" class="primary" type="button">Retry Request</button>
+            <button id="btn-error-fallback" type="button">Switch to Local Curated Sample</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Ready State (Interactive Question + Diagnosis Drawer) -->
+      <section id="state-ready" class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="question-meta" class="badge">law_1 · law</span>
+          <span id="fallback-banner" class="badge hidden">Offline curated fallback active (fallback_mode=true)</span>
+        </div>
+        <h2 id="question-stem" style="font-size:1.1rem;margin-top:14px;">Loading sample question...</h2>
+        <div id="options-container" class="options-grid" role="group" aria-label="Answer choices"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button id="btn-submit" class="primary" type="button" disabled>Submit Answer</button>
+          <button id="btn-next" type="button">Next Question</button>
+          <span id="submit-guard-hint" class="muted">Select one option (A-D) to enable submission.</span>
+        </div>
+        <div id="diagnosis-drawer" class="alert hidden" style="margin-top:16px;" aria-label="Diagnostic feedback"></div>
+      </section>
+
+      <!-- 5. Session Radar Summary (Shared Contract Vocabulary) -->
+      <section id="radar-panel" class="panel" aria-label="Session competency radar preview">
+        <h3 style="margin-top:0;">Session Competency Preview (Client-Side Aggregation Only)</h3>
+        <p class="muted" style="margin-top:0;">
+          Uses the shared five-dimension vocabulary agreed with Question Pack Contract v1.0
+          (<code>recall</code>, <code>boundary</code>, <code>trapDefense</code>, <code>synthesis</code>, <code>precision</code>).
+          Scores are session-scoped and not persisted across browser reloads.
+        </p>
+        <div id="radar-grid" class="radar-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dynamic_quiz_flow.js"></script>
+</body>
+</html>

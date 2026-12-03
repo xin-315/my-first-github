@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" font-family="'Segoe UI', Arial, sans-serif">
   <rect width="1100" height="560" fill="#0f172a" rx="12" stroke="#334155" stroke-width="2"/>
-  <text x="550" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#f8fafc">Figure 5.4: SmartStudy Diagnostic Analytics Console &amp; 5-Axis Cognitive Mastery Radar</text>
   <text x="550" y="54" text-anchor="middle" font-size="12" fill="#94a3b8">Dual-mode telemetry rendering (seed_baseline for zero attempts vs session_telemetry for active learners)</text>
 
   <!-- Top Navigation Bar -->

@@ -66,3 +66,18 @@ scraped_*
 /_week5_slides/
 /_week5_unpacked/
 
+
+# --- JC2001 final report build artifacts (added 2026-12-03) ---
+/reports/final_report/figures_png/
+/reports/final_report/_baseline/
+/reports/final_report/*.aux
+/reports/final_report/*.lof
+/reports/final_report/*.lot
+/reports/final_report/*.out
+/reports/final_report/*.toc
+/reports/final_report/*.log
+/_cjk_dump.json
+/Microsoft/
+/.pytest-tmp/
+/.pytest-tmp2/
+/.pytest_cache/

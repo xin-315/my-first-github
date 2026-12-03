@@ -266,7 +266,7 @@ Figure 3.1 presents the UML 2.5 Use Case Diagram for StudyGraph, illustrating th
 **Figure 3.1: UML 2.5 Use Case Diagram for the StudyGraph (SmartStudy) proof-of-concept system.**
 (Source: Compiled from `specs/003-cycle3-startup-report/spec.md` and Week 5 UML modelling guidelines.)
 
-![Figure 3.1](ch03_xie_weixin/figures/fig3_1_use_case.svg)
+![Figure 3.1](ch03_xie_weixin/figures/fig_use_case_diagram.svg)
 
 ### Formal Semantics of `«include»` vs. `«extend»` (Week 5 Lab Alignment)
 
@@ -431,7 +431,7 @@ A critical architectural insight established during our Week 6 Architecture Revi
 **Figure 4.1: System Context Diagram showing the strict boundary between the single-process offline runtime and the offline GraphRAG research pipeline.**
 (Source: Compiled from `backend/app/main.py`, `graphrag（终）/graphrag_pipeline.py`, and `AD-1`.)
 
-![Figure 4.1](ch04_wang_sijian/figures/fig4_1_context.svg)
+![Figure 4.1](ch04_wang_sijian/figures/fig_context_model.svg)
 
 As shown in Figure 4.1:
 - **Left / Centre — Single-Process Offline Runtime (`100% Air-Gapped Capable`)**: The student's browser communicates exclusively over loopback HTTP (`http://127.0.0.1:8000`) with the FastAPI application process (`backend/app/main.py`). FastAPI serves both the RESTful JSON endpoints (`/api/quiz`, `/api/diagnose`, `/api/reports/*`, `/api/auth/*`, `/api/health`) and the static ES6+ frontend (`frontend/index.html`, `app.js`, `styles.css`). Zero outbound sockets are opened at runtime.
@@ -444,7 +444,7 @@ Within the runtime boundary, the application enforces a strict **Four-Layer Arch
 **Figure 4.2: Four-Layer Modular Monolith architecture mapping presentation, routers, domain services/models, and in-memory seed stores.**
 (Source: Verified against `backend/app/` and `frontend/` directory trees.)
 
-![Figure 4.2](ch04_wang_sijian/figures/fig4_2_layered_arch.svg)
+![Figure 4.2](ch04_wang_sijian/figures/fig4_1_four_layer_architecture.svg)
 
 1. **Layer 1 — Presentation Layer (`frontend/index.html`, `frontend/app.js`, `frontend/styles.css`)**: A zero-build vanilla ES6+ Single-Page Application (`AD-2`). `index.html` defines semantic workspaces (Question Arena, slide-out Trap Drawer, 5-Axis Radar Analytics, Reasoning Accordion, and Command Palette). `styles.css` implements a tokenised dual-theme design system (`Cyber Obsidian` dark mode and `Academic Daylight` light mode). `app.js` manages client-side state, bilingual DOM re-binding (`I18N`), ECharts/SVG rendering, and `fetch()` calls.
 2. **Layer 2 — API Router & Transport Layer (`backend/app/main.py`, `backend/app/routers/{quiz,diagnose,reports,auth}.py`)**: Thin HTTP controllers responsible solely for route registration, query/body extraction, HTTP status code mapping (`200`, `401`, `404`, `409`, `422`), and delegating business logic to Layer 3. For example, `backend/app/routers/diagnose.py` is 37 lines of code containing zero domain rules.

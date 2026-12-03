@@ -14,7 +14,6 @@
 
   <rect width="1120" height="620" fill="url(#bg51)" rx="12" stroke="#cbd5e1" stroke-width="1.5"/>
 
-  <text x="560" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Figure 5.1: SmartStudy (StudyGraph) Software Package &amp; Module Structure</text>
   <text x="560" y="56" text-anchor="middle" font-size="12" fill="#475569">Single-origin FastAPI application (backend/app/) serving zero-build ES6+ SPA (frontend/) and offline evaluation pipelines</text>
 
   <!-- Frontend Package -->
@@ -79,20 +78,20 @@
   <rect x="350" y="498" width="430" height="64" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.5"/>
   <text x="364" y="518" font-size="12" font-weight="700" fill="#14532d">«subpackage» data/ (Deterministic In-Memory Store)</text>
   <rect x="364" y="526" width="402" height="28" rx="4" fill="#ffffff" stroke="#86efac"/>
-  <text x="565" y="544" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">seed_questions.py (12 Items, 36 Traps, 12 Subgraphs) · report_seed.py</text>
+  <text x="565" y="544" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">seed_questions.py (17 Items, 51 Traps, 12 Subgraphs) · report_seed.py</text>
 
   <!-- Tests Package -->
   <rect x="30" y="360" width="250" height="215" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
   <rect x="30" y="360" width="250" height="32" rx="8" fill="#ca8a04"/>
   <text x="155" y="381" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">«package» tests/ (Pytest Suite)</text>
-  <text x="46" y="414" font-size="11" font-weight="700" fill="#713f12">9 Test Modules · 147 Passing Cases</text>
-  <text x="46" y="436" font-size="11" fill="#475569">• test_health.py / test_quiz.py</text>
-  <text x="46" y="456" font-size="11" fill="#475569">• test_diagnose.py (36 traps)</text>
-  <text x="46" y="476" font-size="11" fill="#475569">• test_reports.py / test_integration.py</text>
-  <text x="46" y="496" font-size="11" fill="#475569">• test_adversarial_backend.py</text>
-  <text x="46" y="516" font-size="11" fill="#475569">• test_frontend_DOM_integrity.py</text>
-  <text x="46" y="536" font-size="11" fill="#475569">• test_e2e_user_journey.py</text>
-  <text x="46" y="556" font-size="11" fill="#475569">• test_performance_sla.py</text>
+  <text x="46" y="414" font-size="11" font-weight="700" fill="#713f12">27 Test Modules · 356 Functions · 593 Passing</text>
+  <text x="46" y="436" font-size="11" fill="#475569">• test_quiz.py / test_diagnose.py / test_reports.py</text>
+  <text x="46" y="456" font-size="11" fill="#475569">• test_auth.py / test_cors.py / test_health.py</text>
+  <text x="46" y="476" font-size="11" fill="#475569">• test_workspace.py / test_workspace_guide*.py</text>
+  <text x="46" y="496" font-size="11" fill="#475569">• test_teaching_planner.py / test_retrieval.py</text>
+  <text x="46" y="516" font-size="11" fill="#475569">• test_adversarial_backend.py / test_empirical_stress.py</text>
+  <text x="46" y="536" font-size="11" fill="#475569">• test_e2e_frontend.py (111 node assertions)</text>
+  <text x="46" y="556" font-size="11" fill="#475569">• question_parser / document_understanding</text>
 
   <!-- Offline GraphRAG & Audit Package -->
   <rect x="840" y="80" width="250" height="495" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="2"/>
@@ -100,13 +99,13 @@
   <text x="965" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">«package» Offline Research &amp; Audit</text>
 
   <rect x="856" y="130" width="218" height="190" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
-  <text x="868" y="152" font-size="12" font-weight="700" fill="#581c87">graphrag（终）/</text>
+  <text x="868" y="152" font-size="12" font-weight="700" fill="#581c87">graphrag_final/</text>
   <text x="868" y="174" font-size="11" fill="#475569">• graphrag_pipeline.py (12-stage)</text>
   <text x="868" y="194" font-size="11" fill="#475569">• real_graph_engine.py (Neo4j)</text>
   <text x="868" y="214" font-size="11" fill="#475569">• ragas_evaluator.py (4 metrics)</text>
   <text x="868" y="234" font-size="11" fill="#475569">• final_systematic_report.csv</text>
   <text x="868" y="254" font-size="11" fill="#475569">• 12 MMLU Subject CSVs</text>
-  <text x="868" y="274" font-size="11" font-weight="700" fill="#6b21a8">  (n = 4,445 items evaluated)</text>
+  <text x="868" y="274" font-size="11" font-weight="700" fill="#6b21a8">  (n = 1,991 items evaluated)</text>
 
   <rect x="856" y="340" width="218" height="215" rx="6" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.5"/>
   <text x="868" y="362" font-size="12" font-weight="700" fill="#581c87">scripts/ (Verification &amp; Audit)</text>

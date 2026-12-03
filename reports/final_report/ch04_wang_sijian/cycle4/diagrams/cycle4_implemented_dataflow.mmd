@@ -1,0 +1,51 @@
+flowchart LR
+    subgraph Client["Browser / Local Clients"]
+        SPA["Main SPA\nfrontend/index.html + app.js\n(Note: ECharts CDN tag open)"]
+        PROTO["Cycle 4 Quiz Flow Prototype\ndynamic_quiz_flow.html + .js\n(Zero CDN; 5 explicit states)"]
+        CLI1["Pack Validator CLI\nscripts/validate_question_pack.py"]
+        CLI2["GraphRAG Prototype CLI\nscripts/run_graphrag_prototype.py"]
+    end
+
+    subgraph API["FastAPI Modular Monolith (backend/app/main.py — 9 REST Routes)"]
+        R_QUIZ["GET /api/quiz\nrouters/quiz.py"]
+        R_DIAG["POST /api/diagnose\nrouters/diagnose.py"]
+        R_REP["GET /api/reports/summary & /trend\nrouters/reports.py"]
+        R_AUTH["GET /api/auth/demo-users\nPOST /login & /register\nrouters/auth.py"]
+        R_HLTH["GET /api/health & /health/llm\nrouters/health.py"]
+    end
+
+    subgraph Services["Service Layer (backend/app/services/)"]
+        S_QUIZ["QuizService\nquiz_service.py"]
+        S_DIAG["DiagnosticService\n(optional quiz_repo injection)\ndiagnostic_service.py"]
+        S_PARSE["Question Pack Parser\nparse_question_pack_file()\nquestion_parser.py"]
+        S_GRAPH["BoundedGraphRetriever\n1-2 hop in-memory BFS\ngraphrag_prototype.py"]
+        S_REP["ReportService\nreport_service.py"]
+        S_AUTH["AuthService\nauth_service.py"]
+        S_LLM["probe_llm_connectivity()\nllm_diagnostics.py"]
+    end
+
+    subgraph Data["Checked-In Offline Data & Optional External Probe"]
+        SEED["SEED_QUESTIONS\nseed_questions.py\n(17 Q / 9 subj / 51 traps / 85 nodes)"]
+        PACK["JSON Question Packs\nsamples/valid_pack.json"]
+        CSV["MMLU Benchmark CSV\ngraphrag（终）/final_systematic_report.csv"]
+        QWEN["Optional DashScope Qwen API\n(only when QWEN_API_KEY set;\n4s timeout -> local fallback)"]
+    end
+
+    SPA -->|HTTP JSON| R_QUIZ
+    SPA -->|HTTP JSON| R_DIAG
+    SPA -->|HTTP JSON| R_REP
+    SPA -->|HTTP JSON| R_AUTH
+    PROTO -->|HTTP JSON or local fallback| R_QUIZ
+    PROTO -->|HTTP JSON or local fallback| R_DIAG
+
+    R_QUIZ --> S_QUIZ --> SEED
+    R_DIAG --> S_DIAG --> S_QUIZ
+    S_DIAG -.->|optional Socratic wording| QWEN
+    R_REP --> S_REP --> S_QUIZ
+    R_AUTH --> S_AUTH
+    R_HLTH --> S_LLM -.->|masked key probe| QWEN
+
+    CLI1 --> S_PARSE --> PACK
+    CLI1 -.->|--diagnose via quiz_repo injection| S_DIAG
+    CLI2 --> S_GRAPH --> SEED
+    CLI2 --> CSV

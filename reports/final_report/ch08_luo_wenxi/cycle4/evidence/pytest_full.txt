@@ -1,0 +1,71 @@
+........................................................................ [ 29%]
+........................................................................ [ 59%]
+........................................................................ [ 88%]
+............................                                             [100%]
+============================== warnings summary ===============================
+backend\app\models\auth.py:14
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:14: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    id: str = Field(..., description="Student matriculation ID or identifier", example="50106070")
+
+backend\app\models\auth.py:15
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:15: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    name: str = Field(..., description="Student full name", example="吴宇轩")
+
+backend\app\models\auth.py:16
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:16: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    role: str = Field(..., description="Academic role or program description", example="BSc BMIS · Project Manager")
+
+backend\app\models\auth.py:17
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:17: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    avatar: str = Field(..., description="Avatar character or icon", example="吴")
+
+backend\app\models\auth.py:18
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:18: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    preferred_subject: str = Field("law", description="Initial enrolled discipline", example="law")
+
+backend\app\models\auth.py:25
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:25: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    student_id: str = Field(..., description="Student ID or name", example="50106070")
+
+backend\app\models\auth.py:26
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:26: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    password: Optional[str] = Field(None, description="Access credential (optional in PoC demo)", example="123456")
+
+backend\app\models\auth.py:31
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:31: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    student_id: str = Field(..., description="Student ID", example="50106099")
+
+backend\app\models\auth.py:32
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:32: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    name: str = Field(..., description="Full student name", example="陈同学")
+
+backend\app\models\auth.py:33
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:33: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    preferred_subject: str = Field("se", description="Major discipline code", example="se")
+
+backend\app\models\auth.py:34
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:34: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    password: Optional[str] = Field(None, description="Password credential", example="123456")
+
+backend\app\models\auth.py:39
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:39: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    status: str = Field("ok", example="ok")
+
+backend\app\models\auth.py:40
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:40: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    message: str = Field("Login successful", example="Login successful")
+
+backend\app\models\auth.py:41
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:41: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    session_token: str = Field(..., example="sess_50106070_20261017")
+
+backend\app\models\auth.py:47
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:47: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    status: str = Field("ok", example="ok")
+
+backend\app\models\auth.py:48
+  D:\jc2001-cycle4-master\backend\app\models\auth.py:48: PydanticDeprecatedSince20: Using extra keyword arguments on `Field` is deprecated and will be removed. Use `json_schema_extra` instead. (Extra keys: 'example'). Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+    total: int = Field(..., example=11)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+244 passed, 16 warnings in 4.56s

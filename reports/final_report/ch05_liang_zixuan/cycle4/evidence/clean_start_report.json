@@ -1,0 +1,126 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "repo_root": "jc2001-cycle4-master",
+  "packages": {
+    "fastapi": "0.142.4",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.13.5",
+    "httpx": "0.28.1",
+    "pytest": "9.1.1"
+  },
+  "http_routes": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status_code": 200,
+      "elapsed_ms": 145.69
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status_code": 200,
+      "elapsed_ms": 6.08
+    },
+    {
+      "method": "GET",
+      "path": "/api/health/llm",
+      "status_code": 200,
+      "elapsed_ms": 4.42,
+      "llm_ok": false,
+      "llm_kind": "no_key"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz",
+      "status_code": 200,
+      "elapsed_ms": 6.32,
+      "question_count": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz?subject=law",
+      "status_code": 200,
+      "elapsed_ms": 5.61
+    },
+    {
+      "method": "GET",
+      "path": "/api/quiz?subject=unknown_dept",
+      "status_code": 200,
+      "elapsed_ms": 5.31
+    },
+    {
+      "method": "POST",
+      "path": "/api/diagnose",
+      "status_code": 200,
+      "elapsed_ms": 4.88,
+      "fallback_mode": true,
+      "radar_dimension": "trapDefense"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/summary",
+      "status_code": 200,
+      "elapsed_ms": 5.62
+    },
+    {
+      "method": "GET",
+      "path": "/api/reports/trend",
+      "status_code": 200,
+      "elapsed_ms": 5.44
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/demo-users",
+      "status_code": 200,
+      "elapsed_ms": 4.07
+    }
+  ],
+  "cli_checks": [
+    {
+      "command": "scripts/validate_question_pack.py reports/final_report/ch05_dong_siqin/cycle4/samples/valid_pack.json --diagnose law_1:A",
+      "returncode": 0,
+      "expected_rc": 0,
+      "passed": true,
+      "elapsed_ms": 805.06,
+      "stdout_head": [
+        "pack      : reports/final_report/ch05_dong_siqin/cycle4/samples/valid_pack.json",
+        "verdict   : OK",
+        "questions : 2 accepted",
+        "issues    : 0 error(s), 0 warning(s)"
+      ]
+    },
+    {
+      "command": "scripts/validate_question_pack.py reports/final_report/ch05_dong_siqin/cycle4/samples/invalid_pack.json",
+      "returncode": 1,
+      "expected_rc": 1,
+      "passed": true,
+      "elapsed_ms": 769.66,
+      "stdout_head": [
+        "pack      : reports/final_report/ch05_dong_siqin/cycle4/samples/invalid_pack.json",
+        "verdict   : REJECTED",
+        "questions : 0 accepted",
+        "issues    : 12 error(s), 1 warning(s)"
+      ]
+    },
+    {
+      "command": "scripts/run_graphrag_prototype.py --demo --json",
+      "returncode": 0,
+      "expected_rc": 0,
+      "passed": true,
+      "elapsed_ms": 730.45,
+      "stdout_head": [
+        "{",
+        "  \"graph_stats\": {",
+        "    \"questions\": 17,",
+        "    \"subjects\": ["
+      ]
+    }
+  ],
+  "hygiene": {
+    "tracked_or_present_zip_archives": [],
+    "dotenv_present_at_root": [],
+    "main_spa_has_external_cdn_echarts_gap": true
+  },
+  "overall_pass": true
+}

@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    participant Caller as Browser SPA or CLI (--diagnose)
+    participant Parser as question_parser.py (CLI path only)
+    participant Router as POST /api/diagnose (routers/diagnose.py)
+    participant Service as DiagnosticService (diagnostic_service.py)
+    participant Repo as QuizService (SEED_QUESTIONS or injected pack)
+    participant LLM as Optional DashScope Qwen API
+
+    alt Offline Pack Ingestion & Diagnosis (CLI path)
+        Caller->>Parser: parse_question_pack_file(path)
+        Parser-->>Caller: ParseResult(ok, questions, issues)
+        Note over Caller,Service: If ok=True, builds QuizService(questions) and injects quiz_repo
+        Caller->>Service: diagnose_answer(DiagnoseRequest)
+    else Live Web Console Path
+        Caller->>Router: POST /api/diagnose {question_id, selected_key}
+        Router->>Service: diagnose_answer(req)
+    end
+
+    Service->>Repo: get_question_by_id(req.question_id)
+    alt Question not found
+        Service-->>Caller: HTTP 200 DiagnoseResponse (fallback_mode=true, trap_id="trap_fallback")
+    else Question found & option is correct
+        Service-->>Caller: HTTP 200 DiagnoseResponse (is_correct=true, explanation)
+    else Question found & distractor chosen
+        Note over Service: Resolves TrapDetail from question.traps[option.trap_id]
+        alt QWEN_API_KEY configured
+            Service->>LLM: POST DashScope (4.0s timeout)
+            alt HTTP 200 response
+                LLM-->>Service: Socratic prompt wording
+                Service-->>Caller: DiagnoseResponse (fallback_mode=false)
+            else Timeout / HTTP error
+                Service-->>Caller: DiagnoseResponse (curated prompt, fallback_mode=true)
+            end
+        else No QWEN_API_KEY (default offline grading mode)
+            Service-->>Caller: DiagnoseResponse (curated TrapDetail + socratic_prompt, fallback_mode=true)
+        end
+    end

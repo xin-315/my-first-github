@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580" font-family="'Segoe UI', Arial, sans-serif">
   <rect width="1100" height="580" fill="#0f172a" rx="12" stroke="#334155" stroke-width="2"/>
-  <text x="550" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#f8fafc">Figure 5.3: Split-Screen Trap Drawer Architecture (60% Question Stem + 40% 5-Layer Diagnostic Drawer)</text>
   <text x="550" y="54" text-anchor="middle" font-size="12" fill="#94a3b8">Preserves original question context (Principle P1 &amp; P2) while progressively disclosing structured misconception diagnostics</text>
 
   <!-- Left 60% Question Workspace -->

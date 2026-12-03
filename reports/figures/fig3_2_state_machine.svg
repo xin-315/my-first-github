@@ -5,7 +5,6 @@
     </marker>
   </defs>
   <rect width="920" height="460" fill="#ffffff"/>
-  <text x="460" y="28" font-size="15.5" font-weight="bold" text-anchor="middle" fill="#0f172a">Figure 3.2: UML State Machine Diagram — Question Answering &amp; Misconception Diagnosis Lifecycle</text>
   <circle cx="45" cy="125" r="11" fill="#0f172a"/>
   <line x1="56" y1="125" x2="105" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
   <rect x="108" y="95" width="150" height="60" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
