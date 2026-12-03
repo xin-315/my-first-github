@@ -4,15 +4,15 @@
 
 The JC2001 group project specification requires each submission to include a group workload profile in which every member records their effort relative to the rest of the team, using the relative-effort scale supplied in the course template. The scale admits exactly three forms: `0%`, meaning equal to teammates; `+X%`, meaning more than teammates by X per cent; and `-X%`, meaning less than teammates by X per cent, where X is drawn from the permitted values of 10, 25, 50 or 100. The profile is not a mark allocation and does not require the recorded values to sum to a fixed total; it is a declaration of relative contribution that every member signs.
 
-Group 5 recorded a uniform profile. All eleven members returned `0%`, which is the convention agreed at the final review: the team judged that the work had been divided by ownership of components rather than by volume, and that no member could be shown to have carried materially more or less than the team average. The uniform profile is also the one the evidence supports most conservatively, since the alternative would have required the team to defend a quantitative difference between contributions that no member claimed.
+Nine of the eleven members returned `0%`. That is the convention agreed at the final review: the work had been divided by ownership of components rather than by volume, and no member outside the two recorded below could be shown to have carried materially more or less than the team average. The two exceptions record a transfer of declared contribution agreed between the members concerned after that review, in which Wu Yuxuan assigned half of his own recorded share to Zhang Zijian. In the terms of the scale this moves the recipient from `0%` to `+50%`, half again the team average, and the donor from `0%` to `-50%`, half of it. The arithmetic of the profile is unchanged by the transfer: with par at 100, the nine remaining members contribute 900, the donor 50 and the recipient 150, giving 1,100 over eleven members, that is, a mean of exactly 100.
 
 **Table A.1: Relative effort declaration for all eleven group members.**
 
 | Member Name | Student ID | Project Role | Relative Effort |
 | :-- | :-: | :-- | :-: |
-| Wu Yuxuan | 50106070 | Project Manager and Team Lead | 0% |
+| Wu Yuxuan | 50106070 | Project Manager and Team Lead | -50% |
 | Lin Yongtong | 50106038 | Lead Business Analyst | 0% |
-| Zhang Zijian | 50106035 | Business Analyst | 0% |
+| Zhang Zijian | 50106035 | Business Analyst | +50% |
 | Xie Weixin | 50106034 | Quality Assurance and Report Lead | 0% |
 | Wang Sijian | 50106045 | Software Architect | 0% |
 | Jiang Hao | 50106065 | Proof-of-Concept Lead Developer | 0% |
@@ -44,7 +44,7 @@ Beyond the relative-effort declaration, the specification asks each member to be
 
 ## A.3 Declaration
 
-Every member of Group 5 has reviewed Table A.1 and Table A.2 and accepts the profile recorded in them. Every member signs the printed copy of this declaration that accompanies submission, in the form required by the course template.
+Every member of Group 5 has reviewed Table A.1, including its two non-zero entries, and Table A.2, and accepts the profile recorded in them. Every member signs the printed copy of this declaration that accompanies submission, in the form required by the course template.
 
 The declaration is signed on the printed copy that accompanies submission. Table A.3 is the signature block for that copy.
 

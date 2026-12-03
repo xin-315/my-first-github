@@ -788,10 +788,10 @@ def markdown_to_latex_body(md_text: str, png_map: dict[str, dict], skip_front_ma
             # Headings
             if level == 1:
                 if title_raw.startswith("Appendix "):
-                    if title_raw.startswith("Appendix A"):
-                        out.append(r"\clearpage")
-                    else:
-                        out.append(r"\vspace{8pt}")
+                    # Flush any pending float from the preceding appendix. Without this a
+                    # table belonging to Appendix A can be placed after the Appendix B
+                    # heading, because floats are positioned by LaTeX, not by document order.
+                    out.append(r"\clearpage")
                     # Reset float counters and re-letter them so that appendix
                     # tables/figures number as A.1, B.1 rather than 7.1.
                     _apx = title_raw.split()[1].rstrip(":") if len(title_raw.split()) > 1 else "A"
