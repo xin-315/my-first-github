@@ -101,6 +101,13 @@
 \renewcommand{\bottomfraction}{0.75}
 \renewcommand{\textfraction}{0.08}
 \renewcommand{\floatpagefraction}{0.72}
+% A float that ends up alone on its own page must sit at the top of that page,
+% not in the middle. LaTeX's default (0pt plus 1fil) centres it vertically.
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 \begin{document}
 
