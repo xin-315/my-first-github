@@ -27,6 +27,9 @@ class Element {
   appendChild(child) { this.children.push(child); }
   append(child) { this.children.push(child); }
   prepend(child) { this.children.unshift(child); }
+  querySelector() { return null; }
+  querySelectorAll() { return []; }
+  setAttribute() {}
   after() {}
   replaceChildren() { this.children = []; }
   focus() {}
@@ -55,6 +58,7 @@ function setup(saved = {}) {
       addEventListener() {},
       dispatchEvent() {},
       getElementById: element,
+      documentElement: element("documentElement"),
       createElement: () => new Element(),
       querySelector: element,
       body: element("body"),
@@ -73,11 +77,9 @@ function setup(saved = {}) {
   vm.runInContext(source, context);
   run('state.currentSubject = "se"; loadQuestion();');
   return {
-    run, element, pending, timers,
-    answer: () => run(`handleSelectOption(
-      getCurrentQuestion().options.find(option => option.isCorrect),
-      document.getElementById("options-container").children.find(card =>
-        card.dataset.key === getCurrentQuestion().options.find(option => option.isCorrect).key),
+    run, element, pending, timers, storage,
+    answer: (correct = true) => run(`handleSelectOption(
+      getCurrentQuestion().options.find(option => option.isCorrect === ${correct}),
       getCurrentQuestion())`),
     expire: () => { for (const callback of [...timers.values()]) callback(); }
   };
@@ -163,14 +165,16 @@ test("switching questions discards a diagnosis that arrives after cancellation",
   assert.equal(h.element("diagnostic-drawer").innerHTML, "");
 });
 
-test("resetting the same question discards an old failed request without fallback", async () => {
+test("revisiting an answered question keeps its saved feedback and discards a late failure", async () => {
   const h = setup();
   const answer = h.answer();
   h.run("loadQuestion();");
+  const savedFeedback = h.element("diagnostic-drawer").innerHTML;
   h.pending[0].reject(new Error("old network failure"));
   await answer;
-  assert.equal(h.element("diagnostic-drawer").innerHTML, "");
-  assert.equal(h.run("state.hasAnswered"), false);
+  assert.match(savedFeedback, /离线/);
+  assert.equal(h.element("diagnostic-drawer").innerHTML, savedFeedback);
+  assert.equal(h.run("state.hasAnswered"), true);
 });
 
 test("switching during response body parsing also discards stale diagnosis", async () => {
@@ -180,7 +184,7 @@ test("switching during response body parsing also discards stale diagnosis", asy
   const answer = h.answer();
   h.pending[0].resolve({ ok: true, json: () => body });
   await Promise.resolve();
-  h.run("loadQuestion();");
+  h.run("state.currentQIndex = 1; loadQuestion();");
   release({ is_correct: true });
   await answer;
   assert.equal(h.element("diagnostic-drawer").innerHTML, "");
@@ -209,22 +213,74 @@ test("diagnosis timeout uses local feedback and reset permits another attempt", 
   await answer;
   assert.equal(h.element("diagnostic-drawer").className, "diagnostic-drawer success");
   assert.match(h.element("diagnostic-drawer").innerHTML, /离线/);
-  h.run("loadQuestion();");
+  await h.run("restartPractice();");
+  assert.equal(h.element("practice-progress-bar").value, 0);
+  assert.equal(h.run("state.practiceRounds[0].attempts.length"), 1);
   const retry = h.answer();
   respond(h.pending[1], { is_correct: true });
   await retry;
   assert.equal(h.timers.size, 0);
 });
 
-test("report notice does not fetch fixture statistics and survives language changes", () => {
+test("an untouched round has no fabricated statistics or report requests", () => {
   const h = setup();
   for (const lang of ["zh", "en", "zh"]) {
-    h.run(`state.lang = window.SiteI18n.setLanguage("${lang}"); renderReportNotice();`);
-    assert.match(h.element("report-provenance-text").textContent,
-      lang === "zh" ? /尚未关联个人学习记录/ : /no linked personal learning records/);
-    assert.doesNotMatch(h.element("report-provenance-text").textContent, /86\.5|77\.8|18 题/);
+    h.run(`state.lang = window.SiteI18n.setLanguage("${lang}"); renderPracticeReport();`);
+    assert.match(h.element("practice-report-content").textContent,
+      lang === "zh" ? /还没有作答记录/ : /There are no answers/);
   }
   assert.equal(h.pending.length, 0);
+});
+
+test("a wrong answer is saved before diagnosis and survives reload, language change, and a new round", async () => {
+  const h = setup();
+  const answer = h.answer(false);
+  assert.equal(h.element("practice-progress-bar").value, 5);
+  const reloaded = setup(Object.fromEntries(h.storage));
+  reloaded.run('applyLanguage("en"); renderPracticeReport();');
+  assert.equal(reloaded.element("practice-progress-bar").value, 5);
+  assert.equal(reloaded.run("state.hasAnswered"), true);
+  assert.equal(reloaded.element("options-container").children[0].classes.has("wrong"), true);
+  assert.match(reloaded.element("practice-report-content").innerHTML, /Scrum|Waterfall/);
+  assert.match(reloaded.element("practice-report-content").innerHTML, /Your answer: A ·/);
+  assert.equal(reloaded.pending.length, 0);
+  await reloaded.run("restartPractice()");
+  assert.equal(reloaded.element("practice-progress-bar").value, 0);
+  reloaded.run("state.reportRound = 1; renderPracticeReport()");
+  assert.match(reloaded.element("practice-report-content").innerHTML, /ended before completion/);
+  assert.match(reloaded.element("practice-report-content").innerHTML, /Your answer: A ·/);
+  respond(h.pending[0], { is_correct: false });
+  await answer;
+});
+
+test("question IDs and choice keys are stable across languages for the whole bank", () => {
+  const h = setup();
+  assert.equal(h.run(`practiceBank.every(({ id, subject, index }) => {
+    const zh = DB_ZH[subject].questions[index];
+    const en = DB_EN[subject].questions[index];
+    return en.id === id && en.options.every((option, index) =>
+      option.key === zh.options[index].key && option.isCorrect === zh.options[index].isCorrect);
+  })`), true);
+});
+
+test("all accounts use the fixed bank and a queued answer only changes its owner's report", async () => {
+  const h = setup();
+  h.run(`window.enter = (id, name) => applyStudentProfile({ id, name, major: "CS", is_demo: false, workspace_type: "personal" });
+    window.enter("henry", "Henry");
+    window.bankIds = activePracticeRound().questionIds.join(",");
+    window.navigator = { locks: { request(name, operation) {
+      return new Promise(resolve => { window.commitAnswer = () => resolve(operation()); });
+    } } };`);
+  const answer = h.answer();
+  h.run('window.enter("jimmy", "Jimmy"); window.commitAnswer(); renderPracticeReport();');
+  await answer;
+  assert.equal(h.run("activePracticeRound().questionIds.join(',') === window.bankIds"), true);
+  assert.equal(h.run("activePracticeRound().attempts.length"), 0);
+  assert.equal(h.pending.length, 0);
+  h.run('window.enter("henry", "Henry")');
+  assert.equal(h.run("activePracticeRound().attempts.length"), 1);
+  h.run("applyStudentProfile(getDemoStudents()[0])");
+  assert.equal(h.run("activePracticeRound().attempts.length"), 0);
 });
 
 test("question navigation does not claim an unrecorded daily practice total", () => {

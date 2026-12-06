@@ -1192,7 +1192,7 @@ const DB_EN = {
     badge: "Honours Core",
     questions: [
       {
-        id: "econ_1",
+        id: "econ_ovb",
         difficulty: "★★★★☆",
         tag: "Econometrics · Gauss-Markov Theorem & OLS Omitted Variable Bias",
         stem: "When estimating a Mincer earnings equation via Ordinary Least Squares (OLS), the true model includes unobserved innate ability. If ability is omitted and positively correlated with schooling, which property of the OLS estimator for returns to schooling is violated?",
@@ -1586,6 +1586,168 @@ const DB_EN = {
   }
 };
 
+// Translated entries keep the source item's ID, option letters and trap bindings.
+function localizedQuizItem(source, { tag, stem, options, explanation, traps, graph, prompt }) {
+  return {
+    ...source,
+    tag, stem, explanation,
+    options: source.options.map((option, index) => ({ ...option, text: options[index] })),
+    traps: Object.fromEntries(Object.entries(source.traps).map(([id, trap], index) => {
+      const [title, desc, prereq] = traps[index];
+      return [id, { ...trap, title, desc, prereq }];
+    })),
+    graph: {
+      ...source.graph,
+      title: graph.title,
+      nodes: source.graph.nodes.map((node, index) => ({ ...node, label: graph.nodes[index] })),
+      edges: source.graph.edges.map((edge, index) => ({ ...edge, label: graph.edges[index] }))
+    },
+    socraticPrompt: prompt
+  };
+}
+
+const englishQuizAdditions = {
+  law_2: {
+    tag: "Property law · Good-faith acquisition of movable property",
+    stem: "A lends a DSLR camera to B. B sells and delivers it to C, who has no reason to suspect the sale is unauthorized, at its fair market value of CNY 12,000. A discovers the sale a week later and demands the camera back. Which statement is correct?",
+    options: [
+      "Because B lacked authority to dispose of the camera, the sale contract was void from the start and C obtained no title.",
+      "C acquired title in good faith under the Civil Code, so A cannot demand the camera back from C.",
+      "Because the camera was lent rather than lost, C must pay A reasonable compensation to keep it.",
+      "Good-faith acquisition applies only to real estate. C needs A to ratify the sale before acquiring title."
+    ],
+    explanation: "Article 311 protects a good-faith buyer who pays a reasonable price and takes delivery. C satisfies these conditions. A can seek compensation from B.",
+    traps: [
+      ["Confusing lack of authority with invalidity", "A seller's lack of authority to dispose of the item does not by itself invalidate the sale contract.", "Separate the sale contract from the transfer of title."],
+      ["Applying the lost-property rule to a loan", "A voluntarily entrusted the camera to B. The special rule for reclaiming lost property does not apply.", "Distinguish voluntarily entrusted property from lost property."],
+      ["Limiting good-faith acquisition to real estate", "The rule can also apply to movable property, where delivery is the relevant step.", "Compare delivery of movable property with registration of real estate."]
+    ],
+    graph: { title: "Good-faith acquisition under Article 311", nodes: ["Good-faith acquisition", "Good faith, reasonable price, delivery", "Risk of entrusting goods", "Trap: sale is void", "Trap: lost-property rule"], edges: ["Legal conditions", "Why recovery is barred", "Contract vs title", "Lost vs entrusted"] },
+    prompt: "Who was in a better position to avoid the loss, A or C? Why might the law protect C?"
+  },
+  law_3: {
+    tag: "Agency law · Apparent authority",
+    stem: "A software company dismisses sales executive Zhang but fails to recover its contract seal and signed blank authorizations. The next day Zhang uses them to sign a CNY 800,000 server rental on the company's behalf. The provider exercised reasonable care and did not know about the dismissal. Which statement is correct?",
+    options: [
+      "The contract was void from the start because Zhang had lost authority, and the company bears no liability.",
+      "Apparent authority makes the contract binding on the company, which must perform its payment obligations.",
+      "The contract depends on ratification and lapses if the company does not ratify it within 30 days.",
+      "Apparent authority applies only if the provider proves that executives intended to defraud it."
+    ],
+    explanation: "Article 172 can make an act binding when the counterparty reasonably believes the actor is authorized. Here the unrecovered seal and authorizations created that appearance.",
+    traps: [
+      ["Looking only at actual authority", "Ending actual authority does not preclude apparent authority when a counterparty reasonably relies on the appearance of authority.", "Review reasonable reliance and the appearance of authority."],
+      ["Confusing apparent authority with ratification", "If apparent authority applies, the company cannot avoid a binding contract by refusing to ratify it.", "Compare apparent authority with unauthorized agency subject to ratification."],
+      ["Requiring deliberate fraud", "Negligent handling of a seal or authorization can create an appearance attributable to the company.", "Distinguish attributable conduct from intent to defraud."]
+    ],
+    graph: { title: "Apparent authority under Article 172", nodes: ["Apparent authority", "Appearance attributable to the company", "Reasonable reliance", "Trap: automatically void", "Trap: fraud is required"], edges: ["Appearance of authority", "Reliance", "Actual vs apparent authority", "Negligence vs intent"] },
+    prompt: "What evidence would a careful supplier have available to check Zhang's authority?"
+  },
+  cs_3: {
+    tag: "Virtual memory · TLB lookup and page faults",
+    stem: "A processor executes a load in a system with multilevel page tables. Which statement correctly describes the TLB, page table and page fault handling?",
+    options: [
+      "On a TLB hit, the processor obtains the physical address without walking the multilevel page table in memory.",
+      "A TLB miss always causes the MMU to immediately report a page fault to the OS.",
+      "After the OS handles a page fault, execution resumes at the next instruction rather than retrying the faulting load.",
+      "If the page table entry is valid and the TLB misses, the page must have been swapped out."
+    ],
+    explanation: "The TLB caches translations. A miss can be resolved by a page table walk when the page is present. After a recoverable page fault, the faulting instruction is retried.",
+    traps: [
+      ["Treating a TLB miss as a page fault", "A cache miss only means the translation was not cached. A page table walk may find a present entry.", "Compare TLB cache entries and page table presence bits."],
+      ["Skipping the faulting instruction", "The load did not finish. Returning to the next instruction would skip the load.", "Review where execution resumes after a recoverable fault."],
+      ["Reversing the present bit", "A valid, present entry can exist in the page table even when the TLB lacks that translation.", "Review valid and present bits in page table entries."]
+    ],
+    graph: { title: "TLB lookup and page fault handling", nodes: ["Virtual address translation", "TLB hit: cached translation", "TLB miss: page table walk", "Trap: miss means page fault", "Trap: return to PC+4"], edges: ["Fast path", "Page table lookup", "Cache vs page table", "Fault return behavior"] },
+    prompt: "If a translation is missing from the cache, where can the processor look before involving the operating system?"
+  },
+  econ_1: {
+    tag: "OLS assumptions · Multicollinearity",
+    stem: "In a multiple regression of Y on X₁ and X₂, the two regressors are strongly but not perfectly collinear. Under the other standard Gauss–Markov assumptions, which statement about OLS is correct?",
+    options: [
+      "OLS becomes biased and can no longer estimate the true parameters on average.",
+      "The Gauss–Markov theorem no longer applies, so OLS loses its BLUE property.",
+      "OLS remains unbiased and BLUE, but inflated standard errors reduce the power of individual t-tests.",
+      "The model's R² necessarily falls close to zero."
+    ],
+    explanation: "Imperfect multicollinearity leaves the model identified. With the other assumptions satisfied, OLS is still BLUE. High correlation between regressors can inflate coefficient variances without lowering the overall R².",
+    traps: [
+      ["Confusing imprecision with bias", "Greater sampling variance does not move an unbiased estimator away from the true value on average.", "Review the zero conditional mean assumption E(u|X) = 0."],
+      ["Assuming that BLUE requires small variance", "OLS can still have the lowest variance among linear unbiased estimators even when that variance is large.", "Review the full-rank condition and the Gauss–Markov theorem."],
+      ["Equating weak individual tests with weak fit", "The overall R² can stay high even when individual coefficients are estimated imprecisely.", "Compare the overall F-test with individual t-tests."]
+    ],
+    graph: { title: "Effects of multicollinearity", nodes: ["Multicollinearity", "Zero conditional mean", "OLS remains BLUE", "Trap: assumes bias", "Trap: expects R² to drop"], edges: ["Unbiasedness", "Minimum variance", "Bias vs variance", "Fit vs individual tests"] },
+    prompt: "Does correlation between regressors shift the average coefficient estimate or mainly increase its variation across samples?"
+  },
+  econ_2: {
+    tag: "Causal inference · Instrumental variables and weak instruments",
+    stem: "Unobserved ability makes years of schooling endogenous in a log-wage regression. A researcher proposes distance to the nearest university as an instrument for schooling. Which statement is correct?",
+    options: [
+      "Distance must predict schooling, be exogenous, and have no direct effect on wages.",
+      "Even with a first-stage F-statistic of 2.8, 2SLS is unbiased and efficient simply because the sample is large.",
+      "With one instrument and one endogenous regressor, a Sargan–Hansen test can establish instrument exogeneity.",
+      "A valid instrument must have a direct, strong causal effect on log wages."
+    ],
+    explanation: "A valid instrument is relevant and exogenous and influences the outcome only through the endogenous regressor. A weak first stage undermines conventional inference, and exact identification leaves no overidentifying restriction to test.",
+    traps: [
+      ["Assuming a large sample fixes a weak instrument", "Weak instrument relevance can undermine the usual 2SLS approximations and inference.", "Review first-stage strength and weak-instrument diagnostics."],
+      ["Testing overidentifying restrictions in an exactly identified model", "An overidentification test needs more instruments than endogenous regressors.", "Review identification and test degrees of freedom."],
+      ["Reversing the exclusion restriction", "A direct effect of distance on wages would undermine the proposed causal design.", "Trace the causal paths from the instrument to the outcome."]
+    ],
+    graph: { title: "Instrumental variable identification", nodes: ["2SLS identification", "Exogeneity and exclusion", "First-stage relevance", "Trap: weak instrument", "Trap: testing exact identification"], edges: ["Causal assumptions", "Instrument strength", "Weak-instrument risks", "Test degrees of freedom"] },
+    prompt: "If university proximity also gives people access to higher-paying city jobs, which instrument condition is threatened?"
+  },
+  econ_3: {
+    tag: "OLS assumptions · Heteroskedasticity and robust inference",
+    stem: "The variance of the error in a household spending regression increases with income. Which statement correctly describes heteroskedasticity and how to address it, assuming exogeneity?",
+    options: [
+      "OLS coefficients become biased and inconsistent solely because the error variance varies.",
+      "White's test requires the researcher to specify the exact form of the variance function in advance.",
+      "OLS coefficients remain unbiased and consistent, but conventional standard errors can be wrong. Use heteroskedasticity-robust standard errors for inference.",
+      "Weighted least squares always outperforms OLS with robust standard errors regardless of how weights are chosen."
+    ],
+    explanation: "Under exogeneity, heteroskedasticity changes the variance of OLS without causing coefficient bias. White's test does not require a predetermined variance function. Robust standard errors allow inference without imposing constant variance.",
+    traps: [
+      ["Confusing efficiency with unbiasedness", "Changing conditional error variance does not change the conditional mean of the error.", "Compare exogeneity with homoskedasticity."],
+      ["Assuming White's test needs a variance model", "White's auxiliary regression uses squared residuals and terms derived from the regressors.", "Review the construction of White's test."],
+      ["Assuming weighted least squares always improves inference", "Efficiency gains depend on how well the weights represent the variance structure.", "Compare weighted estimation with robust covariance estimation."]
+    ],
+    graph: { title: "Heteroskedasticity and robust inference", nodes: ["Heteroskedastic errors", "OLS coefficient properties", "Robust standard errors", "Trap: assumes biased coefficients", "Trap: trusts arbitrary weights"], edges: ["Role of exogeneity", "Robust inference", "Bias vs efficiency", "Variance model assumptions"] },
+    prompt: "When prediction errors spread out as income rises, what changes about your uncertainty in the coefficient estimates?"
+  }
+};
+
+for (const [subject, group] of Object.entries(DB_ZH)) {
+  for (const question of group.questions) {
+    const translation = englishQuizAdditions[question.id];
+    if (translation) DB_EN[subject].questions.push(localizedQuizItem(question, translation));
+  }
+}
+
+DB_ZH.econ.questions.push(localizedQuizItem(DB_EN.econ.questions.find(question => question.id === "econ_ovb"), {
+  tag: "计量经济学 · OLS 与遗漏变量偏误",
+  stem: "用普通最小二乘法（OLS）估计教育年限对收入的影响。真实模型中个人能力对收入有正向影响，但能力未被纳入回归，且与教育年限正相关。此时对教育回报的 OLS 估计会怎样？",
+  options: [
+    "OLS 仍无偏且一致，只是标准误被低估。",
+    "零条件均值假定 E(u|X)=0 被破坏，产生正向遗漏变量偏误。",
+    "这只是异方差，OLS 仍然是最佳线性无偏估计量。",
+    "解释变量之间存在完全共线性，无法计算 OLS。"
+  ],
+  explanation: "被遗漏的能力进入误差项。如果能力提高收入且与教育年限正相关，教育年限就会与误差项正相关，从而高估教育回报。",
+  traps: [
+    ["混淆无偏性与估计精度", "遗漏与解释变量相关的因素会使估计产生系统性偏差。", "复习零条件均值假定。"],
+    ["混淆异方差和内生性", "异方差涉及误差项的条件方差。本题涉及解释变量与误差项相关。", "区分条件均值和条件方差。"],
+    ["把遗漏变量当作共线性", "共线性描述模型中已纳入的解释变量之间的线性关系。", "复习满秩条件与多重共线性。"]
+  ],
+  graph: { title: "遗漏变量偏误", nodes: ["遗漏变量偏误", "零条件均值假定被破坏", "个人能力与受教育年限相关", "误区：只影响精度", "误区：当作异方差"], edges: ["偏误机制", "遗漏因素", "无偏性与精度", "均值与方差"] },
+  prompt: "如果能力更高的人往往受教育更久，也更容易获得高工资，那回归结果会把多少能力的影响算到教育头上？"
+}));
+
+for (const [subject, group] of Object.entries(DB_ZH)) {
+  const englishById = new Map(DB_EN[subject].questions.map(question => [question.id, question]));
+  DB_EN[subject].questions = group.questions.map(question => englishById.get(question.id));
+}
+
 // 当前题库指针 (动态绑定语言)
 let DB = window.SiteI18n.language === "zh" ? DB_ZH : DB_EN;
 
@@ -1633,7 +1795,69 @@ function createRequestScope(timeoutMs = 10000) {
 }
 
 const diagnosisRequests = createRequestScope();
-const reportRequests = createRequestScope();
+const PRACTICE_STORAGE_KEY = "smartstudy_practice_rounds_v1";
+const practiceBank = Object.entries(DB_ZH).flatMap(([subject, group]) =>
+  group.questions.map((question, index) => ({ id: question.id, subject, index }))
+);
+
+function practiceStorageKey() {
+  const student = state.currentUser;
+  return student?.is_demo === false || student?.workspace_type === "personal"
+    ? `${PRACTICE_STORAGE_KEY}:${encodeURIComponent(student.id)}`
+    : PRACTICE_STORAGE_KEY;
+}
+
+function newPracticeRound(number) {
+  return { number, questionIds: practiceBank.map(item => item.id), attempts: [] };
+}
+
+function savedPracticeRounds(key = practiceStorageKey()) {
+  const raw = localStorage.getItem(key);
+  if (raw === null) return [newPracticeRound(1)];
+  const rounds = JSON.parse(raw);
+  if (!Array.isArray(rounds) || !rounds.length || rounds.some(round =>
+    !Number.isInteger(round.number) || !Array.isArray(round.questionIds) || !Array.isArray(round.attempts)
+  )) throw new Error("Invalid practice records");
+  return rounds;
+}
+
+function readPracticeRounds() {
+  try {
+    return savedPracticeRounds();
+  } catch {
+    state.practiceSaveFailed = true;
+    return [newPracticeRound(1)];
+  }
+}
+
+function changePracticeRounds(change) {
+  const key = practiceStorageKey(), revision = state.accountRevision;
+  const update = () => {
+    try {
+      const rounds = savedPracticeRounds(key);
+      const changed = change(rounds, rounds[rounds.length - 1]);
+      if (changed) localStorage.setItem(key, JSON.stringify(rounds));
+      if (revision === state.accountRevision) {
+        state.practiceRounds = rounds;
+        state.practiceSaveFailed = false;
+      }
+      return changed;
+    } catch {
+      if (revision === state.accountRevision) state.practiceSaveFailed = true;
+      return false;
+    }
+  };
+  const locks = window.navigator?.locks;
+  return locks ? locks.request(key, update) : update();
+}
+
+function activePracticeRound() {
+  return state.practiceRounds[state.practiceRounds.length - 1];
+}
+
+function practicePercent(answered, total) {
+  return total ? Math.floor(answered / total * 100) : 0;
+}
 
 // =============================================================================
 // 全局状态机 (Global State)
@@ -1667,6 +1891,9 @@ const state = {
   activeTab: "home",
   theme: localStorage.getItem("smartstudy_theme") || "light",
   hasAnswered: false,
+  reportRound: null,
+  practiceSaveFailed: false,
+  accountRevision: 0,
 
   // AI 大模型与知识图谱接口配置
   apiConfig: {
@@ -1679,6 +1906,7 @@ const state = {
     gateEnabled: localStorage.getItem("smartstudy_gate") !== "false"
   }
 };
+state.practiceRounds = readPracticeRounds();
 
 // =============================================================================
 // DOM 加载与初始化
@@ -1692,11 +1920,15 @@ document.addEventListener("DOMContentLoaded", () => {
   initWorkspaceHome();
   initApiModal();
   initSubjectSelector();
+  const firstUnanswered = DB[state.currentSubject].questions.findIndex(question =>
+    !activePracticeRound().attempts.some(attempt => attempt.questionId === question.id));
+  state.currentQIndex = Math.max(0, firstUnanswered);
   loadQuestion();
   renderGraph();
   initSocraticChat();
   checkBackendHealth();
   initAuthPortal();
+  initSuggestionBox();
   initI18n();
   // 特性 002: 现代 AI 视觉与极客交互体系
   initSpotlightCards();
@@ -1706,9 +1938,78 @@ document.addEventListener("DOMContentLoaded", () => {
   if (publicId) window.openPublicStudyProfile?.(publicId);
 });
 
+window.addEventListener("storage", event => {
+  if (event.key !== practiceStorageKey() && event.key !== null) return;
+  state.practiceSaveFailed = false;
+  state.practiceRounds = readPracticeRounds();
+  loadQuestion();
+  if (state.activeTab === "report") renderPracticeReport();
+});
+
 // =============================================================================
 // 产品介绍门户与学生档案登录控制器 (Landing & Auth Portal Controller)
 // =============================================================================
+function initSuggestionBox() {
+  const openButton = document.getElementById("suggestion-open");
+  const dialog = document.getElementById("suggestion-dialog");
+  const form = document.getElementById("suggestion-form");
+  const field = document.getElementById("suggestion-message");
+  const status = document.getElementById("suggestion-status");
+  const submit = document.getElementById("suggestion-submit");
+  const requests = createRequestScope();
+  let draft = null;
+
+  function setStatus(message, state = "") {
+    status.dataset.state = state;
+    status.dataset.i18n = `suggestion.${message}`;
+    status.textContent = siteText(status.dataset.i18n);
+  }
+
+  openButton.addEventListener("click", () => dialog.showModal());
+  document.getElementById("suggestion-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => openButton.focus());
+  field.addEventListener("input", () => {
+    delete status.dataset.i18n;
+    status.textContent = "";
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const message = field.value.trim();
+    if (!message) {
+      setStatus("empty", "error");
+      field.focus();
+      return;
+    }
+
+    submit.disabled = true;
+    field.readOnly = true;
+    setStatus("sending");
+    const request = requests.start();
+    try {
+      // Reuse the submission ID if a retry follows a lost response.
+      if (draft?.message !== message) draft = { id: crypto.randomUUID(), message };
+      const response = await fetch(`${API_BASE}/api/suggestions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(draft),
+        signal: request.signal
+      });
+      if (response.status !== 204) throw new Error("Suggestion was not confirmed");
+      form.reset();
+      draft = null;
+      setStatus("saved");
+    } catch {
+      setStatus("failed", "error");
+    } finally {
+      request.finish();
+      field.readOnly = false;
+      submit.disabled = false;
+    }
+  });
+}
+
 const DEMO_STUDENTS_CONFIG = {
   en: [{ id: "50106070", name: "Yuxuan Wu", role: "Sample · Group Leader", avatar: "YW", subject: "se", subjectLabel: "Software Engineering" }],
   zh: [{ id: "50106070", name: "吴宇轩", role: "样板档案 · 课题组组长", avatar: "吴", subject: "se", subjectLabel: "软件工程" }]
@@ -1777,6 +2078,7 @@ function applyStudentProfile(student) {
   student = resolveStudentProfile(student);
   if (!student) return;
   state.currentUser = student;
+  resetPracticeForAccount(student.subject || student.preferred_subject || "se");
 
   const nameEl = document.getElementById("current-user-name");
   const avatarEl = document.getElementById("current-user-avatar");
@@ -1786,11 +2088,19 @@ function applyStudentProfile(student) {
   if (window.PersonalWorkspace) {
     window.PersonalWorkspace.activate(student);
   }
-  if (student.is_demo === false || student.workspace_type === "personal") return;
+}
 
-  if (student.subject && DB[student.subject] && typeof switchSubject === "function") {
-    switchSubject(student.subject);
-  }
+function resetPracticeForAccount(subject) {
+  state.accountRevision++;
+  state.reportRound = null;
+  state.practiceSaveFailed = false;
+  state.practiceRounds = readPracticeRounds();
+  const round = activePracticeRound();
+  const answered = new Set(round.attempts.map(attempt => attempt.questionId));
+  const preferred = practiceBank.find(item => item.subject === subject);
+  const next = practiceBank.find(item => item.subject === subject && round.questionIds.includes(item.id) && !answered.has(item.id));
+  document.getElementById("chat-input-text").value = "";
+  showPracticeQuestion(next || preferred || practiceBank[0]);
 }
 
 function renderStudentRole() {
@@ -1840,6 +2150,7 @@ function renderPortalAccount() {
 
 function finishPortalSignIn(profile) {
   state.currentUser = null;
+  resetPracticeForAccount("se");
   window.PersonalWorkspace?.activate(null);
   localStorage.setItem("smartstudy_current_user", JSON.stringify(profile));
   closeAuthModal();
@@ -1864,6 +2175,7 @@ function signOutFromPortal() {
   }
   localStorage.removeItem("smartstudy_current_user");
   state.currentUser = null;
+  resetPracticeForAccount("se");
   window.PersonalWorkspace?.activate(null);
   closeAuthModal();
   switchRootView("portal");
@@ -1923,7 +2235,6 @@ function renderDemoAccounts() {
 }
 
 function applyLanguage(lang) {
-  reportRequests.cancel();
   lang = window.SiteI18n.setLanguage(lang);
   state.lang = lang;
   window.SiteI18n.render();
@@ -1955,17 +2266,20 @@ function applyLanguage(lang) {
   window.PublicStudyProfiles?.render();
   updateApiBadge();
   renderStudentRole();
-  renderReportNotice();
 
   // 13. Update Active Student Profile Display
   if (state.currentUser && state.currentUser.is_demo !== false && state.currentUser.workspace_type !== "personal") {
     const matched = getDemoStudents().find(s => s.id === state.currentUser.id);
     if (matched) {
-      applyStudentProfile(matched);
+      state.currentUser = matched;
+      document.getElementById("current-user-name").textContent = matched.name;
+      document.getElementById("current-user-avatar").textContent = matched.avatar;
+      renderStudentRole();
     }
   }
 
   loadQuestion();
+  if (state.activeTab === "report") renderPracticeReport();
   const chat = document.getElementById("chat-msgs-container");
   if (chat?.firstElementChild) updateChatIntro();
   if (typeof renderGraph === "function") renderGraph();
@@ -2537,30 +2851,21 @@ function initWorkspaceHome() {
 }
 
 function initNavTabs() {
-  const tabs = document.querySelectorAll(".nav-tab-item");
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-
-      const viewId = tab.dataset.view;
-      state.activeTab = viewId;
-
-      document.querySelectorAll(".view-section").forEach(sec => {
-        sec.classList.remove("active");
-      });
-
-      const targetSec = document.getElementById(`view-${viewId}`);
-      if (targetSec) {
-        targetSec.classList.add("active");
-      }
-
-      if (viewId === "report") renderReportNotice();
-      if (viewId === "graph") {
-        renderGraph();
-      }
-    });
+  document.querySelectorAll(".nav-tab-item").forEach(tab => {
+    tab.addEventListener("click", () => selectWorkspaceView(tab.dataset.view));
   });
+}
+
+function selectWorkspaceView(viewId) {
+  state.activeTab = viewId;
+  document.querySelectorAll(".nav-tab-item").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.view === viewId);
+  });
+  document.querySelectorAll(".view-section").forEach(section => section.classList.remove("active"));
+  document.getElementById(`view-${viewId}`)?.classList.add("active");
+  if (viewId === "report") renderPracticeReport();
+  if (viewId === "graph") renderGraph();
+  if (viewId === "personal") window.PersonalWorkspace?.showProfile();
 }
 
 // =============================================================================
@@ -2590,8 +2895,9 @@ function getCurrentQuestion() {
 
 function loadQuestion() {
   diagnosisRequests.cancel();
-  state.hasAnswered = false;
   const q = getCurrentQuestion();
+  const attempt = activePracticeRound().attempts.find(item => item.questionId === q.id);
+  state.hasAnswered = Boolean(attempt);
 
   // 更新题目标签与题干
   document.getElementById("q-difficulty").textContent = q.difficulty;
@@ -2613,7 +2919,8 @@ function loadQuestion() {
   container.innerHTML = "";
 
   q.options.forEach(opt => {
-    const card = document.createElement("div");
+    const card = document.createElement("button");
+    card.type = "button";
     card.className = "quiz-option-card";
     card.dataset.key = opt.key;
     card.innerHTML = `
@@ -2621,7 +2928,7 @@ function loadQuestion() {
       <div class="opt-text">${opt.text}</div>
     `;
 
-    card.addEventListener("click", () => handleSelectOption(opt, card, q));
+    card.addEventListener("click", () => handleSelectOption(opt, q));
     container.appendChild(card);
   });
 
@@ -2631,43 +2938,62 @@ function loadQuestion() {
   drawer.style.display = "none";
   drawer.innerHTML = "";
 
-  // 重置按钮文本
-  document.getElementById("next-q-btn").textContent = siteText("home.nextItem");
+  if (attempt) renderOptionDiagnosis(q, attempt);
+  renderPracticeProgress();
 }
 
-async function handleSelectOption(opt, cardEl, q) {
-  if (state.hasAnswered) return;
+function localOptionDiagnosis(q, selectedKey, correctKey) {
+  const opt = q.options.find(option => option.key === selectedKey);
+  const trap = q.traps?.[opt?.trapId];
+  const isCorrect = selectedKey === correctKey;
+  return {
+    is_correct: isCorrect,
+    trap_name: isCorrect ? null : trap?.title || siteText("quiz.trap"),
+    concept_name: isCorrect ? q.tag : trap?.prereq || q.tag,
+    socratic_guidance: isCorrect ? q.explanation : trap?.desc || q.socraticPrompt,
+    fallback_mode: true
+  };
+}
+
+async function handleSelectOption(opt, q) {
+  if (state.hasAnswered || q !== getCurrentQuestion()) return;
+  const accountRevision = state.accountRevision;
+  const roundNumber = activePracticeRound().number;
+  const correctKey = q.options.find(option => option.isCorrect)?.key;
+  if (!correctKey) return;
+  const attempt = {
+    questionId: q.id,
+    selectedKey: opt.key,
+    correctKey,
+    answeredAt: new Date().toISOString()
+  };
+
   state.hasAnswered = true;
+  let saved = changePracticeRounds((_rounds, round) => {
+    if (round.number !== roundNumber || !round.questionIds.includes(q.id) ||
+        round.attempts.some(item => item.questionId === q.id)) return false;
+    round.attempts.push(attempt);
+    return true;
+  });
+  if (typeof saved?.then === "function") saved = await saved;
+  if (accountRevision !== state.accountRevision) return;
+  renderPracticeProgress();
+  if (state.activeTab === "report") renderPracticeReport();
+  if (q !== getCurrentQuestion() || roundNumber !== activePracticeRound().number) return;
+  if (!saved) {
+    loadQuestion();
+    return;
+  }
+
+  // Record and display the local diagnosis immediately. Remote guidance may enrich the drawer.
+  renderOptionDiagnosis(q, attempt);
+  if (q.id === "econ_ovb") return; // This item has no corresponding backend question.
   const request = diagnosisRequests.start();
-
-  const allCards = document.querySelectorAll(".quiz-option-card");
-  allCards.forEach(c => c.classList.add("disabled"));
-
-  const drawer = document.getElementById("diagnostic-drawer");
-  drawer.style.display = "block";
-  drawer.className = "diagnostic-drawer";
-  drawer.innerHTML = `
-    <div class="diag-header" style="color: var(--primary-500, #4f8ef7);">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spin">
-        <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
-        <path d="M12 2a10 10 0 0 1 10 10"></path>
-      </svg>
-      <span>${siteText("home.diagLoading")}</span>
-    </div>
-  `;
-
   let diagResult = null;
 
   // 1. 发起 POST /api/diagnose 请求（带有 snake_case 与 camelCase 双向字段）
   try {
-    const payload = {
-      question_id: q.id || q.question_id || "",
-      questionId: q.id || q.question_id || "",
-      selected_option: opt.key,
-      selectedOption: opt.key,
-      selected_key: opt.key,
-      selectedKey: opt.key
-    };
+    const payload = { question_id: q.id === "stat_1" ? "prob_stat_1" : q.id, selected_key: opt.key };
 
     const resp = await fetch(`${API_BASE}/api/diagnose`, {
       method: "POST",
@@ -2701,31 +3027,25 @@ async function handleSelectOption(opt, cardEl, q) {
     if (localizedFields.some(value => /\p{Script=Han}/u.test(value || ""))) diagResult = null;
   }
 
-  // 2. 本地高保真兜底（若后端未启动、网络中断或返回异常）
-  if (!diagResult) {
-    const isCorrect = Boolean(opt.isCorrect);
-    const localTrap = (q.traps && q.traps[opt.trapId]) ? q.traps[opt.trapId] : {
-      title: `🚨 ${siteText("quiz.trap")}`,
-      desc: q.explanation || siteText("quiz.deviation"),
-      prereq: q.tag || siteText("quiz.prerequisite")
-    };
+  if (!diagResult || (diagResult.correct_key || diagResult.correctKey || correctKey) !== correctKey ||
+      (diagResult.is_correct ?? diagResult.isCorrect) !== (opt.key === correctKey)) return;
+  renderOptionDiagnosis(q, attempt, diagResult);
+}
 
-    diagResult = {
-      is_correct: isCorrect,
-      isCorrect: isCorrect,
-      trap_name: isCorrect ? null : localTrap.title,
-      trapTitle: isCorrect ? null : localTrap.title,
-      concept_name: isCorrect ? (q.tag || siteText("quiz.prerequisite")) : localTrap.prereq,
-      conceptName: isCorrect ? (q.tag || siteText("quiz.prerequisite")) : localTrap.prereq,
-      socratic_guidance: isCorrect ? (q.explanation || siteText("home.diagCorrectHeader")) : (localTrap.desc || q.socraticPrompt),
-      socraticHint: isCorrect ? (q.explanation || siteText("home.diagCorrectHeader")) : (localTrap.desc || q.socraticPrompt),
-      fallback_mode: true,
-      fallbackMode: true
-    };
+function renderOptionDiagnosis(q, attempt, diagResult = localOptionDiagnosis(q, attempt.selectedKey, attempt.correctKey)) {
+  const opt = q.options.find(option => option.key === attempt.selectedKey);
+  if (!opt) return;
+  const drawer = document.getElementById("diagnostic-drawer");
+  drawer.style.display = "block";
+  const allCards = document.getElementById("options-container").children;
+  const isCorrect = attempt.selectedKey === attempt.correctKey;
+  for (const card of allCards) {
+    card.disabled = true;
+    card.classList.add("disabled");
+    card.classList.toggle("correct", card.dataset.key === attempt.correctKey);
+    card.classList.toggle("wrong", !isCorrect && card.dataset.key === attempt.selectedKey);
   }
 
-  // 3. 字段归一化解析（严格兼容 snake_case 与 camelCase）
-  const isCorrect = (diagResult.is_correct !== undefined) ? Boolean(diagResult.is_correct) : Boolean(diagResult.isCorrect);
   const fallbackMode = (diagResult.fallback_mode !== undefined) ? Boolean(diagResult.fallback_mode) : Boolean(diagResult.fallbackMode);
   const defaultTrapTitle = siteText("quiz.trap");
   const rawTrap = diagResult.trap_name || diagResult.trapTitle || diagResult.trap_title || diagResult.trapName || defaultTrapTitle;
@@ -2742,7 +3062,6 @@ async function handleSelectOption(opt, cardEl, q) {
   // Render feedback for this question without inventing ability scores.
   if (isCorrect) {
     // 答对
-    cardEl.classList.add("correct");
     drawer.className = "diagnostic-drawer success";
     drawer.innerHTML = `
       <div class="diag-header">
@@ -2762,19 +3081,6 @@ async function handleSelectOption(opt, cardEl, q) {
     `;
 
   } else {
-    // 答错踩坑！
-    cardEl.classList.add("wrong");
-    // 同时高亮正确选项
-    allCards.forEach(c => {
-      const optionData = q.options.find(o => o.key === c.dataset.key);
-      const isCorrectOpt = optionData && optionData.isCorrect;
-      const isBackendCorrect = (diagResult.correct_key && c.dataset.key === diagResult.correct_key) ||
-                               (diagResult.correctKey && c.dataset.key === diagResult.correctKey);
-      if (isCorrectOpt || isBackendCorrect) {
-        c.classList.add("correct");
-      }
-    });
-
     drawer.className = "diagnostic-drawer trap";
     drawer.innerHTML = `
       <div class="diag-header">
@@ -2815,39 +3121,35 @@ async function handleSelectOption(opt, cardEl, q) {
 // =============================================================================
 // 题目导航与分页控制 (Question Navigation & Cycling)
 // =============================================================================
-function goToNextQuestion() {
-  const qList = DB[state.currentSubject].questions;
-  if (state.currentQIndex < qList.length - 1) {
-    state.currentQIndex++;
-  } else {
-    // 切到下一学科的第 1 题
-    const subjects = Object.keys(DB);
-    const currIdx = subjects.indexOf(state.currentSubject);
-    const nextSub = subjects[(currIdx + 1) % subjects.length];
-    state.currentSubject = nextSub;
-    state.currentQIndex = 0;
-    syncSubjectButtons(nextSub);
-  }
+function showPracticeQuestion(item) {
+  state.currentSubject = item.subject;
+  state.currentQIndex = item.index;
+  localStorage.setItem("smartstudy_subject", item.subject);
+  syncSubjectButtons(item.subject);
   loadQuestion();
   renderGraph();
   resetChatWithContext();
 }
 
-function goToPrevQuestion() {
-  if (state.currentQIndex > 0) {
-    state.currentQIndex--;
-  } else {
-    // 切到上一学科的最后 1 题
-    const subjects = Object.keys(DB);
-    const currIdx = subjects.indexOf(state.currentSubject);
-    const prevSub = subjects[(currIdx - 1 + subjects.length) % subjects.length];
-    state.currentSubject = prevSub;
-    state.currentQIndex = DB[prevSub].questions.length - 1;
-    syncSubjectButtons(prevSub);
+function goToNextQuestion() {
+  const round = activePracticeRound();
+  if (round.attempts.length === round.questionIds.length) {
+    openCurrentPracticeReport();
+    return;
   }
-  loadQuestion();
-  renderGraph();
-  resetChatWithContext();
+  const index = practiceBank.findIndex(item => item.id === getCurrentQuestion().id);
+  if (index < practiceBank.length - 1) {
+    showPracticeQuestion(practiceBank[index + 1]);
+  } else {
+    const unanswered = practiceBank.find(item => round.questionIds.includes(item.id) &&
+      !round.attempts.some(attempt => attempt.questionId === item.id));
+    if (unanswered) showPracticeQuestion(unanswered);
+  }
+}
+
+function goToPrevQuestion() {
+  const index = practiceBank.findIndex(item => item.id === getCurrentQuestion().id);
+  if (index > 0) showPracticeQuestion(practiceBank[index - 1]);
 }
 
 function syncSubjectButtons(sub) {
@@ -2856,24 +3158,145 @@ function syncSubjectButtons(sub) {
   });
 }
 
-document.getElementById("next-q-btn").addEventListener("click", goToNextQuestion);
-
-const prevBtn = document.getElementById("prev-q-btn");
-if (prevBtn) {
-  prevBtn.addEventListener("click", goToPrevQuestion);
+function renderPracticeProgress() {
+  const round = activePracticeRound();
+  const answered = round.attempts.length;
+  const total = round.questionIds.length;
+  const percent = practicePercent(answered, total);
+  document.getElementById("practice-progress-text").textContent =
+    siteText("practice.progress", { round: round.number, answered, total, percent });
+  document.getElementById("practice-progress-bar").value = percent;
+  document.getElementById("next-q-btn").textContent = siteText(
+    answered === total ? "practice.viewReport" : "home.nextItem"
+  );
+  document.getElementById("prev-q-btn").disabled = getCurrentQuestion().id === practiceBank[0].id;
+  document.getElementById("reset-q-btn").disabled = answered === 0;
+  const error = document.getElementById("practice-save-error");
+  error.hidden = !state.practiceSaveFailed;
+  error.textContent = state.practiceSaveFailed ? siteText("practice.saveFailed") : "";
 }
 
-document.getElementById("reset-q-btn").addEventListener("click", () => {
-  loadQuestion();
+function openCurrentPracticeReport() {
+  state.reportRound = null;
+  document.querySelector('.nav-tab-item[data-view="report"]')?.click();
+}
+
+async function restartPractice() {
+  const accountRevision = state.accountRevision;
+  const roundNumber = activePracticeRound().number;
+  const restarted = await changePracticeRounds((rounds, round) => {
+    if (round.number !== roundNumber || !round.attempts.length) return false;
+    rounds.push(newPracticeRound(round.number + 1));
+    return true;
+  });
+  if (accountRevision !== state.accountRevision) return;
+  if (restarted) {
+    state.reportRound = null;
+    showPracticeQuestion(practiceBank[0]);
+  } else {
+    renderPracticeProgress();
+  }
+  if (state.activeTab === "report") renderPracticeReport();
+}
+
+document.getElementById("next-q-btn").addEventListener("click", goToNextQuestion);
+document.getElementById("prev-q-btn").addEventListener("click", goToPrevQuestion);
+document.getElementById("reset-q-btn").addEventListener("click", restartPractice);
+document.getElementById("practice-report-btn").addEventListener("click", openCurrentPracticeReport);
+document.getElementById("report-practice-btn").addEventListener("click", () => {
+  document.querySelector('.nav-tab-item[data-view="quiz"]')?.click();
+});
+document.getElementById("practice-report-round").addEventListener("change", event => {
+  state.reportRound = Number(event.target.value);
+  renderPracticeReport();
 });
 
-// The public reports API currently serves fixtures, not individual learning records.
-// Keep it out of the learner UI until authenticated aggregation is implemented.
-function renderReportNotice() {
-  const title = document.getElementById("report-status-title");
+function renderPracticeReport() {
+  const current = activePracticeRound();
+  const round = state.practiceRounds.find(item => item.number === state.reportRound) || current;
+  const picker = document.getElementById("practice-report-round");
+  picker.replaceChildren();
+  for (const item of [...state.practiceRounds].reverse()) {
+    const option = document.createElement("option");
+    option.value = item.number;
+    option.textContent = siteText(item === current ? "practice.currentRound" : "practice.pastRound",
+      { round: item.number });
+    picker.appendChild(option);
+  }
+  picker.value = String(round.number);
   const message = document.getElementById("report-provenance-text");
-  if (title) title.textContent = siteText("report.heading");
-  if (message) message.textContent = siteText("report.detail");
+  message.textContent = siteText("practice.localRecords");
+
+  const content = document.getElementById("practice-report-content");
+  const answered = round.attempts.length;
+  const total = round.questionIds.length;
+  if (!answered) {
+    content.textContent = siteText("practice.empty");
+    return;
+  }
+
+  const correct = round.attempts.filter(attempt => attempt.selectedKey === attempt.correctKey).length;
+  const wrong = answered - correct;
+  const completed = answered === total;
+  const accuracy = Number((correct / answered * 100).toFixed(1));
+  const caption = siteText(completed ? "practice.complete" :
+    round === current ? "practice.inProgress" : "practice.incompleteHistory");
+  const metrics = [
+    ["practice.reportProgress", practicePercent(answered, total) + "%"],
+    ["practice.reportAnswered", answered + " / " + total],
+    ["practice.reportAccuracy", accuracy + "%"],
+    ["practice.reportWrong", wrong]
+  ];
+  const bankById = new Map(practiceBank.map(item => [item.id, item]));
+  const subjectRows = Object.entries(DB).map(([subject, group]) => {
+    const count = round.questionIds.filter(id => bankById.get(id)?.subject === subject).length;
+    if (!count) return "";
+    const attempts = round.attempts.filter(attempt => bankById.get(attempt.questionId)?.subject === subject);
+    const valid = attempts.filter(attempt => attempt.selectedKey === attempt.correctKey).length;
+    const summary = siteText("practice.subjectStats", { answered: attempts.length, total: count, correct: valid });
+    return '<li><span>' + escapeText(group.name) + '</span><span>' + escapeText(summary) + '</span></li>';
+  });
+  const dateFormat = new Intl.DateTimeFormat(state.lang === "zh" ? "zh-CN" : "en", {
+    dateStyle: "medium", timeStyle: "short"
+  });
+  const wrongRows = [];
+  const answerRows = [];
+  for (const attempt of round.attempts) {
+    const entry = bankById.get(attempt.questionId);
+    const q = entry && DB[entry.subject].questions[entry.index];
+    const isCorrect = attempt.selectedKey === attempt.correctKey;
+    const label = q?.tag || attempt.questionId;
+    const subjectName = entry ? DB[entry.subject].name : "";
+    const date = new Date(attempt.answeredAt);
+    const time = Number.isNaN(date.valueOf()) ? "" : dateFormat.format(date);
+    const choice = key => {
+      const text = q?.options.find(option => option.key === key)?.text;
+      return text ? key + " · " + text : key;
+    };
+    if (!isCorrect && q) {
+      const diagnosis = localOptionDiagnosis(q, attempt.selectedKey, attempt.correctKey);
+      wrongRows.push('<li><strong>' + escapeText(diagnosis.trap_name) + '</strong>' +
+        '<p>' + escapeText(label) + '</p><p>' + escapeText(diagnosis.socratic_guidance) + '</p><p>' +
+        escapeText(siteText("practice.reviewConcept", { concept: diagnosis.concept_name })) + '</p></li>');
+    }
+    answerRows.push('<details class="practice-answer"><summary><span>' + escapeText(label) +
+      '</span><strong>' + siteText(isCorrect ? "practice.correct" : "practice.wrong") +
+      '</strong></summary><p class="practice-answer-meta">' + escapeText([subjectName, time].filter(Boolean).join(" · ")) +
+      '</p><p>' + escapeText(siteText("practice.selected", { choice: choice(attempt.selectedKey) })) +
+      '</p><p>' + escapeText(siteText("practice.expected", { choice: choice(attempt.correctKey) })) +
+      '</p>' + (q?.explanation ? '<p>' + escapeText(q.explanation) + '</p>' : '') + '</details>');
+  }
+
+  content.innerHTML =
+    '<p class="practice-round-caption">' + escapeText(caption) + '</p>' +
+    '<dl class="practice-metrics">' + metrics.map(([key, value]) =>
+      '<div><dt>' + siteText(key) + '</dt><dd>' + value + '</dd></div>').join("") + '</dl>' +
+    '<h3>' + siteText("practice.reviewHeading") + '</h3>' +
+    (wrongRows.length ? '<ul class="practice-review-list">' + wrongRows.join("") + '</ul>' :
+      '<p>' + siteText("practice.noWrong") + '</p>') +
+    '<h3>' + siteText("practice.subjectHeading") + '</h3>' +
+    '<ul class="practice-subjects">' + subjectRows.join("") + '</ul>' +
+    '<h3>' + siteText("practice.answersHeading") + '</h3>' + answerRows.join("");
 }
 
 // =============================================================================
@@ -2929,12 +3352,8 @@ function resetChatWithContext() {
 }
 
 function switchToTutorTabWithQuestion(q, opt, trap) {
-  // 切换到 tutor tab
-  document.querySelectorAll(".nav-tab-item").forEach(t => t.classList.remove("active"));
-  document.querySelector('.nav-tab-item[data-view="tutor"]').classList.add("active");
-
-  document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
-  document.getElementById("view-tutor").classList.add("active");
+  selectWorkspaceView("tutor");
+  const accountRevision = state.accountRevision;
 
   const userName = (state.currentUser && state.currentUser.name) || (siteText("chat.sampleName"));
   const userMsg = siteText("chat.questionFromQuiz", {topic: q.tag, option: opt.key});
@@ -2942,6 +3361,7 @@ function switchToTutorTabWithQuestion(q, opt, trap) {
   appendChatMessage("user", userMsg);
 
   setTimeout(() => {
+    if (accountRevision !== state.accountRevision) return;
     const tutorMsg = siteText("chat.hintFromQuiz", {name: userName, trap: trap.title, prerequisite: trap.prereq, prompt: q.socraticPrompt});
 
     appendChatMessage("tutor", tutorMsg);
@@ -2984,6 +3404,7 @@ async function handleUserChatMessage() {
   input.value = "";
 
   const q = getCurrentQuestion();
+  const accountRevision = state.accountRevision;
   const container = document.getElementById("chat-msgs-container");
 
   // 若配置了在线 API Key 且非离线模式，发起真实大模型启发式调用
@@ -3031,9 +3452,11 @@ async function handleUserChatMessage() {
       });
 
       if (typingRow) typingRow.remove();
+      if (accountRevision !== state.accountRevision) return;
 
       if (resp.ok) {
         const data = await resp.json();
+        if (accountRevision !== state.accountRevision) return;
         const rawReply = data.choices?.[0]?.message?.content || siteText("chat.empty");
         // 格式化输出
         const formattedReply = rawReply
@@ -3056,6 +3479,7 @@ async function handleUserChatMessage() {
       }
     } catch (err) {
       if (typingRow) typingRow.remove();
+      if (accountRevision !== state.accountRevision) return;
       appendChatMessage(
         "tutor",
         siteText("chat.networkError"),
@@ -3067,6 +3491,7 @@ async function handleUserChatMessage() {
 
   // 离线沙箱或未配置 API Key 时的兜底回复
   setTimeout(() => {
+    if (accountRevision !== state.accountRevision) return;
     const replyObj = getLocalSmartReply(text, q);
     if (typeof replyObj === "string") {
       appendChatMessage("tutor", replyObj);
@@ -3188,8 +3613,10 @@ function renderGraph() {
     const ny = node.y * 1.5;
     html += `
       <g class="graph-node" transform="translate(${nx}, ${ny})" style="cursor: pointer;">
-        <circle r="42" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2.5" />
-        <text y="4" font-size="12" font-weight="700" fill="${c.text}" text-anchor="middle">${node.label.length > 10 ? node.label.slice(0, 9) + '..' : node.label}</text>
+        <rect x="-68" y="-42" width="136" height="84" rx="42" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2.5" />
+        <foreignObject x="-54" y="-32" width="108" height="64">
+          <div class="graph-node-label" style="color: ${c.text};"><span>${escapeText(node.label)}</span></div>
+        </foreignObject>
       </g>
     `;
   });

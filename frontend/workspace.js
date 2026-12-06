@@ -1,4 +1,4 @@
-/* Personal course workspace. Demo screens and their data stay in app.js. */
+/* Personal courses and read-only course browsing. */
 window.PersonalWorkspace = (() => {
   const $ = id => document.getElementById(id);
   const copy = (key, values) => window.SiteI18n.t(key, values);
@@ -10,6 +10,7 @@ window.PersonalWorkspace = (() => {
   }[char]));
   const local = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } };
   const personal = user => user?.is_demo === false || user?.workspace_type === "personal";
+  const sampleSourceId = "sample-study-materials";
   let user = null, courses = [], detail = null, activeTab = "materials", revision = 0;
   let poll = null, initialized = false, notice = "", busy = false, questionResult = null;
   let detailRefresh = 0;
@@ -70,6 +71,7 @@ window.PersonalWorkspace = (() => {
     upload: '<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
     spark: '<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/>',
     arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     layers: '<path d="m12 3 10 5-10 5L2 8zm-9 10 9 5 9-5M3 18l9 4 9-4"/>',
     expand: '<path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/>'
@@ -136,11 +138,6 @@ window.PersonalWorkspace = (() => {
     section.id = "view-personal";
     section.className = "view-section pw-workspace";
     document.querySelector(".main-content").prepend(section);
-    const nav = document.createElement("div");
-    nav.id = "personal-nav";
-    nav.className = "pw-sidebar";
-    nav.innerHTML = `<div class="pw-sidebar-label">${copy("workspace.myWorkspace")}</div><button type="button" class="pw-side-home" data-pw="home">${icon("book")}<span>${copy("workspace.myCourses")}</span><span id="pw-side-count">0</span></button><div id="pw-course-nav"></div><button type="button" class="pw-side-add" data-pw="add-course">${icon("add")} <span data-i18n="workspace.addCourse">${copy("workspace.addCourse")}</span></button><div class="pw-side-note">${copy("workspace.coursePrivacy")}</div>`;
-    document.querySelector(".nav-tabs").after(nav);
     const modal = document.createElement("div");
     modal.id = "pw-course-modal";
     modal.className = "modal-overlay pw-modal";
@@ -343,7 +340,7 @@ window.PersonalWorkspace = (() => {
 
   function activate(profile) {
     init();
-    if (readOnlyId) window.history?.replaceState(null, "", window.location.pathname);
+    if (readOnlyId && readOnlyId !== sampleSourceId) window.history?.replaceState(null, "", window.location.pathname);
     readOnlyId = null; sharingSaving = false;
     document.body.classList.remove("is-readonly");
     const isPersonal = personal(profile);
@@ -357,16 +354,20 @@ window.PersonalWorkspace = (() => {
     guideStarting = false; guideQuery = ""; guideLanguage = "zh"; guideReadingMode = "detail"; guideExpanded.clear(); guideCollapsed.clear();
     closeModal();
     if (isPersonal) {
-      diagnosisRequests.cancel(); reportRequests.cancel();
-      document.querySelectorAll(".view-section").forEach(node => node.classList.remove("active"));
-      $("view-personal").classList.add("active");
-      state.activeTab = "personal";
-      render(); if (!requiresLogin) refresh();
+      selectWorkspaceView("personal");
     } else {
-      $("view-personal").classList.remove("active");
       $("view-personal").replaceChildren();
-      if (!document.querySelector(".view-section.active")) $("view-home").classList.add("active");
+      selectWorkspaceView("home");
     }
+  }
+
+  function showProfile() {
+    if (!user) {
+      readOnlyId = sampleSourceId;
+      user = { id: sampleSourceId, name: "", major: "" };
+    }
+    render();
+    if (!detail && !requiresLogin) void refresh();
   }
 
   async function refresh() {
@@ -375,15 +376,35 @@ window.PersonalWorkspace = (() => {
       const data = await api();
       if (version !== revision) return;
       courses = data.courses;
+      if (readOnlyId === sampleSourceId) {
+        user = { ...data.profile, id: sampleSourceId };
+        notice = "";
+      }
       if (!readOnlyId && profileVersion === profileRevision && !profileSaving && !sharingSaving) syncProfile(data.profile);
       render();
-    } catch (error) { if (version === revision) { requiresLogin = error.status === 401; notice = error.message; render(); } }
+    } catch (error) {
+      if (version !== revision) return;
+      requiresLogin = error.status === 401;
+      if (readOnlyId === sampleSourceId && error.status === 404) {
+        courses = [];
+        user = { id: sampleSourceId, name: "", major: "" };
+        notice = localizedNotice("workspace.sampleUnavailable");
+      } else {
+        notice = error.message;
+      }
+      render();
+    }
   }
+  function backToCoursesButton() {
+    return `<div class="pw-course-navigation">${button("home", `${icon("back")} ${copy("workspace.backToCourses")}`)}</div>`;
+  }
+
   async function openCourse(id) {
     abortRequests(); pendingDeletion = null; const version = ++revision;
     busy = false; notice = ""; questionResult = null; detail = null; activeTab = "materials";
     guideStarting = false; guideQuery = ""; guideReadingMode = "detail"; guideExpanded.clear(); guideCollapsed.clear();
-    $("view-personal").innerHTML = `<div class="pw-loading" role="status">${copy("workspace.openingCourse")}</div>`;
+    $("view-personal").innerHTML = backToCoursesButton() +
+      `<div class="pw-loading" role="status">${copy("workspace.openingCourse")}</div>`;
     try {
       const data = await api(`/courses/${encodeURIComponent(id)}`);
       if (version !== revision) return;
@@ -424,14 +445,6 @@ window.PersonalWorkspace = (() => {
       }), 2000);
     }
   }
-  function renderSidebar() {
-    $("pw-side-count").textContent = requiresLogin ? "—" : courses.length;
-    document.querySelector('.pw-side-add').disabled = requiresLogin || Boolean(readOnlyId);
-    document.querySelector('.pw-side-add').hidden = Boolean(readOnlyId);
-    const homeLabel = document.querySelector(".pw-side-home span");
-    if (homeLabel) homeLabel.textContent = readOnlyId ? copy("workspace.profileCourses") : copy("workspace.myCourses");
-    $("pw-course-nav").innerHTML = courses.map(course => `<button type="button" class="pw-side-course${detail?.course.id === course.id ? " active" : ""}" data-pw="course" data-id="${escape(course.id)}"><span class="pw-color-dot ${escape(course.color)}"></span><span>${escape(courseLabel(course))}</span></button>`).join("");
-  }
   function render() {
     if (!user) return;
     const focused = document.activeElement;
@@ -439,23 +452,18 @@ window.PersonalWorkspace = (() => {
       "pw-outline-alternate-title", "pw-outline-alternate-content"].includes(focused?.id) ? focused.id : "";
     const selection = selectedInput ? [focused.selectionStart, focused.selectionEnd] : null;
     rememberOutlineViewport();
-    renderSidebar();
     const header = readOnlyId
-      ? `<div class="pw-topline"><span class="pw-space-label">${copy("workspace.publicViewing", {name: escape(user.name)})}</span>${button("exit-public", copy("workspace.backToProfiles"))}</div>`
+      ? `<div class="pw-topline"><span class="pw-space-label">${readOnlyId === sampleSourceId ? copy("workspace.personalLearningProfile") : copy("workspace.publicViewing", {name: escape(user.name)})}</span>${readOnlyId === sampleSourceId ? "" : button("exit-public", copy("workspace.backToProfiles"))}</div>`
       : `<div class="pw-topline"><span class="pw-space-label"><span class="pw-color-dot green"></span><span>${escape(majorLabel(user))} ${copy("workspace.studySpaceSuffix")}</span></span><div class="pw-profile-actions">${requiresLogin ? "" : button("edit-profile", copy("workspace.editMajor"), false, profileSaving ? "disabled" : "")}<span class="pw-local-note">${copy("workspace.privateRecord")} ${user.is_public ? copy("workspace.contentPublic") : copy("workspace.contentPrivate")}</span></div></div>${requiresLogin ? "" : sharingPanel()}`;
     const showExpanded = expandedOutline && !requiresLogin && outlineMaterial();
     const alert = notice ? `<div class="pw-notice" role="status">${escape(typeof notice === "function" ? notice() : notice)} ${button("dismiss", copy("workspace.close"))}</div>` : "";
     $("view-personal").innerHTML = showExpanded
       ? `<div class="pw-outline-expanded">${alert}${outlinePage(true)}</div>`
-      : header + alert + (requiresLogin ? recoveryPage() : detail ? coursePage() : homePage()) + deletionDialog();
+      : (detail && !requiresLogin ? backToCoursesButton() : "") + header + alert +
+        (requiresLogin ? recoveryPage() : detail ? coursePage() : homePage()) + deletionDialog();
     window.StudyMath?.render($("view-personal"));
     if (readOnlyId) {
       $("view-personal").querySelectorAll(".pw-dropzone, .pw-guide-management, .pw-new-course, #pw-files").forEach(node => node.hidden = true);
-      document.querySelector(".pw-sidebar-label").textContent = copy("workspace.publicCourses");
-      document.querySelector(".pw-side-note").textContent = copy("workspace.publicReadOnly");
-    } else {
-      document.querySelector(".pw-sidebar-label").textContent = copy("workspace.myWorkspace");
-      document.querySelector(".pw-side-note").textContent = copy("workspace.coursePrivacy");
     }
     queueNoteFigures();
     if (!requiresLogin && activeTab === "outline") {
@@ -494,8 +502,9 @@ window.PersonalWorkspace = (() => {
     window.history?.replaceState(null, "", `${window.location.pathname}?public=${encodeURIComponent(publicId)}`);
     document.body.classList.add("is-personal", "is-readonly");
     switchRootView("workspace");
+    document.querySelectorAll(".view-section").forEach(node => node.classList.remove("active"));
+    $("view-personal").classList.add("active");
     state.activeTab = "public";
-    renderSidebar();
     $("view-personal").innerHTML = `<p role="status">${copy("workspace.openingPublic")}</p>`;
     const version = revision;
     try {
@@ -524,7 +533,15 @@ window.PersonalWorkspace = (() => {
   function homePage() {
     const materialCount = courses.reduce((sum, item) => sum + item.material_count, 0);
     const exerciseCount = courses.reduce((sum, item) => sum + item.exercise_count, 0);
-    if (readOnlyId) return `<header class="pw-hero"><div><p class="pw-kicker">PUBLIC LEARNING PROFILE · READ ONLY</p><h1>${copy("workspace.publicName", {name: escape(user.name)})}</h1><p>${escape(majorLabel(user))} · ${copy("workspace.profileStats", {courses: courses.length, materials: materialCount, exercises: exerciseCount})}</p></div></header>${courses.length ? `<div class="pw-course-grid">${courses.map(course => `<button type="button" class="pw-course-card ${escape(course.color)}" data-pw="course" data-id="${escape(course.id)}"><h2>${escape(courseLabel(course))}</h2><p>${escape(course.goal)}</p><span>${copy("workspace.browseCourse")}</span></button>`).join("")}</div>` : `<p class="pw-muted">${copy("workspace.emptyProfile")}</p>`}`;
+    if (readOnlyId) {
+      const sample = readOnlyId === sampleSourceId;
+      if (sample && !user.name) return notice ? "" : `<p role="status">${copy("workspace.openingPublic")}</p>`;
+      const title = sample ? copy("workspace.personalLearningProfile") : copy("workspace.publicName", {name: escape(user.name)});
+      const source = sample ? copy("workspace.sampleSource", {name: escape(user.name)}) : escape(majorLabel(user));
+      const stats = copy("workspace.profileStats", {courses: courses.length, materials: materialCount, exercises: exerciseCount});
+      const cards = courses.map(course => `<button type="button" class="pw-course-card ${escape(course.color)}" data-pw="course" data-id="${escape(course.id)}"><h2>${escape(courseLabel(course))}</h2><p>${escape(course.goal)}</p><span>${copy("workspace.browseCourse")}</span></button>`).join("");
+      return `<header class="pw-hero"><div><h1>${title}</h1><p>${source} · ${stats}</p></div></header>${cards ? `<div class="pw-course-grid">${cards}</div>` : `<p class="pw-muted">${copy("workspace.emptyProfile")}</p>`}`;
+    }
     return `<header class="pw-hero"><div><p class="pw-kicker">YOUR OWN LEARNING SPACE</p><h1>${escape(user.name)}，${courses.length ? copy("workspace.studyPrompt") : copy("workspace.firstPrompt")}</h1><p>${copy("workspace.workspaceIntro")}</p></div>${button("add-course", `${icon("add")} ${copy("workspace.addCourse")}`, true)}</header>
       <div class="pw-stats"><div><span>${copy("workspace.myCourses")}</span><strong>${courses.length}</strong></div><div><span>${copy("workspace.uploadedMaterials")}</span><strong>${materialCount}</strong></div><div><span>${copy("workspace.examplesFromSlides")}</span><strong>${exerciseCount}</strong></div></div>
       ${courses.length ? `<div class="pw-section-heading"><h2>${copy("workspace.myCourses")}</h2><span>${copy("workspace.learnAtPace")}</span></div><div class="pw-course-grid">${courses.map(course => `<button type="button" class="pw-course-card ${escape(course.color)}" data-pw="course" data-id="${escape(course.id)}"><div class="pw-course-icon">${icon("book")}</div><h3>${escape(courseLabel(course))}</h3><p>${escape(course.goal || copy("workspace.notesGoal"))}</p><div class="pw-course-meta"><span>${copy("workspace.materialCount", {materials: course.material_count, exercises: course.exercise_count})}</span>${icon("arrow")}</div></button>`).join("")}<button type="button" class="pw-new-course" data-pw="add-course">${icon("add")}<strong>${copy("workspace.nextCourse")}</strong><span>${copy("workspace.yourSchedule")}</span></button></div>` : `<div class="pw-empty"><div class="pw-empty-visual"><span class="pw-floating-page">${icon("file")}</span><span class="pw-floating-spark">${icon("spark")}</span><span class="pw-empty-book">${icon("book")}</span></div><p class="pw-kicker">A FRESH START</p><h2>${copy("workspace.emptyHeading")}</h2><p>${copy("workspace.emptyCourses")}<br>${copy("workspace.emptyStart")}</p>${button("add-course", `${icon("add")} ${copy("workspace.addFirstCourse")}`, true)}<div class="pw-start-steps"><span><b>01</b> ${copy("workspace.addCourse")}</span><i>→</i><span><b>02</b> ${copy("workspace.uploadSlides")}</span><i>→</i><span><b>03</b> ${copy("workspace.learnPractice")}</span></div></div>`}`;
@@ -547,7 +564,7 @@ window.PersonalWorkspace = (() => {
         </div>
       </details>
     </div>`;
-    return `<div class="pw-course-content"><button type="button" class="pw-breadcrumb" data-pw="home">← ${readOnlyId ? copy("workspace.profileCourses") : copy("workspace.myCourses")}</button><header class="pw-hero pw-course-hero"><div><p class="pw-kicker">LEARN FROM YOUR MATERIALS</p><h1>${escape(courseLabel(course))}</h1><p>${escape(course.goal || copy("workspace.courseGoal"))}</p></div>${actions}</header>
+    return `<div class="pw-course-content"><header class="pw-hero pw-course-hero"><div><p class="pw-kicker">LEARN FROM YOUR MATERIALS</p><h1>${escape(courseLabel(course))}</h1><p>${escape(course.goal || copy("workspace.courseGoal"))}</p></div>${actions}</header>
       <div class="pw-course-summary"><span>${icon("file")} ${copy("workspace.courseMaterialCount", {count: materials.length})}</span><span>${icon("layers")} ${copy("workspace.textPages", {count: pages})}</span><span>${icon("check")} ${readOnlyId ? copy("workspace.publicExampleCount", {count: exerciseCount}) : copy("workspace.answeredExampleCount", {done: answeredCount, total: exerciseCount})}</span></div>
       <div class="pw-tabs" role="tablist" aria-label="${copy("workspace.tabsLabel")}">${tabs.map(([key, label, badge]) => `<button type="button" role="tab" aria-selected="${activeTab === key}" class="${activeTab === key ? "active" : ""}" data-pw="tab" data-id="${key}">${label}${badge !== "" ? `<span>${badge}</span>` : ""}</button>`).join("")}</div>
       <input id="pw-files" type="file" accept=".pptx,.pdf,.docx,.txt,.md" multiple hidden>
@@ -2182,5 +2199,5 @@ window.PersonalWorkspace = (() => {
   }
   window.openPublicStudyProfile = openPublic;
   window.closePublicStudyProfile = exitPublic;
-  return { activate, remember, profiles, renderProfiles };
+  return { activate, remember, profiles, renderProfiles, showProfile };
 })();

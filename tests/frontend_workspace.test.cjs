@@ -24,8 +24,8 @@ function setup() {
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../frontend/study-visuals.js"), "utf8"), context);
   const original = fs.readFileSync(path.join(__dirname, "../frontend/workspace.js"), "utf8");
   // Inspect the closure without adding testing exports to the shipped browser script.
-  const source = original.replace("return { activate, remember, profiles, renderProfiles };", `
-    return { activate, remember, profiles, renderProfiles, test: {
+  const source = original.replace("return { activate, remember, profiles, renderProfiles, showProfile };", `
+    return { activate, remember, profiles, renderProfiles, showProfile, test: {
       seed(data, profile = { id: 'student', name: 'Test Student', major: 'CS', role: 'CS', is_demo: false }) {
         readOnlyId = null; sharingSaving = false; user = profile; detail = data; activeTab = 'practice'; revision++; profileRevision++; profileSaving = false; guideStarting = false; pendingDeletion = null; outline = newOutlineView(); busy = false;
       },

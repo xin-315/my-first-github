@@ -59,6 +59,9 @@ class WorkspaceStore:
                 CREATE TABLE IF NOT EXISTS course_guides (
                     course_id TEXT PRIMARY KEY REFERENCES courses(id), payload TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS suggestions (
+                    id TEXT PRIMARY KEY, message TEXT NOT NULL, created_at TEXT NOT NULL
+                );
                 CREATE INDEX IF NOT EXISTS courses_owner ON courses(owner);
                 CREATE INDEX IF NOT EXISTS materials_course ON materials(course_id);
             """)
@@ -96,6 +99,17 @@ class WorkspaceStore:
     @staticmethod
     def password_digest(password: str, salt: str) -> str:
         return hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 260000).hex()
+
+    def save_suggestion(self, submission_id: str, message: str) -> None:
+        with self.connect() as db:
+            result = db.execute(
+                "INSERT INTO suggestions (id, message, created_at) VALUES (?, ?, ?) ON CONFLICT(id) DO NOTHING",
+                (submission_id, message, now()),
+            )
+            if not result.rowcount:
+                saved = db.execute("SELECT message FROM suggestions WHERE id=?", (submission_id,)).fetchone()
+                if saved["message"] != message:
+                    raise HTTPException(409, "This submission ID is already in use.")
 
     def find_profile(self, identifier: str):
         key = identifier.strip().casefold()
@@ -194,11 +208,18 @@ class WorkspaceStore:
 
     def published_owner(self, public_id: str) -> dict:
         # Recheck publication on every request, including image/region requests.
+        sample = public_id == "sample-study-materials"
         with self.connect() as db:
-            rows = db.execute("SELECT profile FROM profiles").fetchall()
+            if sample:
+                source_id = os.getenv("SMARTSTUDY_SAMPLE_PROFILE_ID", "STU-26110")
+                rows = db.execute("SELECT profile FROM profiles WHERE id=?", (source_id,)).fetchall()
+            else:
+                rows = db.execute("SELECT profile FROM profiles").fetchall()
         for row in rows:
             profile = json.loads(row["profile"])
-            if profile.get("is_public") is True and profile.get("public_id") == public_id:
+            if profile.get("is_public") is True and profile.get("public_id") and (
+                sample or profile["public_id"] == public_id
+            ):
                 return profile
         raise HTTPException(404, "这个档案未公开或已停止公开。")
 

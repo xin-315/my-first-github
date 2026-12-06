@@ -673,6 +673,27 @@ def test_material_deletion_requires_ownership_and_stays_within_course(client):
     assert len(client.get(f'/api/workspace/courses/{cid}', headers=first).json()['materials']) == 1
 
 
+def test_sample_uses_the_designated_public_profile_and_respects_unpublishing(client, isolated_workspace, monkeypatch):
+    payload, owner = register(client, "Sample material owner")
+    _, visitor = register(client, "Sample visitor")
+    monkeypatch.setenv("SMARTSTUDY_SAMPLE_PROFILE_ID", payload["user"]["id"])
+    cid = course(client, owner)
+    other_cid = course(client, visitor)
+    worksheet = upload(client, owner, cid).json()
+    isolated_workspace.save_attempt(cid, {"exercise_id": worksheet["exercises"][0]["id"], "answer": "private"})
+    root = "/api/workspace/public/profiles/sample-study-materials"
+    assert client.get(root).status_code == 404
+
+    client.patch("/api/workspace/sharing", headers=owner, json={"is_public": True})
+    assert [record["id"] for record in client.get(root).json()["courses"]] == [cid]
+    detail = client.get(f"{root}/courses/{cid}").json()
+    assert detail["materials"] and detail["attempts"] == []
+    assert client.get(f"{root}/courses/{other_cid}").status_code == 404
+
+    client.patch("/api/workspace/sharing", headers=owner, json={"is_public": False})
+    assert client.get(f"{root}/courses/{cid}").status_code == 404
+
+
 def test_delete_course_removes_its_records_and_public_view(client, isolated_workspace):
     from backend.app.services.workspace_guide import guide_plan
 

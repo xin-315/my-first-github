@@ -17,7 +17,7 @@
   <meta http-equiv="Expires" content="0">
   
   <!-- 智学罗盘学生端样式表 (含强制缓存失效刷新) -->
-  <link rel="stylesheet" href="style.css?v=20261127_locale">
+  <link rel="stylesheet" href="style.css?v=20261203_practice_rounds">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <script src="vendor/katex/katex.min.js"></script>
   <script src="vendor/katex/contrib/auto-render.min.js"></script>
@@ -272,6 +272,26 @@
       </div>
     </section>
 
+    <div class="portal-suggestion-entry">
+      <button id="suggestion-open" class="portal-suggestion-button" type="button" aria-haspopup="dialog">
+        <span class="portal-suggestion-icon" aria-hidden="true"></span>
+        <span data-i18n="suggestion.title">建议投稿箱</span>
+      </button>
+    </div>
+    <dialog id="suggestion-dialog" class="suggestion-dialog" aria-labelledby="suggestion-title" aria-describedby="suggestion-intro">
+      <h2 id="suggestion-title" data-i18n="suggestion.title">建议投稿箱</h2>
+      <p id="suggestion-intro" data-i18n="suggestion.intro">欢迎分享使用中遇到的问题或希望增加的功能。提交无需登录。</p>
+      <form id="suggestion-form">
+        <label for="suggestion-message" data-i18n="suggestion.message">建议内容</label>
+        <textarea id="suggestion-message" name="message" rows="5" maxlength="2000" required autofocus></textarea>
+        <p id="suggestion-status" class="suggestion-status" role="status"></p>
+        <div class="suggestion-actions">
+          <button id="suggestion-close" class="btn-secondary" type="button" data-i18n="suggestion.close">关闭</button>
+          <button id="suggestion-submit" class="btn-main" type="submit" data-i18n="suggestion.submit">提交建议</button>
+        </div>
+      </form>
+    </dialog>
+
     <!-- 底部团队与学术信息 -->
     <footer class="portal-footer">
       <div style="font-weight: 600; color: var(--text-title); margin-bottom: 6px;" data-i18n="home.footerCourse">
@@ -373,6 +393,11 @@
           <span class="tab-label" data-i18n="home.tabReport">学情综合诊断</span>
           <span class="nav-tab-badge">04</span>
         </button>
+        <button class="nav-tab-item" data-view="personal" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v18H6a2 2 0 1 1 0-4h14M8 7h8m-8 4h6"/></svg>
+          <span class="tab-label" data-i18n="workspace.personalLearningProfile">个性化学习档案</span>
+          <span class="nav-tab-badge">05</span>
+        </button>
       </nav>
 
       <!-- 侧边栏底部操作区 (保留所有原有 DOM 节点供 app.js 绑定) -->
@@ -436,7 +461,7 @@
         <div class="workspace-home-header">
           <p class="workspace-home-kicker">SMARTSTUDY WORKSPACE</p>
           <h1 data-i18n="site.workspaceTitle">今天想从哪里开始？</h1>
-          <p class="workspace-home-intro" data-i18n="site.workspaceIntro">先选择学习目标，再进入对应工具。此处为题库演示；个人课程资料与作答请在个人空间查看。</p>
+          <p class="workspace-home-intro" data-i18n="site.workspaceIntro">选择一个学习目标。题库作答会按轮保存，个人课程资料可在个人空间查看。</p>
         </div>
         <div class="workspace-home-grid">
           <button class="workspace-entry-card" data-home-view="quiz" type="button">
@@ -460,8 +485,14 @@
           <button class="workspace-entry-card" data-home-view="report" type="button">
             <span class="workspace-entry-icon" aria-hidden="true">▥</span>
             <span class="workspace-entry-title" data-i18n="site.reportTitle">查看我的学习报告</span>
-            <span class="workspace-entry-desc" data-i18n="site.reportDesc">个人统计尚未接入，查看当前支持范围。</span>
+            <span class="workspace-entry-desc" data-i18n="site.reportDesc">查看每轮的作答进度、正确率和错题分析。</span>
             <span class="workspace-entry-action"><span data-i18n="site.openReport">打开报告</span> <span aria-hidden="true">→</span></span>
+          </button>
+          <button class="workspace-entry-card" data-home-view="personal" type="button">
+            <span class="workspace-entry-icon" aria-hidden="true">▤</span>
+            <span class="workspace-entry-title" data-i18n="workspace.personalLearningProfile">个性化学习档案</span>
+            <span class="workspace-entry-desc" data-i18n="workspace.personalLearningDesc">打开课程、课件和学习讲解。</span>
+            <span class="workspace-entry-action"><span data-i18n="workspace.openLearningProfile">打开档案</span> <span aria-hidden="true">→</span></span>
           </button>
         </div>
         <div class="workspace-home-note">
@@ -504,6 +535,15 @@
               </div>
             </div>
 
+            <div class="practice-progress">
+              <div class="practice-progress-header">
+                <span id="practice-progress-text" aria-live="polite"></span>
+                <button id="practice-report-btn" class="btn-secondary" type="button" data-i18n="practice.viewReport">查看本轮分析</button>
+              </div>
+              <progress id="practice-progress-bar" value="0" max="100" aria-labelledby="practice-progress-text"></progress>
+              <p id="practice-save-error" class="practice-save-error" role="alert" hidden></p>
+            </div>
+
             <!-- 题干与标签 -->
             <div class="question-stem-box">
               <div class="question-meta-tags">
@@ -532,8 +572,8 @@
                 <button id="prev-q-btn" class="btn-secondary" type="button" title="上一题" data-i18n-title="site.prevTitle" data-i18n="home.prevItem">
                   ◀ PREV ITEM
                 </button>
-                <button id="reset-q-btn" class="btn-secondary" type="button" title="清除选择重新思考" data-i18n-title="site.resetTitle" data-i18n="home.resetItem">
-                  🔄 RESET
+                <button id="reset-q-btn" class="btn-secondary" type="button" data-i18n="practice.restart">
+                  重新刷题
                 </button>
               </div>
               <button id="next-q-btn" class="btn-main" type="button" data-i18n="home.nextItem">
@@ -653,12 +693,22 @@
       </section>
 
       <!-- ====================================================================
-           View 4: learning statistics availability
+           View 4: practice round analysis
            ==================================================================== -->
       <section id="view-report" class="view-section">
-        <div class="side-card">
-          <h2 id="report-status-title">学情统计尚未接入</h2>
-          <p id="report-provenance-text" role="status">此演示区尚未关联个人学习记录，暂不展示练习量、学习时长、连续学习或能力评分。个人课程的作答记录可在对应课程的「例题练习」中查看。</p>
+        <div class="side-card practice-report">
+          <div class="practice-report-header">
+            <div>
+              <h2 data-i18n="practice.reportTitle">刷题学情分析</h2>
+              <p id="report-provenance-text"></p>
+            </div>
+            <button id="report-practice-btn" class="btn-secondary" type="button" data-i18n="practice.back">返回刷题</button>
+          </div>
+          <p class="practice-round-picker">
+            <label for="practice-report-round" data-i18n="practice.roundLabel">练习轮次</label>
+            <select id="practice-report-round"></select>
+          </p>
+          <div id="practice-report-content"></div>
         </div>
       </section>
 
@@ -872,13 +922,13 @@
   </div>
 
   <!-- 前端逻辑控制器 (强制缓存失效刷新) -->
-  <script src="i18n.js?v=20261128_complete_map_languages"></script>
-  <script src="app.js?v=20261127_bilingual_names"></script>
+  <script src="i18n.js?v=20261203_practice_rounds"></script>
+  <script src="app.js?v=20261203_practice_rounds"></script>
   <script src="study-diagrams.js?v=20261116_file_plan_1"></script>
   <script src="study-visuals.js?v=20261116_file_plan_1"></script>
   <script src="vendor/jsmind/jsmind.js"></script>
   <script src="outline-map.js?v=20261128_complete_map_languages"></script>
-  <script src="workspace.js?v=20261128_complete_map_languages"></script>
+  <script src="workspace.js?v=20261203_practice_rounds"></script>
   <script src="portal-profiles.js?v=20261127_bilingual_names"></script>
 </body>
 </html>
